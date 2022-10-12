@@ -1,0 +1,13 @@
+{
+    "name": "lahilo",
+    "author": {
+        "email": "jacob.samps@gmail.com",
+        "name": "Jacob Sampson",
+        "url": "https://sampsonjacob.com"
+    },
+    "version": "0.1",
+    "dependencies": {},
+    "devDependencies": {},
+    "scripts": {},
+    "license": "MIT"
+}
