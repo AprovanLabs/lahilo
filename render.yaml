@@ -7,18 +7,20 @@ services:
     buildCommand: poetry install
     startCommand: gunicorn main:app --chdir .
     autoDeploy: true
+
   - type: web
     name: lahilo-web
     env: static
-    plan: free
+    rootDir: client
     buildCommand: yarn build client
     staticPublishPath: ./build
+    autoDeploy: true
     pullRequestPreviewsEnabled: true # optional
     buildFilter:
       paths:
-        - client/src/**/*.js
+        - src/**/*.js
       ignoredPaths:
-        - client/src/**/*.test.js
+        - src/**/*.test.js
     headers:
       - path: /*
         name: X-Frame-Options
