@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "lahilo"
+version = "0.1.0"
+description = "Learning languages naturally"
+readme = "README.md"
+authors = ["Jacob Sampson <jacob.samps@gmail.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "^0.80.0"
+uvicorn = "^0.18.3"
+ebooklib = "^0.17.1"
+bs4 = "^0.0.1"
+translate = "^3.6.1"
+
+[tool.poetry.dev-dependencies]
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

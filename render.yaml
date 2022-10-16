@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: lahilo
+    env: python
+    plan: free
+    rootDir: src
+    buildCommand: poetry install
+    startCommand: gunicorn main:app --chdir .
+    autoDeploy: true

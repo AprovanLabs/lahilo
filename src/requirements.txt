@@ -1,3 +1,0 @@
-EbookLib
-bs4
-translate

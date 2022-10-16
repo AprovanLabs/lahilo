@@ -8,6 +8,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-
 https://dumps.wikimedia.org/enwiktionary/20220920/
+
 https://stackoverflow.com/questions/6441975/where-can-i-download-english-dictionary-database-in-a-text-format
+
+https://www.dicts.info/uddl.php
+
+https://languagelearning.stackexchange.com/questions/2916/spanish-english-downloadable-dictionary
