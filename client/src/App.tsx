@@ -1,6 +1,13 @@
+import { useEffect } from 'react';
 import logo from './logo.svg';
 
 function App() {
+  useEffect(() => {
+    (async () => {
+      fetch("https://lahilo.onrender.com").then(console.log).catch(console.error)
+    })();
+  })
+
   return (
     <div className="App">
       <header className="App-header">

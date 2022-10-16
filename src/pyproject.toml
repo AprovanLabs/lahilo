@@ -13,8 +13,6 @@ uvicorn = "^0.18.3"
 ebooklib = "^0.17.1"
 bs4 = "^0.0.1"
 translate = "^3.6.1"
-
-[tool.poetry.group.dev.dependencies]
 pylint = "^2.15.4"
 
 [build-system]

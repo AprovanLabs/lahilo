@@ -5,7 +5,7 @@ services:
     plan: free
     rootDir: src
     buildCommand: poetry install
-    startCommand: gunicorn main:app --chdir .
+    startCommand: uvicorn main:app
     autoDeploy: true
 
   - type: web
