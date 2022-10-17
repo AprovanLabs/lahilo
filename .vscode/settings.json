@@ -1,5 +1,5 @@
 {
-    "python.linting.pylintPath": "src/.venv/bin/pylint",
+    "python.linting.pylintPath": "server/.venv/bin/pylint",
     "tailwindCSS.includeLanguages": {
         "html": "html",
         "javascript": "javascript",
@@ -10,5 +10,7 @@
     },
     "prettier.configPath": "client/prettier.config.js",
     "html.format.wrapAttributes": "auto",
-    "html.format.wrapLineLength": 60
+    "html.format.wrapLineLength": 60,
+    "python.linting.pylintEnabled": true,
+    "python.linting.enabled": true
 }

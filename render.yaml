@@ -3,9 +3,9 @@ services:
     name: lahilo
     env: python
     plan: free
-    rootDir: src
+    rootDir: server
     buildCommand: poetry install
-    startCommand: uvicorn main:app
+    startCommand: uvicorn src.main:app
     autoDeploy: true
 
   - type: web

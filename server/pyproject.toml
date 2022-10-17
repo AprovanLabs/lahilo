@@ -5,6 +5,7 @@ description = "Learning languages naturally"
 readme = "README.md"
 authors = ["Jacob Sampson <jacob.samps@gmail.com>"]
 license = "MIT"
+packages = [{include = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.10"
