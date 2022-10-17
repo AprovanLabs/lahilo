@@ -15,3 +15,5 @@ https://stackoverflow.com/questions/6441975/where-can-i-download-english-diction
 https://www.dicts.info/uddl.php
 
 https://languagelearning.stackexchange.com/questions/2916/spanish-english-downloadable-dictionary
+
+https://raw.githubusercontent.com/open-dsl-dict/wiktionary-dict/master/src/es-en-enwiktionary.txt

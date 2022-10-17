@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import logo from './logo.svg'
 
 const MOCK_PAGE_PROS = {
   title: 'La Piedra Filosofal',
@@ -158,7 +159,12 @@ const Page = ({
           <>
             {/* Spacer. Allows word-wrapping */}
             {index !== 0 && (
-              <span className="display-none"> </span>
+              <span
+                className="display-none"
+                key={`spacer-${index}`}
+              >
+                {' '}
+              </span>
             )}
             <Token
               onClick={() => onTokenClick(token, index)}
@@ -187,8 +193,10 @@ const App = () => {
   }, [])
 
   return (
-    <div className="flex min-h-screen justify-center bg-slate-400 p-16">
-      <header></header>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-400 p-16">
+      <header className="mb-4 max-w-sm">
+        <img src={logo} alt="Lahilo" className="h-8" />
+      </header>
       <main className="max-w-sm overflow-hidden rounded-xl">
         <Page
           {...MOCK_PAGE_PROS}

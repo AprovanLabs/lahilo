@@ -1,8 +1,10 @@
+import logging
 from typing import Dict, List, Literal, Optional, Union
 import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel
+from services import DictionaryService
 
 
 Language = Union[Literal["en-us"], Literal["es-ar"]]
@@ -10,7 +12,7 @@ Language = Union[Literal["en-us"], Literal["es-ar"]]
 
 class Document(BaseModel):
     lang: Language
-    chapters: Dict[str, List[str]]
+    chapters: Dict[str, str]
 
 
 def chapter_to_str(chapter):
@@ -20,9 +22,8 @@ def chapter_to_str(chapter):
 
 
 class DocumentParser:
-    @classmethod
     def parse(
-        cls,
+        self,
         document_path: str,
         lang: Optional[Language] = "en-us",
         start_chapter: int = 0,
@@ -50,30 +51,50 @@ class DocumentParser:
 
         return Document(lang=lang, chapters={i: c for i, c in enumerate(chapters)})
 
-    @classmethod
-    def _compare_chapter(cls, chapter1: List[str], chapter2: List[str]) -> int:
-        return 0
+    def _compare_chapter(self, doc1: Document, chapter1_id: str, doc2: Document, chapter2_id: str) -> int:
+        chapter1_words = set(doc1.chapters.get(chapter1_id).split(" "))
+        chapter2_original_words = set(
+            doc2.chapters.get(chapter2_id).split(" "))
 
-    @classmethod
-    def match(cls, doc1: Document, doc2: Document) -> Dict[str, str]:
+        dictionary_service = DictionaryService(
+            from_lang=doc1.lang, to_lang=doc2.lang)
+
+        chapter2_words = set()
+        for original_word in chapter2_original_words:
+            definitions = dictionary_service.translate(original_word)
+
+            if definitions is None:
+                continue
+
+            for definition in definitions:
+                for word in definition.words:
+                    chapter2_words.add(word)
+
+        return len(chapter1_words.union(chapter2_words)) / len(chapter1_words.symmetric_difference(chapter2_words))
+
+    def match(self, doc1: Document, doc2: Document) -> Dict[str, str]:
         chapter_map = dict()
         mapped_chapters = set()
 
-        for chapter1_id, chapter1_contents in doc1.chapters.items():
-            best_match_score = 0
-            best_matching_chapter = None
-            for chapter2_id, chapter2_contents in doc2.chapters.items():
+        for chapter1_id in doc1.chapters.keys():
+            best_match_score = -1
+            best_matching_chapter_id = None
+            for chapter2_id in doc2.chapters.keys():
                 # Score match
-                score = cls._compare_chapter(chapter1_contents, chapter2_contents)
+                score = self._compare_chapter(
+                    doc1, chapter1_id, doc2, chapter2_id)
 
                 if score > best_match_score:
                     best_match_score = score
-                    best_matching_chapter = chapter2_id
+                    best_matching_chapter_id = chapter2_id
 
-            if chapter2_id in mapped_chapters:
-                raise Exception("Matched a chapter to two source chapters")
+            if best_matching_chapter_id in mapped_chapters:
+                logging.error(
+                    f"Matched a chapter to two source chapters: {chapter1_id} -> {best_matching_chapter_id}")
 
-            chapter_map.add(chapter2_id)
-            chapter_map.update(**{chapter1_id: chapter2_id})
+            print(best_match_score)
+
+            mapped_chapters.add(best_matching_chapter_id)
+            chapter_map.update({chapter1_id: best_matching_chapter_id})
 
         return chapter_map
