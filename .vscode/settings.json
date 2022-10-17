@@ -7,5 +7,8 @@
     },
     "editor.quickSuggestions": {
         "strings": true
-    }
+    },
+    "prettier.configPath": "client/prettier.config.js",
+    "html.format.wrapAttributes": "auto",
+    "html.format.wrapLineLength": 60
 }
