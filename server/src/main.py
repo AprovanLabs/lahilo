@@ -1,34 +1,41 @@
-from fastapi import FastAPI
-from pydantic import BaseModel, Field
+from fastapi import FastAPI, Query
+from fastapi.responses import RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
 
-from src.services import DictionaryService
+from services import DictionaryFactory, DocumentService
 
-dictionary_service = DictionaryService(from_lang="es-ar", to_lang="en-us")
+dictionary_factory = DictionaryFactory(preload=[("es-ar", "en-us")])
+document_service = DocumentService()
 
 app = FastAPI()
 
-
-class GetDefinition(BaseModel):
-    from_lang: str = Field(alias="fromLang")
-    to_lang: str = Field(alias="toLang")
+origins = ["http://lahilo-web.onrender.com", "https://lahilo-web.onrender.com"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/")
 async def root():
-    return {"body": "Running"}
+    return RedirectResponse(url='/healthz')
 
 
 @app.get("/healthz")
 async def root():
     return {"status": "ok"}
 
-
-@app.get("/books/{book_id}/pages/{page_number}")
-async def get_page(book_id: str, page_number: int):
-    return {"body": book_id}
+@app.get("/books/{book_id}/chapters/{chapter_id}")
+async def get_chapter(book_id: str, chapter_id: str, lang: str) -> str:
+    return document_service.get_chapter(document_id=book_id, lang=lang, chapter_id=chapter_id)
 
 
 @app.get("/definition/{word}")
-async def get_definition(word: str):
-    # GetDefinition
-    return {"word": word, "fromLang": "", "definition": word}
+async def get_definition(word: str, from_lang: str = Query(alias="fromLang"), to_lang: str = Query(alias="toLang")) -> str:
+    dictionary_service = dictionary_factory.get(
+        from_lang=from_lang, to_lang=to_lang)
+
+    return dictionary_service.translate(word)

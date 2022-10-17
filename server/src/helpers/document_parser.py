@@ -1,10 +1,16 @@
 import logging
-from typing import Dict, List, Literal, Optional, Union
+from typing import Dict, Optional, Union
+
+try:
+    from typing import Literal
+except ImportError:
+    from typing_extensions import Literal
+
 import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel
-from src.services import DictionaryService
+from services import DictionaryService
 
 
 Language = Union[Literal["en-us"], Literal["es-ar"]]
@@ -22,8 +28,9 @@ def chapter_to_str(chapter):
 
 
 class DocumentParser:
+    @classmethod
     def parse(
-        self,
+        cls,
         document_path: str,
         lang: Optional[Language] = "en-us",
         start_chapter: int = 0,
@@ -51,7 +58,8 @@ class DocumentParser:
 
         return Document(lang=lang, chapters={i: c for i, c in enumerate(chapters)})
 
-    def _compare_chapter(self, doc1: Document, chapter1_id: str, doc2: Document, chapter2_id: str) -> int:
+    @classmethod
+    def _compare_chapter(cls, doc1: Document, chapter1_id: str, doc2: Document, chapter2_id: str) -> int:
         chapter1_words = set(doc1.chapters.get(chapter1_id).split(" "))
         chapter2_original_words = set(
             doc2.chapters.get(chapter2_id).split(" "))
@@ -72,7 +80,8 @@ class DocumentParser:
 
         return len(chapter1_words.union(chapter2_words)) / len(chapter1_words.symmetric_difference(chapter2_words))
 
-    def match(self, doc1: Document, doc2: Document) -> Dict[str, str]:
+    @classmethod
+    def match(cls, doc1: Document, doc2: Document) -> Dict[str, str]:
         chapter_map = dict()
         mapped_chapters = set()
 
@@ -81,7 +90,7 @@ class DocumentParser:
             best_matching_chapter_id = None
             for chapter2_id in doc2.chapters.keys():
                 # Score match
-                score = self._compare_chapter(
+                score = cls._compare_chapter(
                     doc1, chapter1_id, doc2, chapter2_id)
 
                 if score > best_match_score:

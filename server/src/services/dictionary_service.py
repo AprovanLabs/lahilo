@@ -1,4 +1,4 @@
-from typing import List, Any, Optional
+from typing import List, Any, Optional, Tuple
 from pydantic import BaseModel, Field
 from pathlib import Path
 
@@ -39,7 +39,7 @@ class DictionaryService:
 
         entries = dict()
         with open(
-                Path(__file__).parent / f"../resources/{from_lang_base}-{to_lang_base}-enwiktionary.txt", "r") as f:
+                Path(__file__).parent.absolute() / f"../resources/{from_lang_base}-{to_lang_base}-enwiktionary.txt", "r") as f:
             for line in f.readlines():
                 if line[0] == "#":
                     continue
@@ -86,3 +86,30 @@ class DictionaryService:
             f"({definition.part_of_speech}) {definition.definition}"
             for definition in definitions
         ])
+
+
+class DictionaryFactory:
+    def __init__(self, preload: List[Tuple[str, str]] = None):
+        self._dictionary_services = dict()
+
+        if preload is not None:
+            for from_lang, to_lang in preload:
+                self._dictionary_services.get(
+                    DictionaryFactory._key(from_lang=from_lang, to_lang=to_lang))
+
+    @classmethod
+    def _key(cls, *, from_lang: str, to_lang: str):
+        return f"{from_lang}:{to_lang}"
+
+    def get(self, *, from_lang: str, to_lang: str):
+        dictionary_service = self._dictionary_services.get(
+            DictionaryFactory._key(from_lang=from_lang, to_lang=to_lang))
+
+        if dictionary_service is None:
+            dictionary_service = DictionaryService(
+                from_lang=from_lang, to_lang=to_lang)
+            self._dictionary_services.update({
+                DictionaryFactory._key(from_lang=from_lang, to_lang=to_lang): dictionary_service
+            })
+
+        return dictionary_service
