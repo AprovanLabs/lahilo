@@ -4,7 +4,7 @@ import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel
-from services import DictionaryService
+from src.services import DictionaryService
 
 
 Language = Union[Literal["en-us"], Literal["es-ar"]]

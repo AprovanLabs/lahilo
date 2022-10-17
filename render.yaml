@@ -7,6 +7,7 @@ services:
     buildCommand: poetry install
     startCommand: uvicorn src.main:app
     autoDeploy: true
+    healthCheckPath: /healthz
 
   - type: web
     name: lahilo-web
