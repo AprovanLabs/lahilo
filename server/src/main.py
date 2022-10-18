@@ -1,15 +1,19 @@
+import logging
 from fastapi import FastAPI, Query
 from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from services import DictionaryFactory, DocumentService
 
+logging.info("Loading dictionary")
 dictionary_factory = DictionaryFactory(preload=[("es-ar", "en-us")])
 document_service = DocumentService()
 
+logging.info("Starting API")
 app = FastAPI()
 
-origins = ["http://lahilo-web.onrender.com", "https://lahilo-web.onrender.com"]
+origins = ["http://lahilo-web.onrender.com",
+           "https://lahilo-web.onrender.com", "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -27,6 +31,7 @@ async def root():
 @app.get("/healthz")
 async def root():
     return {"status": "ok"}
+
 
 @app.get("/books/{book_id}/chapters/{chapter_id}")
 async def get_chapter(book_id: str, chapter_id: str, lang: str) -> str:

@@ -5,37 +5,11 @@ import React, {
   useState,
 } from 'react'
 import logo from './logo.svg'
+import useSwipe from './hooks/useSwipe'
 
 const API_URL =
   process.env.REACT_APP_UI_URL ||
-  'https://lahilo.onrender.com'
-
-const toggleFullscreen = () => {
-  const doc = window.document as any
-  const docEl = doc.documentElement
-
-  const requestFullScreen =
-    docEl.requestFullscreen ||
-    docEl.mozRequestFullScreen ||
-    docEl.webkitRequestFullScreen ||
-    docEl.msRequestFullscreen
-  var cancelFullScreen =
-    doc.exitFullscreen ||
-    doc.mozCancelFullScreen ||
-    doc.webkitExitFullscreen ||
-    doc.msExitFullscreen
-
-  if (
-    !doc.fullscreenElement &&
-    !doc.mozFullScreenElement &&
-    !doc.webkitFullscreenElement &&
-    !doc.msFullscreenElement
-  ) {
-    requestFullScreen.call(docEl)
-  } else {
-    cancelFullScreen.call(doc)
-  }
-}
+'https://lahilo.onrender.com'
 
 const Tag: React.FC<
   React.PropsWithChildren<JSX.IntrinsicElements['button']>
@@ -75,15 +49,24 @@ const Control = ({
 type ControlsProps = {
   numVocab: number
   lang: string
+  onFlip: () => any
+  onReview: () => any
+  onVocab: () => any
 }
 
-const Controls = ({ numVocab, lang }: ControlsProps) => {
+const Controls = ({
+  numVocab,
+  lang,
+  onFlip,
+  onReview,
+  onVocab,
+}: ControlsProps) => {
   const [languageBase, country] = lang.split('-')
 
   return (
     <div className="grid grid-cols-3 justify-items-center py-4">
       <Control
-        onClick={console.log}
+        onClick={onVocab}
         tag={
           <Tag
             style={{
@@ -97,8 +80,9 @@ const Controls = ({ numVocab, lang }: ControlsProps) => {
       >
         Aa
       </Control>
-      <Control>✓</Control>
+      <Control onClick={onReview}>✓</Control>
       <Control
+        onClick={onFlip}
         tag={
           <Tag
             style={{
@@ -134,7 +118,10 @@ type PageProps = {
   pageNumber?: number
   numVocab: number
   lang: string
-  onTokenClick: (...args: any[]) => any
+  onTokenClick: (event: any, token: string) => any
+  onFlip: () => any
+  onReview: () => any
+  onVocab: () => any
 }
 
 const Page = ({
@@ -144,6 +131,9 @@ const Page = ({
   numVocab,
   lang,
   onTokenClick,
+  onFlip,
+  onReview,
+  onVocab,
 }: PageProps) => {
   const tokens = (body || '')
     .split(' ')
@@ -170,7 +160,9 @@ const Page = ({
                 </span>
               )}
               <Token
-                onClick={() => onTokenClick(token, index)}
+                onClick={(event) =>
+                  onTokenClick(event, token)
+                }
                 key={index}
               >
                 {token}
@@ -179,7 +171,13 @@ const Page = ({
           ))}
         </p>
       </div>
-      <Controls numVocab={numVocab} lang={lang} />
+      <Controls
+        numVocab={numVocab}
+        lang={lang}
+        onFlip={onFlip}
+        onReview={onReview}
+        onVocab={onVocab}
+      />
     </div>
   )
 }
@@ -192,19 +190,99 @@ type Vocab = {
 }
 
 type VocabTooltipProps = {
-  vocab: Vocab
+  track?: HTMLElement | undefined
+  vocab?: Vocab
   onClose: () => void
+  onAdd: () => void
 }
 
 const VocabTooltip = ({
-  vocab: { word, definition },
+  vocab,
   onClose,
-}: VocabTooltipProps) => (
-  <div onClick={onClose}>
-    <div>{word}</div>
-    <div>{definition}</div>
-  </div>
-)
+  onAdd,
+  track,
+}: VocabTooltipProps) => {
+  const { word, definition } = vocab || {}
+  const [lastPosition, setLastPosition] = useState<
+    | {
+        top: number
+        left: number
+      }
+    | undefined
+  >()
+
+  const elPosition = useMemo(() => {
+    if (!track) return
+
+    const rect = track.getBoundingClientRect()
+    const doc = document.documentElement
+
+    const top =
+      rect.top + window.pageYOffset - doc.clientTop
+    const left =
+      rect.left + window.pageXOffset - doc.clientLeft
+
+    const position = { top, left }
+
+    setLastPosition(position)
+    return position
+  }, [track, setLastPosition])
+
+  const { top, left } = useMemo(() => {
+    if (!elPosition && lastPosition) return lastPosition
+
+    return elPosition || { top: 0, left: 0 }
+  }, [elPosition, lastPosition])
+
+  return (
+    <div
+      onClick={onClose}
+      className={`fixed left-1/2 top-8 w-[calc(100%-1rem)] select-none rounded-lg bg-white p-4 shadow-md transition ease-in-out md:max-w-[23rem] ${
+        !vocab && '-z-50 opacity-0'
+      }`}
+      style={{ transform: `translate(-50%, ${top}px)` }}
+    >
+      {/* Pointer */}
+      <div
+        className="relative h-0 w-0 border-l-2 border-r-2 border-b-2 border-l-transparent border-r-transparent"
+        style={{ transform: `translateX(${left}px)` }}
+      ></div>
+
+      {/* Actions */}
+      <div
+        className="absolute right-2 bottom-full"
+        onClick={onAdd}
+      >
+        <div
+          className="flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md  font-extrabold text-white shadow-md transition ease-in-out hover:translate-y-1 hover:opacity-80"
+          style={{
+            backgroundColor: 'rgb(189, 153, 254)',
+            // backgroundColor: 'rgb(143, 231, 138)',
+          }}
+        >
+          +
+        </div>
+      </div>
+
+      {/* Content */}
+      <div
+        className={`flex h-full flex-col ${
+          !vocab ? 'opacity-0' : ''
+        }`}
+      >
+        <b>{word}</b>
+        <div className="max-h-32 overflow-y-auto">
+          {!definition || definition === 'null'
+            ? 'No definition available'
+            : definition}
+        </div>
+      </div>
+      <div className="absolute right-2 top-2 flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md transition ease-in-out hover:translate-y-1 hover:bg-slate-300">
+        ✖
+      </div>
+    </div>
+  )
+}
 
 type Document = {
   id: string
@@ -212,13 +290,62 @@ type Document = {
   numPages: number
 }
 
+const PageTurner: React.FC<
+  JSX.IntrinsicElements['button']
+> = ({ children, ...props }) => (
+  <button type="submit" {...props}>
+    <span className="select-none text-3xl text-white">
+      {children}
+    </span>
+  </button>
+)
+
+type VocabSheetProps = {
+  visible: boolean
+  vocabList: Vocab[]
+  onClose: () => void
+}
+
+const VocabSheet = ({
+  visible,
+  vocabList,
+  onClose,
+}: VocabSheetProps) => (
+  <div
+    className={`fixed left-4 top-4 flex h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto rounded-lg bg-white py-12 px-4 shadow-md ${
+      !visible ? '-z-50 opacity-0' : ''
+    }`}
+  >
+    {vocabList.map((vocab) => (
+      <div
+        className="rounded-lg p-4 shadow-inner"
+        key={vocab.word}
+      >
+        <b>{vocab.word}</b>
+        <p>{vocab.definition}</p>
+      </div>
+    ))}
+    <div
+      className="absolute right-2 top-2 flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md transition ease-in-out hover:translate-y-1 hover:bg-slate-300"
+      onClick={onClose}
+    >
+      ✖
+    </div>
+  </div>
+)
+
 const App = () => {
   const [fromLang] = useState('es-ar')
   const [toLang] = useState('en-us')
   const [lang, setLang] = useState(fromLang)
 
   const [vocab, setVocab] = useState<Vocab | undefined>()
+  const [vocabEl, setVocabEl] = useState<
+    HTMLElement | undefined
+  >()
   const [vocabList, setVocabList] = useState<Vocab[]>([])
+  const [isVocabSheetVisible, setIsVocabSheetVisible] =
+    useState(false)
 
   const [docId, setDocId] = useState<string>('harry_potter')
   const [pageNumber, setPageNumber] = useState<number>(0)
@@ -226,7 +353,7 @@ const App = () => {
     string | undefined
   >('')
 
-  useEffect(() => toggleFullscreen(), [])
+  const direction = useSwipe()
 
   const doc: Document = useMemo(() => {
     return {
@@ -242,7 +369,7 @@ const App = () => {
 
     const query = async () => {
       // const response = await fetch(
-      //   `${API_URL}/books/${docId}/pages/${pageNumber}?fromLang=${fromLang}&tolang=${toLang}`,
+      //   `${API_URL}/books/${docId}/pages/${pageNumber}?fromLang=${fromLang}&toLang=${toLang}`,
       // )
 
       // const page = await response.text()
@@ -273,8 +400,8 @@ const App = () => {
     query()
   }, [pageNumber, setPageBody, fromLang, toLang, docId])
 
-  const onDefine = useCallback(
-    (token: string) => {
+  const handleDefine = useCallback(
+    (event: any, token: string) => {
       const word = token
         .replace(
           // eslint-disable-next-line no-useless-escape
@@ -285,7 +412,7 @@ const App = () => {
 
       const query = async () => {
         const response = await fetch(
-          `${API_URL}/definition/${word}?fromLang=${fromLang}&tolang=${toLang}`,
+          `${API_URL}/definition/${word}?fromLang=${fromLang}&toLang=${toLang}`,
         )
 
         const definition = await response.json()
@@ -294,28 +421,87 @@ const App = () => {
           token,
           word,
           lang: fromLang,
-          definition,
+          definition: JSON.stringify(definition),
         })
       }
 
-      query()
+      query().catch((e) => console.error(e))
+      setVocabEl(event.target)
     },
     [fromLang, toLang],
   )
 
   const closeVocab = useCallback(() => {
-    if (vocab) {
-      setVocabList((list) => [...list, vocab])
-    }
-
     setVocab(undefined)
-  }, [vocab])
+    setVocabEl(undefined)
+  }, [])
+
+  const handleAddVocab = useCallback(
+    (v: Vocab | undefined) => {
+      if (!v) return
+
+      setVocabList((list) => [...list, v])
+    },
+    [setVocabList],
+  )
+
+  const handleFlip = useCallback(() => {
+    if (lang === fromLang) {
+      setLang(toLang)
+      return
+    }
+    setLang(fromLang)
+  }, [setLang, lang, fromLang, toLang])
+
+  const handleReview = useCallback(() => {}, [])
+
+  const handlePageChange = useCallback(
+    (delta: number) => {
+      debugger
+
+      const newPageNumber = pageNumber + delta
+
+      if (
+        newPageNumber <= 0 ||
+        newPageNumber >= doc.numPages
+      ) {
+        return
+      }
+
+      setPageNumber(newPageNumber)
+    },
+    [doc.numPages, pageNumber],
+  )
+
+  // Turn page on swipe
+  useEffect(() => {
+    if (direction && Math.abs(direction) > 150) {
+      handlePageChange(Math.sign(direction))
+    }
+  }, [direction, handlePageChange])
+
+  useEffect(() => {
+    console.log('page', pageNumber)
+  }, [pageNumber])
 
   return (
     <div className="absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400">
-      <header className="mb-4 max-w-sm">
+      <header className="mb-4 max-w-sm select-none">
         <img src={logo} alt="Lahilo" className="mt-4 h-8" />
       </header>
+
+      <div className="display-none md:display-block absolute left-1/4 top-1/2 -ml-8 transition ease-in-out hover:-translate-x-2 lg:left-1/3">
+        <PageTurner onClick={() => handlePageChange(-1)}>
+          ←
+        </PageTurner>
+      </div>
+
+      <div className="display-none md:display-block absolute right-1/4 top-1/2 -mr-8 transition ease-in-out hover:translate-x-2 lg:right-1/3">
+        <PageTurner onClick={() => handlePageChange(1)}>
+          →
+        </PageTurner>
+      </div>
+
       <main className="relative max-h-full max-w-full flex-grow overflow-hidden rounded-xl md:max-h-[45rem] md:max-w-sm">
         <Page
           lang={lang}
@@ -323,17 +509,26 @@ const App = () => {
           body={pageBody}
           numVocab={vocabList.length}
           pageNumber={pageNumber}
-          onTokenClick={onDefine}
+          onTokenClick={handleDefine}
+          onFlip={handleFlip}
+          onReview={() => handleReview()}
+          onVocab={() => setIsVocabSheetVisible(true)}
         />
       </main>
-      <footer></footer>
-      {/* Modal */}
-      {vocab && (
-        <VocabTooltip
-          vocab={vocab}
-          onClose={() => closeVocab()}
-        />
-      )}
+
+      {/* Tooltip */}
+      <VocabTooltip
+        track={vocabEl}
+        vocab={vocab}
+        onClose={() => closeVocab()}
+        onAdd={() => handleAddVocab(vocab)}
+      />
+
+      <VocabSheet
+        visible={isVocabSheetVisible}
+        vocabList={vocabList}
+        onClose={() => setIsVocabSheetVisible(false)}
+      />
     </div>
   )
 }

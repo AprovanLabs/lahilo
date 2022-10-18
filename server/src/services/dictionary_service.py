@@ -77,7 +77,13 @@ class DictionaryService:
         return self._lang_dict.entries.get(word)
 
     def define(self, word: str) -> Optional[str]:
+        word = word.lower()
+
         definitions = self.translate(word)
+
+        # Try to get with 's'
+        if definitions is None:
+            definitions = self.translate(word.trim("s"))
 
         if definitions is None:
             return ""
