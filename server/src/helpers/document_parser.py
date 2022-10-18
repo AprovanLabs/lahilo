@@ -11,6 +11,7 @@ from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel
 from services import DictionaryService
+from util import clean, is_basic
 
 
 Language = Union[Literal["en-us"], Literal["es-ar"]]
@@ -59,26 +60,51 @@ class DocumentParser:
         return Document(lang=lang, chapters={i: c for i, c in enumerate(chapters)})
 
     @classmethod
-    def _compare_chapter(cls, doc1: Document, chapter1_id: str, doc2: Document, chapter2_id: str) -> int:
-        chapter1_words = set(doc1.chapters.get(chapter1_id).split(" "))
-        chapter2_original_words = set(
-            doc2.chapters.get(chapter2_id).split(" "))
+    def _compare_chapter(
+        cls, doc1: Document, chapter1_id: str, doc2: Document, chapter2_id: str
+    ) -> int:
+        chapter1_words = set(
+            [
+                clean(w)
+                for w in doc1.chapters.get(chapter1_id).split(" ")
+                if not is_basic(w)
+            ]
+        )
 
-        dictionary_service = DictionaryService(
-            from_lang=doc1.lang, to_lang=doc2.lang)
+        chapter2_original_words = set(
+            [
+                clean(w)
+                for w in doc2.chapters.get(chapter2_id).split(" ")
+                if not is_basic(w)
+            ]
+        )
+
+        dictionary_service = DictionaryService(from_lang=doc2.lang, to_lang=doc1.lang)
 
         chapter2_words = set()
         for original_word in chapter2_original_words:
             definitions = dictionary_service.translate(original_word)
 
             if definitions is None:
+                chapter2_words.add(original_word)
                 continue
 
             for definition in definitions:
                 for word in definition.words:
-                    chapter2_words.add(word)
+                    if is_basic(word):
+                        continue
 
-        return len(chapter1_words.union(chapter2_words)) / len(chapter1_words.symmetric_difference(chapter2_words))
+                    chapter2_words.add(clean(word))
+
+        # # unique in common / # unique in first chapter
+        return (
+            len(chapter1_words)
+            - len(
+                chapter1_words.union(chapter2_words).symmetric_difference(
+                    chapter2_words
+                )
+            )
+        ) / len(chapter1_words)
 
     @classmethod
     def match(cls, doc1: Document, doc2: Document) -> Dict[str, str]:
@@ -90,8 +116,7 @@ class DocumentParser:
             best_matching_chapter_id = None
             for chapter2_id in doc2.chapters.keys():
                 # Score match
-                score = cls._compare_chapter(
-                    doc1, chapter1_id, doc2, chapter2_id)
+                score = cls._compare_chapter(doc1, chapter1_id, doc2, chapter2_id)
 
                 if score > best_match_score:
                     best_match_score = score
@@ -99,7 +124,8 @@ class DocumentParser:
 
             if best_matching_chapter_id in mapped_chapters:
                 logging.error(
-                    f"Matched a chapter to two source chapters: {chapter1_id} -> {best_matching_chapter_id}")
+                    f"Matched a chapter to two source chapters: {chapter1_id} -> {best_matching_chapter_id}"
+                )
 
             print(best_match_score)
 
