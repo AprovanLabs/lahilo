@@ -3,11 +3,15 @@ from typing import List, Any, Optional, Tuple
 from pydantic import BaseModel, Field
 from pathlib import Path
 import re
+import pickle
+
+import spacy
 
 from util import clean, is_basic
 
 
 class Definition(BaseModel, allow_population_by_field_name=True):
+    lemma: str
     word: str
     words: List[str]
     definition: str
@@ -23,16 +27,58 @@ class LangDict(BaseModel, allow_population_by_field_name=True):
 
 
 class DictionaryService:
-    def __init__(self, *, from_lang, to_lang):
+    def __init__(self, from_lang: str, to_lang: str):
         self._from_lang = from_lang
         self._to_lang = to_lang
 
-        self._lang_dict = DictionaryService.load_lang_dict(
-            self._from_lang, self._to_lang
+        base_lang, *_ = from_lang.split("-")
+        self._nlp = self.nlp(base_lang)
+
+        lang_dict = self._load_lang_dict()
+        if lang_dict is None:
+            lang_dict = self.load_lang_dict(self._from_lang, self._to_lang)
+
+        self._lang_dict = lang_dict
+
+    def _serialize_path(self):
+        return (
+            Path(__file__).parent.absolute()
+            / f"../resources/{self._from_lang}/{self._to_lang}/lang_dict.pickle"
         )
 
+    def _load_lang_dict(self):
+        try:
+            with open(
+                self._serialize_path(),
+                "rb",
+            ) as f:
+                return pickle.loads(f.read())
+        except Exception as e:
+            return None
+
+    def dump(self):
+        output = self._serialize_path()
+        output.parent.mkdir(exist_ok=True, parents=True)
+
+        with open(
+            output,
+            "wb+",
+        ) as f:
+            f.write(pickle.dumps(self.lang_dict))
+
+    @property
+    def lang_dict(self) -> LangDict:
+        return self._lang_dict
+
     @classmethod
-    def parse_definition(cls, line: str) -> Definition:
+    def nlp(cls, base_lang: str):
+        lang_model = {"es": "es_core_news_sm", "en": "en_core_web_sm"}.get(
+            base_lang, base_lang
+        )
+
+        return spacy.load(lang_model, disable=["parser", "ner"])
+
+    def parse_definition(self, line: str) -> Definition:
         # word {part_of_speech} [more] :: definition (ie)
         pattern = r"(?P<word>[^\{]+)\{(?P<part_of_speech>[^\}]*)\}[^\[\:]*(?P<more>[\[]*\[[^\]]*\])?[\s\:]*(?P<definition>[^\(]*)\(?(?P<ie>[^\)]*)"
 
@@ -63,9 +109,11 @@ class DictionaryService:
             )
 
             word = clean(word)
+            lemma = self.lemmatize(word)
 
             return Definition(
-                word=None if word is None else word.strip(),
+                lemma=lemma,
+                word=word,
                 part_of_speech=None
                 if part_of_speech is None
                 else part_of_speech.strip(),
@@ -75,11 +123,10 @@ class DictionaryService:
                 ie=ie,
             )
 
-        except Exception:
-            logging.debug(f"Failed to parse line: '{line}'")
+        except Exception as e:
+            logging.info(f"Failed to parse line '{line}': {e}")
 
-    @classmethod
-    def load_lang_dict(cls, from_lang: str, to_lang: str):
+    def load_lang_dict(self, from_lang: str, to_lang: str):
         """Load language-to-language dictionary file
 
         Example:
@@ -100,42 +147,36 @@ class DictionaryService:
                 if line[0] == "#":
                     continue
 
-                definition = cls.parse_definition(line)
+                definition = self.parse_definition(line)
 
                 if definition is None:
                     continue
 
                 definitions = []
-                if definition.word in entries:
-                    definitions = entries.get(definition.word)
+                if definition.lemma in entries:
+                    definitions = entries.get(definition.lemma)
 
                 definitions.append(definition)
 
-                entries.update({definition.word: definitions})
+                entries[definition.lemma] = definitions
 
         return LangDict(from_lang=from_lang, to_lang=to_lang, entries=entries)
 
+    def lemmatize(self, word: str) -> str:
+        doc = self._nlp(word)
+        return next(iter([token.lemma_ for token in doc]), word)
+
     def translate(self, word: str) -> Optional[Definition]:
-        return self._lang_dict.entries.get(word)
+        if word is None:
+            return None
 
-    def define(self, word: str) -> Optional[str]:
-        word = word.lower()
+        word = clean(word)
+        lemma = self.lemmatize(word)
 
-        definitions = self.translate(word)
+        return self._lang_dict.entries.get(lemma)
 
-        # Try to get with 's'
-        if definitions is None:
-            definitions = self.translate(word.trim("s"))
-
-        if definitions is None:
-            return ""
-
-        return "\n".join(
-            [
-                f"({definition.part_of_speech}) {definition.definition}"
-                for definition in definitions
-            ]
-        )
+    def define(self, word: str) -> Optional[List[Definition]]:
+        return self.translate(word)
 
 
 class DictionaryFactory:

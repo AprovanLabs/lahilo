@@ -118,6 +118,8 @@ class DocumentParser:
                 # Score match
                 score = cls._compare_chapter(doc1, chapter1_id, doc2, chapter2_id)
 
+                logging.info(f"Score {chapter1_id} / {chapter2_id}: {score}")
+
                 if score > best_match_score:
                     best_match_score = score
                     best_matching_chapter_id = chapter2_id
@@ -126,8 +128,6 @@ class DocumentParser:
                 logging.error(
                     f"Matched a chapter to two source chapters: {chapter1_id} -> {best_matching_chapter_id}"
                 )
-
-            print(best_match_score)
 
             mapped_chapters.add(best_matching_chapter_id)
             chapter_map.update({chapter1_id: best_matching_chapter_id})

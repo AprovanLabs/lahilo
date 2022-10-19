@@ -13,7 +13,6 @@ logging.info("Starting API")
 app = FastAPI()
 
 origins = ["*"]
-# "http://lahilo-web.onrender.com", "https://lahilo-web.onrender.com"
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,

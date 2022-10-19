@@ -1,5 +1,5 @@
 def clean(word: str) -> str:
-    return word.strip("`~!@#$%^&*()_+=-[{]}\|;:'\",<.>/?\n").lower()
+    return word.strip(" `~!@#$%^&*()_+=-[{]}\|;:'\",<.>/?\n").lower()
 
 
 def is_basic(word: str) -> bool:

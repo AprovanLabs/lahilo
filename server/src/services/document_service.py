@@ -1,6 +1,5 @@
 from typing import List, Tuple
 
-from services import DictionaryService
 from helpers import DocumentParser, Document
 
 
@@ -11,8 +10,7 @@ class DocumentService:
 
         if preload is not None:
             for document_id, lang in preload:
-                self._documents.get(
-                    document_id=document_id, lang=lang)
+                self._documents.get(document_id=document_id, lang=lang)
 
     @classmethod
     def _key(cls, *, document_id: str, lang: str):
@@ -20,21 +18,20 @@ class DocumentService:
 
     def _read_document(self, *, document_id: str, lang: str) -> str:
         return DocumentParser.parse(
-            f"{self._document_dir}/{lang}/{document_id}.epub",
-            lang=lang
+            f"{self._document_dir}/{lang}/{document_id}.epub", lang=lang
         )
 
     def get(self, *, document_id: str, lang: str) -> Document:
         document = self._documents.get(
-            DocumentService._key(document_id=document_id, lang=lang))
+            DocumentService._key(document_id=document_id, lang=lang)
+        )
 
         if document is None:
-            document = self._read_document(
-                document_id=document_id, lang=lang)
+            document = self._read_document(document_id=document_id, lang=lang)
 
-            self._documents.update({
-                DocumentService._key(document_id=document_id, lang=lang): document
-            })
+            self._documents.update(
+                {DocumentService._key(document_id=document_id, lang=lang): document}
+            )
 
         return document
 
