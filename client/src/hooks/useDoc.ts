@@ -1,0 +1,224 @@
+import { useCallback, useMemo, useState } from 'react'
+import { API_URL } from '../constants'
+import { clean } from '../utils/string'
+
+export type Word = {
+  token: string
+  clean: string
+}
+
+export type Definition = {
+  definition: string
+  ie: string
+  lemma: string
+  more: string
+  partOfSpeech: string
+  word: string
+  words: string[]
+}
+
+type DocumentIndexEntry = {
+  chapterNum: number
+  numCharacters: number
+  title?: string
+}
+
+export type Document = {
+  id: string
+  title: string
+  numChapters: number
+  index: DocumentIndexEntry[]
+}
+
+type Chapter = {
+  body: string
+  numPages: number
+}
+
+const NUM_CHARACTERS_PER_PAGE = 500
+
+const calculateChapterPageNumStart = (
+  doc: Document,
+  chapterNum: number,
+  numCharactersPerPage: number,
+): number => {
+  if (!doc?.index?.length) return 0
+
+  const numPagesInPriorChapters: number = doc.index.reduce(
+    (num, indexEntry) => {
+      if (+indexEntry.chapterNum >= chapterNum) return num
+
+      return (
+        num +
+        Math.ceil(
+          indexEntry.numCharacters / numCharactersPerPage,
+        )
+      )
+    },
+    0,
+  )
+
+  return numPagesInPriorChapters + 1
+}
+
+const useDoc = ({
+  docId,
+  lang,
+  numCharactersPerPage = NUM_CHARACTERS_PER_PAGE,
+}: {
+  docId: string
+  lang: string
+  numCharactersPerPage?: number
+}) => {
+  const [doc, setDoc] = useState<Document | undefined>()
+  const [isDocLoading, setIsDocLoading] = useState(false)
+
+  const [pageNum, setPageNum] = useState(1)
+
+  const [chapter, setChapter] = useState<
+    Chapter | undefined
+  >()
+  const [chapterNum, setChapterNum] = useState(1)
+  const [isChapterLoading, setIsChapterLoading] =
+    useState(false)
+
+  useMemo(() => {
+    const query = async () => {
+      setIsDocLoading(true)
+      const response = await fetch(
+        `${API_URL}/docs/${docId}/overview?lang=${lang}`,
+      )
+      setIsDocLoading(false)
+
+      const doc = await response.json()
+
+      setDoc(doc)
+    }
+
+    return query().catch(() => setIsDocLoading(false))
+  }, [docId, lang])
+
+  const chapterPageNumStart = useMemo(() => {
+    debugger
+    if (!doc) return 1
+
+    return calculateChapterPageNumStart(
+      doc,
+      chapterNum,
+      numCharactersPerPage,
+    )
+  }, [doc, chapterNum, numCharactersPerPage])
+
+  const chapterNumPages = useMemo(() => {
+    if (!doc) return 1
+
+    const chapterIndexEntry = doc.index.find(
+      ({ chapterNum: cn }) => cn === chapterNum,
+    )
+
+    if (!chapterIndexEntry) return 1
+
+    return Math.ceil(
+      chapterIndexEntry.numCharacters /
+        numCharactersPerPage,
+    )
+  }, [chapterNum, doc, numCharactersPerPage])
+
+  useMemo(() => {
+    if (!docId || isDocLoading) return
+
+    const query = async () => {
+      setIsChapterLoading(true)
+      const response = await fetch(
+        `${API_URL}/docs/${docId}/chapters/${chapterNum}?lang=${lang}`,
+      )
+      setIsChapterLoading(false)
+
+      const chapterBody = await response.text()
+
+      const numPages = Math.ceil(
+        chapterBody.length / NUM_CHARACTERS_PER_PAGE,
+      )
+
+      setChapter({
+        body: chapterBody,
+        numPages,
+      })
+    }
+
+    query().catch(() => setIsChapterLoading(false))
+  }, [lang, docId, chapterNum, isDocLoading])
+
+  const onPageNumChange = useCallback(
+    (delta: number) => {
+      if (!chapter || !doc) return
+
+      const newPageNum = pageNum + delta
+
+      if (newPageNum <= 0) return
+
+      setPageNum(newPageNum)
+
+      // Can use existing chapter
+      if (
+        newPageNum > chapterPageNumStart &&
+        newPageNum < chapterPageNumStart + chapterNumPages
+      ) {
+        return
+      }
+
+      const newChapterNum =
+        delta > 0 ? chapterNum + 1 : chapterNum - 1
+
+      if (newChapterNum <= 0) return
+
+      setChapterNum(newChapterNum)
+    },
+    [
+      chapter,
+      doc,
+      pageNum,
+      chapterNum,
+      chapterNumPages,
+      chapterPageNumStart,
+    ],
+  )
+
+  const pageBody = useMemo(() => {
+    debugger
+    if (!chapter) return
+
+    const numCharactersStart =
+      numCharactersPerPage * (pageNum - chapterPageNumStart)
+
+    return chapter.body.slice(
+      numCharactersStart,
+      numCharactersStart + numCharactersPerPage,
+    )
+  }, [
+    chapter,
+    chapterPageNumStart,
+    numCharactersPerPage,
+    pageNum,
+  ])
+
+  const words: Word[] | undefined = useMemo(() => {
+    if (!pageBody) return
+
+    return pageBody
+      .split(' ')
+      .map((s) => s.trim())
+      .filter((s) => s)
+      .map((s) => ({ token: s, clean: clean(s) }))
+  }, [pageBody])
+
+  return {
+    doc,
+    pageNum,
+    onPageNumChange,
+    words,
+    isLoading: isChapterLoading || isDocLoading,
+  }
+}
+
+export default useDoc

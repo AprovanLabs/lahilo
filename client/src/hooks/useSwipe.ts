@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const useSwipe = () => {
   const [touchStartX, setTouchStartX] = useState(0)
@@ -13,7 +13,6 @@ const useSwipe = () => {
 
   useEffect(() => {
     const handleStart = (e: any) => {
-      console.log(e)
       if (e.changedTouches) {
         setTouchStartX(e.changedTouches[0].screenX)
         return

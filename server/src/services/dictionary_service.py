@@ -4,8 +4,7 @@ from pydantic import BaseModel, Field
 from pathlib import Path
 import re
 import pickle
-
-import spacy
+from functools import lru_cache
 
 from util import clean, is_basic
 
@@ -76,6 +75,8 @@ class DictionaryService:
             base_lang, base_lang
         )
 
+        import spacy
+
         return spacy.load(lang_model, disable=["parser", "ner"])
 
     def parse_definition(self, line: str) -> Definition:
@@ -95,18 +96,20 @@ class DictionaryService:
             definition = None if definition is None else definition.strip()
             ie = None if ie is None else ie.strip()
 
-            words = list(
-                set(
-                    [
-                        clean(c)
-                        for c in [
-                            *(definition or "").split(" "),
-                            *(ie or "").split(" "),
-                        ]
-                        if not is_basic(c)
+            words = set(
+                [
+                    self.lemmatize(w)
+                    for w in [
+                        *(definition or "").split(" "),
+                        *(ie or "").split(" "),
                     ]
-                )
+                ]
             )
+
+            if len(words) > 1:
+                words = [w for w in words if not is_basic(w)]
+            else:
+                words = list(words)
 
             word = clean(word)
             lemma = self.lemmatize(word)
@@ -162,15 +165,18 @@ class DictionaryService:
 
         return LangDict(from_lang=from_lang, to_lang=to_lang, entries=entries)
 
-    def lemmatize(self, word: str) -> str:
+    @lru_cache(maxsize=None)
+    def _lemmatize(self, word: str) -> str:
         doc = self._nlp(word)
         return next(iter([token.lemma_ for token in doc]), word)
+
+    def lemmatize(self, word: str) -> str:
+        return self._lemmatize(clean(word))
 
     def translate(self, word: str) -> Optional[Definition]:
         if word is None:
             return None
 
-        word = clean(word)
         lemma = self.lemmatize(word)
 
         return self._lang_dict.entries.get(lemma)

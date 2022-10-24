@@ -4,6 +4,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from services import DictionaryFactory, DocumentService
+from helpers import DocumentOverview
 
 logging.info("Loading dictionary")
 dictionary_factory = DictionaryFactory(preload=[("es-ar", "en-us")])
@@ -32,10 +33,15 @@ async def root():
     return {"status": "ok"}
 
 
-@app.get("/books/{book_id}/chapters/{chapter_id}")
-async def get_chapter(book_id: str, chapter_id: str, lang: str) -> str:
+@app.get("/docs/{document_id}/overview")
+async def get_doc(document_id: str, lang: str) -> DocumentOverview:
+    return document_service.get_overview(document_id=document_id, lang=lang)
+
+
+@app.get("/docs/{document_id}/chapters/{chapter_num}")
+async def get_chapter(document_id: str, chapter_num: str, lang: str) -> str:
     return document_service.get_chapter(
-        document_id=book_id, lang=lang, chapter_id=chapter_id
+        document_id=document_id, lang=lang, chapter_num=chapter_num
     )
 
 
