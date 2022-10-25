@@ -14,18 +14,18 @@ services:
       - key: LANGUAGE_PAIRS
         value: es-ar,en-us;en-us,es-ar
 
-  - type: web
-    name: lahilo-web
-    env: static
-    rootDir: client
-    buildCommand: yarn build client
-    staticPublishPath: ./build
-    autoDeploy: true
-    headers:
-      - path: /*
-        name: X-Frame-Options
-        value: sameorigin
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+  # - type: web
+  #   name: lahilo-web
+  #   env: static
+  #   rootDir: client
+  #   buildCommand: yarn build client
+  #   staticPublishPath: ./build
+  #   autoDeploy: true
+  #   headers:
+  #     - path: /*
+  #       name: X-Frame-Options
+  #       value: sameorigin
+  #   routes:
+  #     - type: rewrite
+  #       source: /*
+  #       destination: /index.html

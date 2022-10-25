@@ -32,7 +32,7 @@ export type Document = {
 
 type Chapter = {
   body: string
-  numPages: number
+  numPages?: number
 }
 
 const NUM_CHARACTERS_PER_PAGE = 500
@@ -63,11 +63,13 @@ const calculateChapterPageNumStart = (
 
 const useDoc = ({
   docId,
-  lang,
+  fromLang,
+  toLang,
   numCharactersPerPage = NUM_CHARACTERS_PER_PAGE,
 }: {
   docId: string
-  lang: string
+  fromLang: string
+  toLang: string
   numCharactersPerPage?: number
 }) => {
   const [doc, setDoc] = useState<Document | undefined>()
@@ -78,6 +80,8 @@ const useDoc = ({
   const [chapter, setChapter] = useState<
     Chapter | undefined
   >()
+  const [translatedChapter, setTranslatedChapter] =
+    useState<Chapter | undefined>()
   const [chapterNum, setChapterNum] = useState(1)
   const [isChapterLoading, setIsChapterLoading] =
     useState(false)
@@ -86,7 +90,7 @@ const useDoc = ({
     const query = async () => {
       setIsDocLoading(true)
       const response = await fetch(
-        `${API_URL}/docs/${docId}/overview?lang=${lang}`,
+        `${API_URL}/docs/${docId}/overview?lang=${fromLang}`,
       )
       setIsDocLoading(false)
 
@@ -96,7 +100,7 @@ const useDoc = ({
     }
 
     return query().catch(() => setIsDocLoading(false))
-  }, [docId, lang])
+  }, [docId, fromLang])
 
   const chapterPageNumStart = useMemo(() => {
     debugger
@@ -130,11 +134,14 @@ const useDoc = ({
     const query = async () => {
       setIsChapterLoading(true)
       const response = await fetch(
-        `${API_URL}/docs/${docId}/chapters/${chapterNum}?lang=${lang}`,
+        `${API_URL}/docs/${docId}/chapters/${chapterNum}?fromLang=${fromLang}&toLang=${toLang}`,
       )
       setIsChapterLoading(false)
 
-      const chapterBody = await response.text()
+      const {
+        original: chapterBody,
+        translated: translatedChapterBody,
+      } = await response.json()
 
       const numPages = Math.ceil(
         chapterBody.length / NUM_CHARACTERS_PER_PAGE,
@@ -144,10 +151,11 @@ const useDoc = ({
         body: chapterBody,
         numPages,
       })
+      setTranslatedChapter({ body: translatedChapterBody })
     }
 
     query().catch(() => setIsChapterLoading(false))
-  }, [lang, docId, chapterNum, isDocLoading])
+  }, [fromLang, toLang, docId, chapterNum, isDocLoading])
 
   const onPageNumChange = useCallback(
     (delta: number) => {
@@ -212,11 +220,18 @@ const useDoc = ({
       .map((s) => ({ token: s, clean: clean(s) }))
   }, [pageBody])
 
+  const translation: string | undefined = useMemo(() => {
+    if (!translatedChapter) return
+
+    return translatedChapter.body
+  }, [translatedChapter])
+
   return {
     doc,
     pageNum,
     onPageNumChange,
     words,
+    translation,
     isLoading: isChapterLoading || isDocLoading,
   }
 }

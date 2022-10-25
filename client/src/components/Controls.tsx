@@ -12,11 +12,11 @@ export const Control = ({
   children,
   onClick = () => {},
 }: React.PropsWithChildren<ControlProps>) => (
-  <div className="relative flex h-24 w-20 cursor-pointer flex-col justify-center rounded-md bg-white px-2 py-4 transition ease-in-out hover:bg-slate-300 hover:opacity-80">
-    <div
-      className="flex h-full select-none justify-center text-3xl"
-      onClick={onClick}
-    >
+  <div
+    className="relative flex h-24 w-20 cursor-pointer flex-col justify-center rounded-md bg-white px-2 py-4 transition ease-in-out hover:bg-slate-300 hover:opacity-80"
+    onClick={onClick}
+  >
+    <div className="flex h-full select-none justify-center text-3xl">
       {children}
     </div>
     {tag}

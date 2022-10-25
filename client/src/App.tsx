@@ -17,6 +17,9 @@ type PageProps = {
   document?: Document
   words?: Word[]
   pageNum?: number
+  translation?: string
+  fromLang: string
+  toLang: string
   numVocab: number
   lang: string
   isLoading: boolean
@@ -42,85 +45,107 @@ const CloseButton: React.FC<
 const Page = ({
   document,
   words,
+  translation,
   pageNum,
   numVocab,
+  fromLang,
+  toLang,
   lang,
   onWordClick,
   onFlip,
   onReview,
   onVocab,
   isLoading,
-}: PageProps) => (
-  <div className="relative flex h-full flex-col justify-between bg-white px-12 pt-8">
-    <div className="max-h-[90%] overflow-hidden">
-      {!document && !isLoading && (
-        <div className="w-full text-center">
-          Failed to load document
-        </div>
-      )}
-      {!document && isLoading && (
-        <div className="flex animate-pulse ">
-          <div className="flex-1 space-y-6 py-1">
-            <div className="h-2 rounded bg-slate-200 "></div>
+}: PageProps) => {
+  const isTranslation = lang !== fromLang
+
+  return (
+    <div className="relative flex h-full flex-col justify-between bg-white px-12 pt-8">
+      <div className="relative h-full max-h-[90%] overflow-hidden">
+        {!document && !isLoading && (
+          <div className="w-full text-center">
+            Failed to load document
           </div>
-        </div>
-      )}
-      {document && (
-        <h1 className="mx-[2px] mb-4 flex select-none justify-between text-lg font-extrabold">
-          <span>{document.title}</span>
-          <span>{pageNum}</span>
-        </h1>
-      )}
-      {isLoading && (
-        <div className="max-h-[90%] w-full max-w-xs rounded-lg bg-white">
-          <div className="flex animate-pulse ">
+        )}
+        {!document && isLoading && (
+          <div className="mt-2 mb-8 flex animate-pulse">
             <div className="flex-1 space-y-6 py-1">
-              <div className="h-2 rounded bg-slate-200 "></div>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="col-span-2 h-2 rounded bg-slate-200 "></div>
-                <div className="col-span-1 h-2 rounded bg-slate-200 "></div>
-              </div>
-              <div className="h-2 rounded bg-slate-200 "></div>
+              <div className="h-2 rounded bg-slate-200"></div>
+              <div className="h-2 w-1/2 rounded bg-slate-200"></div>
             </div>
           </div>
-        </div>
-      )}
-      {!isLoading && words && (
-        <p className="leading-8">
-          {words.map((word: Word, index: number) => (
-            <>
-              {/* Spacer. Allows word-wrapping */}
-              {index !== 0 && (
-                <span
-                  className="display-none select-none"
-                  key={`spacer-${index}`}
+        )}
+        {document && (
+          <h1 className="absolute mx-[2px] mb-4 flex select-none justify-between text-lg font-extrabold">
+            <span>{document.title}</span>
+            <span
+              className={`${isTranslation && 'opacity-20'}`}
+            >
+              {pageNum}
+            </span>
+          </h1>
+        )}
+        {isLoading && (
+          <div className="mt-20 max-h-[90%] w-full max-w-xs rounded-lg bg-white">
+            <div className="flex animate-pulse ">
+              <div className="flex-1 space-y-6 py-1">
+                <div className="h-2 rounded bg-slate-200 "></div>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="col-span-2 h-2 rounded bg-slate-200 "></div>
+                  <div className="col-span-1 h-2 rounded bg-slate-200 "></div>
+                </div>
+                <div className="h-2 rounded bg-slate-200 "></div>
+              </div>
+            </div>
+          </div>
+        )}
+        {translation && (
+          <p
+            className={`absolute top-0 left-0 mt-20 h-full w-full select-none overflow-y-auto leading-[2rem] ${
+              !isTranslation &&
+              'pointer-events-none opacity-0'
+            }`}
+          >
+            {translation}
+          </p>
+        )}
+        {!isLoading && words && !isTranslation && (
+          <p className="mt-20 leading-8">
+            {words.map((word: Word, index: number) => (
+              <>
+                {/* Spacer. Allows word-wrapping */}
+                {index !== 0 && (
+                  <span
+                    className="display-none select-none"
+                    key={`spacer-${index}`}
+                  >
+                    {' '}
+                  </span>
+                )}
+                <Token
+                  onClick={(event) =>
+                    onWordClick(event, word)
+                  }
+                  key={`${word.token}-${index}`}
                 >
-                  {' '}
-                </span>
-              )}
-              <Token
-                onClick={(event) =>
-                  onWordClick(event, word)
-                }
-                key={`${word.token}-${index}`}
-              >
-                {word.token}
-              </Token>
-            </>
-          ))}
-        </p>
-      )}
-    </div>
+                  {word.token}
+                </Token>
+              </>
+            ))}
+          </p>
+        )}
+      </div>
 
-    <Controls
-      numVocab={numVocab}
-      lang={lang}
-      onFlip={onFlip}
-      onReview={onReview}
-      onVocab={onVocab}
-    />
-  </div>
-)
+      <Controls
+        numVocab={numVocab}
+        lang={lang}
+        onFlip={onFlip}
+        onReview={onReview}
+        onVocab={onVocab}
+      />
+    </div>
+  )
+}
 
 const DefinitionText = ({
   vocab,
@@ -342,14 +367,14 @@ const VocabSheet = ({
       >
         <CloseButton
           onClick={() => onRemove(vocab)}
-          className="absolute top-2 right-2"
+          className="absolute top-2 right-2 bg-red-400 text-white"
         />
         <DefinitionText vocab={vocab} />
       </div>
     ))}
     <CloseButton
       onClick={onClose}
-      className="absolute right-2 top-2"
+      className="bg-red absolute right-2 top-2"
     />
   </div>
 )
@@ -358,6 +383,8 @@ const App = () => {
   const [fromLang] = useState('es-ar')
   const [toLang] = useState('en-us')
   const [lang, setLang] = useState(fromLang)
+
+  const isTranslation = lang !== fromLang
 
   const [vocabEl, setVocabEl] = useState<
     HTMLElement | undefined
@@ -370,8 +397,9 @@ const App = () => {
     pageNum,
     onPageNumChange,
     words,
+    translation,
     isLoading: isDocLoading,
-  } = useDoc({ docId: DOC_ID, lang })
+  } = useDoc({ docId: DOC_ID, fromLang, toLang })
 
   const {
     add: handleAddVocab,
@@ -410,10 +438,14 @@ const App = () => {
 
   // Turn page on swipe
   useEffect(() => {
-    if (direction && Math.abs(direction) > 120) {
+    if (
+      direction &&
+      Math.abs(direction) > 120 &&
+      !isTranslation
+    ) {
       onPageNumChange(Math.sign(direction))
     }
-  }, [direction, onPageNumChange])
+  }, [direction, onPageNumChange, isTranslation])
 
   return (
     <div className="absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400">
@@ -422,13 +454,21 @@ const App = () => {
       </header>
 
       <div className="display-none md:display-block absolute left-1/4 top-1/2 -ml-8 transition ease-in-out hover:-translate-x-2 lg:left-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
-        <PageTurner onClick={() => onPageNumChange(-1)}>
+        <PageTurner
+          onClick={() =>
+            !isTranslation && onPageNumChange(-1)
+          }
+        >
           ←
         </PageTurner>
       </div>
 
       <div className="display-none md:display-block absolute right-1/4 top-1/2 -mr-8 transition ease-in-out hover:translate-x-2 lg:right-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
-        <PageTurner onClick={() => onPageNumChange(1)}>
+        <PageTurner
+          onClick={() =>
+            !isTranslation && onPageNumChange(1)
+          }
+        >
           →
         </PageTurner>
       </div>
@@ -439,7 +479,10 @@ const App = () => {
           isLoading={isDocLoading}
           document={doc}
           words={words}
+          translation={translation}
           numVocab={vocabList.length}
+          fromLang={fromLang}
+          toLang={toLang}
           pageNum={pageNum}
           onWordClick={handleDefine}
           onFlip={handleFlip}
