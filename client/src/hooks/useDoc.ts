@@ -193,7 +193,6 @@ const useDoc = ({
   )
 
   const pageBody = useMemo(() => {
-    debugger
     if (!chapter) return
 
     const numCharactersStart =
@@ -230,6 +229,7 @@ const useDoc = ({
     doc,
     pageNum,
     onPageNumChange,
+    setPageNum,
     words,
     translation,
     isLoading: isChapterLoading || isDocLoading,

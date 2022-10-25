@@ -6,12 +6,12 @@ import React, {
 } from 'react'
 import logo from './logo.svg'
 import useSwipe from './hooks/useSwipe'
-import { DOC_ID } from './constants'
 import useDoc, { Document, Word } from './hooks/useDoc'
 import Controls from './components/Controls'
 import Token from './components/Token'
 import { stripPunctuation } from './utils/string'
 import useVocab, { Vocab } from './hooks/useVocab'
+import useSession from './hooks/useSession'
 
 type PageProps = {
   document?: Document
@@ -79,7 +79,9 @@ const Page = ({
           <h1 className="absolute mx-[2px] mb-4 flex select-none justify-between text-lg font-extrabold">
             <span>{document.title}</span>
             <span
-              className={`${isTranslation && 'opacity-20'}`}
+              className={`east-out transition ${
+                isTranslation && 'opacity-20'
+              }`}
             >
               {pageNum}
             </span>
@@ -151,7 +153,7 @@ const DefinitionText = ({
   vocab,
   isLoading = false,
 }: {
-  vocab: Vocab
+  vocab?: Vocab
   isLoading?: boolean
 }) => {
   const { word, definitions } = vocab || {}
@@ -161,11 +163,13 @@ const DefinitionText = ({
 
   return (
     <div className="flex flex-col">
-      <b className="pb-2">
-        {isNoDefinition
-          ? stripPunctuation(word.token || '')
-          : word.clean}
-      </b>
+      {word && (
+        <b className="pb-2">
+          {isNoDefinition
+            ? stripPunctuation(word.token || '')
+            : word.clean}
+        </b>
+      )}
       {isLoading && (
         <div className="inline-flex cursor-not-allowed items-center px-1 text-sm text-black">
           <svg
@@ -310,7 +314,7 @@ const VocabTooltip = ({
           !track ? 'opacity-0' : ''
         }`}
       >
-        {vocab && (
+        {track && (
           <div className="max-h-32 overflow-y-auto">
             <DefinitionText
               vocab={vocab}
@@ -380,8 +384,10 @@ const VocabSheet = ({
 )
 
 const App = () => {
-  const [fromLang] = useState('es-ar')
-  const [toLang] = useState('en-us')
+  const { session, save } = useSession()
+
+  const [fromLang, setFromLang] = useState(session.fromLang)
+  const [toLang, setToLang] = useState(session.toLang)
   const [lang, setLang] = useState(fromLang)
 
   const isTranslation = lang !== fromLang
@@ -396,10 +402,15 @@ const App = () => {
     doc,
     pageNum,
     onPageNumChange,
+    setPageNum,
     words,
     translation,
     isLoading: isDocLoading,
-  } = useDoc({ docId: DOC_ID, fromLang, toLang })
+  } = useDoc({
+    docId: session.docId,
+    fromLang,
+    toLang,
+  })
 
   const {
     add: handleAddVocab,
@@ -408,8 +419,16 @@ const App = () => {
     vocab,
     setVocab,
     vocabList,
+    setVocabList,
     isLoading: isVocabLoading,
   } = useVocab({ fromLang, toLang })
+
+  useEffect(() => {
+    if (!session) return
+
+    setPageNum(session.pageNum)
+    setVocabList(session.vocabList || [])
+  }, [setPageNum, session, setVocabList])
 
   const direction = useSwipe()
 
@@ -446,6 +465,28 @@ const App = () => {
       onPageNumChange(Math.sign(direction))
     }
   }, [direction, onPageNumChange, isTranslation])
+
+  // Save session on changes
+  useEffect(() => {
+    if (!doc) return
+
+    save({
+      ...session,
+      fromLang,
+      toLang,
+      pageNum,
+      docId: doc.id,
+      vocabList,
+    })
+  }, [
+    doc,
+    fromLang,
+    pageNum,
+    save,
+    session,
+    toLang,
+    vocabList,
+  ])
 
   return (
     <div className="absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400">

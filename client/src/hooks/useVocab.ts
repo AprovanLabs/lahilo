@@ -43,10 +43,6 @@ const useVocab = ({
     [setVocabList],
   )
 
-  useEffect(() => {
-    console.log('vocab', vocabList)
-  }, [vocabList])
-
   const define = useCallback(
     (word: Word) => {
       const query = async () => {
@@ -81,6 +77,7 @@ const useVocab = ({
     remove,
     define,
     vocabList,
+    setVocabList,
     setVocab,
     vocab,
     isLoading,
