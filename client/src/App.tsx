@@ -76,7 +76,7 @@ const Page = ({
           </div>
         )}
         {document && (
-          <h1 className="absolute mx-[2px] mb-4 flex select-none justify-between text-lg font-extrabold">
+          <h1 className="absolute mx-[2px] mb-4 flex w-[95%] select-none justify-between text-lg font-extrabold">
             <span>{document.title}</span>
             <span
               className={`east-out transition ${
@@ -386,8 +386,8 @@ const VocabSheet = ({
 const App = () => {
   const { session, save } = useSession()
 
-  const [fromLang, setFromLang] = useState(session.fromLang)
-  const [toLang, setToLang] = useState(session.toLang)
+  const [fromLang] = useState(session.fromLang)
+  const [toLang] = useState(session.toLang)
   const [lang, setLang] = useState(fromLang)
 
   const isTranslation = lang !== fromLang
@@ -402,7 +402,7 @@ const App = () => {
     doc,
     pageNum,
     onPageNumChange,
-    setPageNum,
+    setCharacterNum,
     words,
     translation,
     isLoading: isDocLoading,
@@ -426,9 +426,9 @@ const App = () => {
   useEffect(() => {
     if (!session) return
 
-    setPageNum(session.pageNum)
+    setCharacterNum(session.characterNum)
     setVocabList(session.vocabList || [])
-  }, [setPageNum, session, setVocabList])
+  }, [setCharacterNum, session, setVocabList])
 
   const direction = useSwipe()
 

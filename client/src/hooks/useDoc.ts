@@ -1,4 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import { API_URL } from '../constants'
 import { clean } from '../utils/string'
 
@@ -36,6 +41,60 @@ type Chapter = {
 }
 
 const NUM_CHARACTERS_PER_PAGE = 500
+
+const calculatePageNum = (
+  doc: Document,
+  characterNum: number,
+  numCharactersPerPage: number,
+): number => {
+  if (!doc?.index?.length) return 1
+
+  const [, nextPageNum]: [number, number] =
+    doc.index.reduce(
+      ([num, pageNum], indexEntry) => {
+        if (num > characterNum) return [num, pageNum]
+
+        return [
+          num + indexEntry.numCharacters,
+          pageNum +
+            Math.ceil(
+              indexEntry.numCharacters /
+                numCharactersPerPage,
+            ),
+        ]
+      },
+      [1, 1],
+    )
+
+  return nextPageNum - 1
+}
+
+const calculateChapterNum = (
+  doc: Document,
+  pageNum: number,
+  numCharactersPerPage: number,
+): number => {
+  if (!doc?.index?.length) return 1
+
+  const [, nextChapterNum]: [number, number] =
+    doc.index.reduce(
+      ([num, chapterNum], indexEntry) => {
+        if (num > pageNum) return [num, chapterNum]
+
+        return [
+          num +
+            Math.ceil(
+              indexEntry.numCharacters /
+                numCharactersPerPage,
+            ),
+          chapterNum + 1,
+        ]
+      },
+      [1, 1],
+    )
+
+  return nextChapterNum - 1
+}
 
 const calculateChapterPageNumStart = (
   doc: Document,
@@ -103,7 +162,6 @@ const useDoc = ({
   }, [docId, fromLang])
 
   const chapterPageNumStart = useMemo(() => {
-    debugger
     if (!doc) return 1
 
     return calculateChapterPageNumStart(
@@ -159,6 +217,8 @@ const useDoc = ({
 
   const onPageNumChange = useCallback(
     (delta: number) => {
+      debugger
+
       if (!chapter || !doc) return
 
       const newPageNum = pageNum + delta
@@ -166,31 +226,37 @@ const useDoc = ({
       if (newPageNum <= 0) return
 
       setPageNum(newPageNum)
-
-      // Can use existing chapter
-      if (
-        newPageNum > chapterPageNumStart &&
-        newPageNum < chapterPageNumStart + chapterNumPages
-      ) {
-        return
-      }
-
-      const newChapterNum =
-        delta > 0 ? chapterNum + 1 : chapterNum - 1
-
-      if (newChapterNum <= 0) return
-
-      setChapterNum(newChapterNum)
     },
-    [
-      chapter,
+    [chapter, doc, pageNum],
+  )
+
+  useEffect(() => {
+    // Can use existing chapter
+    if (
+      !doc ||
+      (pageNum >= chapterPageNumStart &&
+        pageNum < chapterPageNumStart + chapterNumPages)
+    ) {
+      return
+    }
+
+    const newChapterNum = calculateChapterNum(
       doc,
       pageNum,
-      chapterNum,
-      chapterNumPages,
-      chapterPageNumStart,
-    ],
-  )
+      numCharactersPerPage,
+    )
+
+    if (newChapterNum <= 0) return
+
+    setChapterNum(newChapterNum)
+  }, [
+    chapterNum,
+    chapterNumPages,
+    chapterPageNumStart,
+    doc,
+    numCharactersPerPage,
+    pageNum,
+  ])
 
   const pageBody = useMemo(() => {
     if (!chapter) return
@@ -225,11 +291,18 @@ const useDoc = ({
     return translatedChapter.body
   }, [translatedChapter])
 
+  const handleCharacterNum = useCallback(
+    (characterNum: number) => {
+      setPageNum(calculatePageNum(characterNum))
+    },
+    [],
+  )
+
   return {
     doc,
     pageNum,
     onPageNumChange,
-    setPageNum,
+    setCharacterNum: handleCharacterNum,
     words,
     translation,
     isLoading: isChapterLoading || isDocLoading,

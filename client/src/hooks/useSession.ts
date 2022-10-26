@@ -5,7 +5,7 @@ import { Vocab } from './useVocab'
 type Session = {
   fromLang: string
   toLang: string
-  pageNum: number
+  characterNum: number
   docId: string
   vocabList?: Vocab[]
 }
@@ -15,7 +15,7 @@ const DEFAULT_SESSION = {
   fromLang: 'es-ar',
   toLang: 'en-us',
   vocabList: [],
-  pageNum: 1,
+  characterNum: 1,
 }
 
 const LOCAL_STORAGE_KEY = 'lahilo-session'
