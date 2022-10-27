@@ -40,7 +40,42 @@ type Chapter = {
   numPages?: number
 }
 
-const NUM_CHARACTERS_PER_PAGE = 500
+const NUM_CHARACTERS_PER_PAGE = 425
+
+const calculateCharacterNum = (
+  doc: Document,
+  pageNum: number,
+  numCharactersPerPage: number,
+): number => {
+  if (!doc?.index?.length) return 1
+
+  const [characterNum]: [number, number] = doc.index.reduce(
+    ([charNum, num], indexEntry) => {
+      if (num >= pageNum) return [charNum, num]
+
+      const numPages = Math.ceil(
+        indexEntry.numCharacters / numCharactersPerPage,
+      )
+
+      const numPagesForCharacters = Math.min(
+        numPages,
+        pageNum - num,
+      )
+
+      return [
+        charNum +
+          Math.min(
+            numPagesForCharacters * numCharactersPerPage,
+            indexEntry.numCharacters,
+          ),
+        num + numPagesForCharacters,
+      ]
+    },
+    [1, 1],
+  )
+
+  return characterNum
+}
 
 const calculatePageNum = (
   doc: Document,
@@ -54,19 +89,23 @@ const calculatePageNum = (
       ([num, pageNum], indexEntry) => {
         if (num > characterNum) return [num, pageNum]
 
+        const numCharactersForPages = Math.min(
+          indexEntry.numCharacters,
+          characterNum - num,
+        )
+
         return [
-          num + indexEntry.numCharacters,
+          num + numCharactersForPages,
           pageNum +
             Math.ceil(
-              indexEntry.numCharacters /
-                numCharactersPerPage,
+              numCharactersForPages / numCharactersPerPage,
             ),
         ]
       },
       [1, 1],
     )
 
-  return nextPageNum - 1
+  return nextPageNum
 }
 
 const calculateChapterNum = (
@@ -215,19 +254,40 @@ const useDoc = ({
     query().catch(() => setIsChapterLoading(false))
   }, [fromLang, toLang, docId, chapterNum, isDocLoading])
 
-  const onPageNumChange = useCallback(
-    (delta: number) => {
-      debugger
+  const maxNumPages = useMemo(() => {
+    if (!doc) return 1
+    return doc.index.reduce(
+      (np, indexEntry) =>
+        np +
+        Math.ceil(
+          indexEntry.numCharacters / numCharactersPerPage,
+        ),
+      0,
+    )
+  }, [doc, numCharactersPerPage])
 
-      if (!chapter || !doc) return
-
-      const newPageNum = pageNum + delta
-
+  const handleSetPageNum = useCallback(
+    (newPageNum: number) => {
       if (newPageNum <= 0) return
+
+      if (newPageNum > maxNumPages) {
+        setPageNum(maxNumPages)
+        return
+      }
 
       setPageNum(newPageNum)
     },
-    [chapter, doc, pageNum],
+    [maxNumPages],
+  )
+
+  const onPageNumChange = useCallback(
+    (delta: number) => {
+      if (!chapter || !doc) return
+
+      const newPageNum = pageNum + delta
+      handleSetPageNum(newPageNum)
+    },
+    [chapter, doc, pageNum, handleSetPageNum],
   )
 
   useEffect(() => {
@@ -291,17 +351,37 @@ const useDoc = ({
     return translatedChapter.body
   }, [translatedChapter])
 
+  const characterNum = useMemo(() => {
+    debugger
+    if (!doc) return 1
+
+    return calculateCharacterNum(
+      doc,
+      pageNum,
+      numCharactersPerPage,
+    )
+  }, [doc, numCharactersPerPage, pageNum])
+
   const handleCharacterNum = useCallback(
     (characterNum: number) => {
-      setPageNum(calculatePageNum(characterNum))
+      if (!doc) return
+
+      handleSetPageNum(
+        calculatePageNum(
+          doc,
+          characterNum,
+          numCharactersPerPage,
+        ),
+      )
     },
-    [],
+    [doc, handleSetPageNum, numCharactersPerPage],
   )
 
   return {
     doc,
     pageNum,
     onPageNumChange,
+    characterNum,
     setCharacterNum: handleCharacterNum,
     words,
     translation,

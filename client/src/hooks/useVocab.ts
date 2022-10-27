@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { API_URL } from '../constants'
 import { Definition, Word } from './useDoc'
 

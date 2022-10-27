@@ -23,6 +23,7 @@ type PageProps = {
   numVocab: number
   lang: string
   isLoading: boolean
+  onPageNumChange: (pageNum: number) => any
   onWordClick: (event: any, word: Word) => any
   onFlip: () => any
   onReview: () => any
@@ -51,13 +52,37 @@ const Page = ({
   fromLang,
   toLang,
   lang,
+  onPageNumChange,
   onWordClick,
   onFlip,
   onReview,
   onVocab,
   isLoading,
 }: PageProps) => {
+  const [localPageNum, setLocalPageNum] = useState<string>()
+
+  useEffect(() => {
+    if (pageNum === undefined) return
+
+    setLocalPageNum(pageNum.toString())
+  }, [pageNum])
+
   const isTranslation = lang !== fromLang
+
+  const handleBlur = useCallback(
+    (p?: string) => {
+      if (!p) {
+        if (pageNum === undefined) return
+
+        setLocalPageNum(pageNum.toString())
+
+        return
+      }
+
+      onPageNumChange(+p - (pageNum || 0))
+    },
+    [onPageNumChange, pageNum],
+  )
 
   return (
     <div className="relative flex h-full flex-col justify-between bg-white px-12 pt-8">
@@ -76,14 +101,27 @@ const Page = ({
           </div>
         )}
         {document && (
-          <h1 className="absolute mx-[2px] mb-4 flex w-[95%] select-none justify-between text-lg font-extrabold">
+          <h1 className="absolute mx-[2px] mb-4 flex w-[95%] justify-between text-lg font-extrabold">
             <span>{document.title}</span>
             <span
-              className={`east-out transition ${
+              className={`east-out transition hover:cursor-pointer hover:opacity-50 ${
                 isTranslation && 'opacity-20'
               }`}
             >
-              {pageNum}
+              <div>
+                <input
+                  onChange={(e) =>
+                    setLocalPageNum(e.target.value)
+                  }
+                  onBlur={() => handleBlur(localPageNum)}
+                  className="w-16 rounded-sm border-solid border-black px-2 text-right"
+                  value={
+                    localPageNum === undefined
+                      ? pageNum
+                      : localPageNum
+                  }
+                />
+              </div>
             </span>
           </h1>
         )}
@@ -103,7 +141,7 @@ const Page = ({
         )}
         {translation && (
           <p
-            className={`absolute top-0 left-0 mt-20 h-full w-full select-none overflow-y-auto leading-[2rem] ${
+            className={`absolute top-0 left-0 mt-16 h-[calc(100%-4rem)] w-full overflow-y-auto leading-[2rem] ${
               !isTranslation &&
               'pointer-events-none opacity-0'
             }`}
@@ -112,7 +150,7 @@ const Page = ({
           </p>
         )}
         {!isLoading && words && !isTranslation && (
-          <p className="mt-20 leading-8">
+          <p className="h-[calc(100%-4rem) mt-16 leading-8">
             {words.map((word: Word, index: number) => (
               <>
                 {/* Spacer. Allows word-wrapping */}
@@ -402,6 +440,7 @@ const App = () => {
     doc,
     pageNum,
     onPageNumChange,
+    characterNum,
     setCharacterNum,
     words,
     translation,
@@ -468,17 +507,23 @@ const App = () => {
 
   // Save session on changes
   useEffect(() => {
+    debugger
     if (!doc) return
 
-    save({
+    const newSession = {
       ...session,
       fromLang,
       toLang,
-      pageNum,
+      characterNum,
       docId: doc.id,
       vocabList,
-    })
+    }
+
+    console.log('session', newSession)
+
+    save(newSession)
   }, [
+    characterNum,
     doc,
     fromLang,
     pageNum,
@@ -525,6 +570,7 @@ const App = () => {
           fromLang={fromLang}
           toLang={toLang}
           pageNum={pageNum}
+          onPageNumChange={onPageNumChange}
           onWordClick={handleDefine}
           onFlip={handleFlip}
           onReview={() => handleReview()}
