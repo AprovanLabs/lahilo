@@ -101,7 +101,7 @@ const Page = ({
           </div>
         )}
         {document && (
-          <h1 className="absolute mx-[2px] mb-4 flex w-[95%] justify-between text-lg font-extrabold">
+          <h1 className="relative mx-[2px] mb-4 flex w-[95%] justify-between pt-2 text-lg font-extrabold">
             <span>{document.title}</span>
             <span
               className={`east-out transition hover:cursor-pointer hover:opacity-50 ${
@@ -140,8 +140,11 @@ const Page = ({
           </div>
         )}
         {translation && (
+          <div className="absolute top-20 z-30 h-4 w-full bg-gradient-to-b from-white to-transparent"></div>
+        )}
+        {translation && (
           <p
-            className={`absolute top-0 left-0 mt-16 h-[calc(100%-4rem)] w-full overflow-y-auto leading-[2rem] ${
+            className={`absolute top-20 left-0 h-[calc(100%-4rem)] w-full overflow-y-auto leading-[2rem] ${
               !isTranslation &&
               'pointer-events-none opacity-0'
             }`}
@@ -149,8 +152,11 @@ const Page = ({
             {translation}
           </p>
         )}
+        {translation && (
+          <div className="absolute bottom-0 z-30 h-4 w-full bg-gradient-to-t from-white to-transparent"></div>
+        )}
         {!isLoading && words && !isTranslation && (
-          <p className="h-[calc(100%-4rem) mt-16 leading-8">
+          <p className="h-[calc(100%-4rem) relative leading-8">
             {words.map((word: Word, index: number) => (
               <>
                 {/* Spacer. Allows word-wrapping */}
@@ -394,7 +400,7 @@ const VocabSheet = ({
 }: VocabSheetProps) => (
   <div
     className={`fixed left-1/2 top-1/2 flex h-[calc(100vh-2rem)] max-h-full w-[calc(100vw-2rem)] max-w-full flex-grow -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-lg bg-white py-12 px-4 shadow-md ring-2 ring-slate-900/5 md:top-[calc(50%+2rem)]  md:max-h-[45rem] md:max-w-sm ${
-      !visible ? '-z-50 opacity-0' : ''
+      !visible ? '-z-50 opacity-0' : 'z-50'
     }`}
   >
     {(!vocabList || vocabList.length === 0) && (
