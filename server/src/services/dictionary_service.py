@@ -4,8 +4,8 @@ from pydantic import BaseModel, Field
 from pathlib import Path
 import re
 import pickle
-from functools import lru_cache
 
+from helpers import Lemmatizer
 from util import clean, is_basic
 
 
@@ -30,8 +30,7 @@ class DictionaryService:
         self._from_lang = from_lang
         self._to_lang = to_lang
 
-        base_lang, *_ = from_lang.split("-")
-        self._nlp = self.nlp(base_lang)
+        self._lemmatizer = Lemmatizer(lang=from_lang)
 
         lang_dict = self._load_lang_dict()
         if lang_dict is None:
@@ -69,16 +68,6 @@ class DictionaryService:
     def lang_dict(self) -> LangDict:
         return self._lang_dict
 
-    @classmethod
-    def nlp(cls, base_lang: str):
-        lang_model = {"es": "es_core_news_sm", "en": "en_core_web_sm"}.get(
-            base_lang, base_lang
-        )
-
-        import spacy
-
-        return spacy.load(lang_model, disable=["parser", "ner"])
-
     def parse_definition(self, line: str) -> Definition:
         # word {part_of_speech} [more] :: definition (ie)
         pattern = r"(?P<word>[^\{]+)\{(?P<part_of_speech>[^\}]*)\}[^\[\:]*(?P<more>[\[]*\[[^\]]*\])?[\s\:]*(?P<definition>[^\(]*)\(?(?P<ie>[^\)]*)"
@@ -98,7 +87,7 @@ class DictionaryService:
 
             words = set(
                 [
-                    self.lemmatize(w)
+                    self._lemmatizer.lemmatize(w)
                     for w in [
                         *(definition or "").split(" "),
                         *(ie or "").split(" "),
@@ -112,7 +101,7 @@ class DictionaryService:
                 words = list(words)
 
             word = clean(word)
-            lemma = self.lemmatize(word)
+            lemma = self._lemmatizer.lemmatize(word)
 
             return Definition(
                 lemma=lemma,
@@ -165,19 +154,11 @@ class DictionaryService:
 
         return LangDict(from_lang=from_lang, to_lang=to_lang, entries=entries)
 
-    @lru_cache(maxsize=None)
-    def _lemmatize(self, word: str) -> str:
-        doc = self._nlp(word)
-        return next(iter([token.lemma_ for token in doc]), word)
-
-    def lemmatize(self, word: str) -> str:
-        return self._lemmatize(clean(word))
-
     def translate(self, word: str) -> Optional[Definition]:
         if word is None:
             return None
 
-        lemma = self.lemmatize(word)
+        lemma = self._lemmatizer.lemmatize(word)
 
         return self._lang_dict.entries.get(lemma)
 

@@ -1,7 +1,7 @@
 import logging
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Union
 
-from services.dictionary_service import Definition
+from util.string import clean
 
 try:
     from typing import Literal
@@ -13,6 +13,7 @@ from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 from services import DictionaryService
+from helpers import Lemmatizer
 
 
 Language = Union[Literal["en-us"], Literal["es-ar"]]
@@ -109,7 +110,7 @@ class DocumentParser:
         section1_words = set(section1)
         section2_words = set(section2)
 
-        # # unique in common / # unique in first chapter
+        # Unique in common / # unique in first chapter
         return (
             len(section1_words)
             - len(
@@ -122,22 +123,52 @@ class DocumentParser:
     @classmethod
     def translate_section(
         cls, section: str, *, from_lang: str, to_lang: str
-    ) -> List[Definition]:
+    ) -> List[str]:
+        lemmatizer = Lemmatizer(from_lang)
         dictionary_service = DictionaryService(from_lang=from_lang, to_lang=to_lang)
 
-        return [dictionary_service.translate(word) for word in section.split(" ")]
+        translations = [
+            (word, dictionary_service.translate(word)) for word in section.split(" ")
+        ]
+
+        lemmas = []
+        for word, translation in translations:
+            if translation is None:
+                lemmas.append(clean(word))
+                continue
+
+            for definition in translation:
+                for word in definition.words:
+                    lemmas.append(lemmatizer.lemmatize(word))
+
+        return lemmas
 
     @classmethod
-    def match(cls, doc1: Document, doc2: Document) -> Dict[str, str]:
+    def clean_section(cls, section: str, *, lang: str) -> List[str]:
+        lemmatizer = Lemmatizer(lang)
+        return [lemmatizer.lemmatize(s) for s in section.split(" ")]
+
+    @classmethod
+    def match(
+        cls, doc1: Document, doc2: Document, from_lang: str, to_lang: str
+    ) -> Dict[str, str]:
         chapter_map = dict()
         mapped_chapters = set()
 
         doc1_sections = [
-            (c_id, DocumentParser.translate_section(c))
+            (
+                c_id,
+                DocumentParser.translate_section(
+                    c, from_lang=from_lang, to_lang=to_lang
+                ),
+            )
             for c_id, c in doc1.chapters.items()
         ]
         doc2_sections = [
-            (c_id, DocumentParser.translate_section(c))
+            (
+                c_id,
+                DocumentParser.clean_section(c, from_lang),
+            )
             for c_id, c in doc2.chapters.items()
         ]
 
