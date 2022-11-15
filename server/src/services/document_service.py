@@ -2,7 +2,7 @@ from typing import List, Optional, Tuple
 
 from pathlib import Path
 
-from helpers import DocumentParser, Document, DocumentOverview
+from .document_parsing_service import DocumentParsingService, Document, DocumentOverview
 
 
 class DocumentService:
@@ -20,7 +20,7 @@ class DocumentService:
         return f"{document_id}:{lang}"
 
     def _read_document(self, *, document_id: str, lang: str) -> str:
-        return DocumentParser.parse(
+        return DocumentParsingService.parse(
             self._document_dir / f"{lang}/{document_id}.epub", lang=lang
         )
 

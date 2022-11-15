@@ -6,8 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from pydantic import BaseModel
 
-from services import DictionaryFactory, DocumentService
-from helpers import DocumentOverview
+from services import DictionaryFactory, DocumentService, DocumentOverview
 
 logging.info("Loading dictionary")
 dictionary_factory = DictionaryFactory(preload=[("es-ar", "en-us")])
