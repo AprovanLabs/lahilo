@@ -162,6 +162,28 @@ class DictionaryService:
 
         return self._lang_dict.entries.get(lemma)
 
+    def translate_section(self, section: str) -> List[Definition]:
+        lemmatizer = Lemmatizer(self._from_lang)
+        dictionary_service = DictionaryService(
+            from_lang=self._from_lang, to_lang=self._to_lang
+        )
+
+        translations = [
+            (word, dictionary_service.translate(word)) for word in section.split(" ")
+        ]
+
+        lemmas = []
+        for word, translation in translations:
+            if translation is None:
+                lemmas.append(clean(word))
+                continue
+
+            for definition in translation:
+                for word in definition.words:
+                    lemmas.append(lemmatizer.lemmatize(word))
+
+        return lemmas
+
     def define(self, word: str) -> Optional[List[Definition]]:
         return self.translate(word)
 

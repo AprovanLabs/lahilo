@@ -4,6 +4,10 @@ from services import DictionaryService
 
 import subprocess
 
+SPACY_LANGUAGE_PACKS = [
+    "es_core_news_sm",
+    "en_core_web_sm"
+]
 
 def main(**kwargs):
     parser = ArgumentParser(description="Pre-compute language translation dictionaries")
@@ -18,8 +22,9 @@ def main(**kwargs):
 
     # Install supported language packs
     SPACY_INSTALL_COMMAND = ["python", "-m", "spacy", "download"]
-    subprocess.run(SPACY_INSTALL_COMMAND + ["es_core_news_sm"])
-    subprocess.run(SPACY_INSTALL_COMMAND + ["en_core_web_sm"])
+
+    for language_pack in SPACY_LANGUAGE_PACKS:
+        subprocess.run(SPACY_INSTALL_COMMAND + [language_pack])
 
     language_pairs = map(
         lambda x: x.split(","),

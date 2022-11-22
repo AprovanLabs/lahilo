@@ -12,7 +12,7 @@ import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
-from services import DictionaryService
+from services import DictionaryService, Definition
 from helpers import Lemmatizer
 
 
@@ -106,47 +106,24 @@ class DocumentParser:
         )
 
     @classmethod
-    def compare_section(cls, section1: List[str], section2: List[str]) -> int:
-        section1_words = set(section1)
-        section2_words = set(section2)
+    def compare(cls, section: List[str], definitions: List[Definition]) -> int:
+        section_words = set(section)
+
+        section_definition_words = []
+        for definition in definitions:
+            section_definition_words = section_definition_words + definition.words
+
+        section_definitions = set(section_definition_words)
 
         # Unique in common / # unique in first chapter
         return (
-            len(section1_words)
+            len(section_words)
             - len(
-                section1_words.union(section2_words).symmetric_difference(
-                    section2_words
+                section_words.union(section_definitions).symmetric_difference(
+                    section_definitions
                 )
             )
-        ) / len(section1_words)
-
-    @classmethod
-    def translate_section(
-        cls, section: str, *, from_lang: str, to_lang: str
-    ) -> List[str]:
-        lemmatizer = Lemmatizer(from_lang)
-        dictionary_service = DictionaryService(from_lang=from_lang, to_lang=to_lang)
-
-        translations = [
-            (word, dictionary_service.translate(word)) for word in section.split(" ")
-        ]
-
-        lemmas = []
-        for word, translation in translations:
-            if translation is None:
-                lemmas.append(clean(word))
-                continue
-
-            for definition in translation:
-                for word in definition.words:
-                    lemmas.append(lemmatizer.lemmatize(word))
-
-        return lemmas
-
-    @classmethod
-    def clean_section(cls, section: str, *, lang: str) -> List[str]:
-        lemmatizer = Lemmatizer(lang)
-        return [lemmatizer.lemmatize(s) for s in section.split(" ")]
+        ) / len(section_words)
 
     @classmethod
     def match(
@@ -155,19 +132,20 @@ class DocumentParser:
         chapter_map = dict()
         mapped_chapters = set()
 
+        dictionary_service = DictionaryService(from_lang=from_lang, to_lang=to_lang)
+        lemmatizer = Lemmatizer(from_lang)
+
         doc1_sections = [
             (
                 c_id,
-                DocumentParser.translate_section(
-                    c, from_lang=from_lang, to_lang=to_lang
-                ),
+                lemmatizer.lemmatize(c),
             )
             for c_id, c in doc1.chapters.items()
         ]
-        doc2_sections = [
+        doc2_section_definitions = [
             (
                 c_id,
-                DocumentParser.clean_section(c, from_lang),
+                dictionary_service.translate_section(c),
             )
             for c_id, c in doc2.chapters.items()
         ]
@@ -175,9 +153,9 @@ class DocumentParser:
         for (chapter1_id, chapter1) in doc1_sections:
             best_match_score = -1
             best_matching_chapter_id = None
-            for (chapter2_id, chapter2) in doc2_sections:
+            for (chapter2_id, chapter2_definitions) in doc2_section_definitions:
                 # Score match
-                score = cls.compare_section(chapter1, chapter2)
+                score = cls.compare_section(chapter1, chapter2_definitions)
 
                 logging.info(f"Score {chapter1_id} / {chapter2_id}: {score}")
 
