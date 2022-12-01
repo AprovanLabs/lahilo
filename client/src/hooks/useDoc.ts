@@ -211,7 +211,7 @@ const useDoc = ({
   }, [doc, chapterNum, numCharactersPerPage])
 
   const chapterNumPages = useMemo(() => {
-    if (!doc) return 1
+    if (!doc?.index?.length) return 1
 
     const chapterIndexEntry = doc.index.find(
       ({ chapterNum: cn }) => cn === chapterNum,
@@ -255,7 +255,7 @@ const useDoc = ({
   }, [fromLang, toLang, docId, chapterNum, isDocLoading])
 
   const maxNumPages = useMemo(() => {
-    if (!doc) return 1
+    if (!doc?.index?.length) return 1
     return doc.index.reduce(
       (np, indexEntry) =>
         np +

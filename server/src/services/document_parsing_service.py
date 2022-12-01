@@ -45,10 +45,18 @@ def chapter_to_str(chapter):
     return " ".join(text)
 
 
-class DocumentParser:
-    @classmethod
+class DocumentParsingService:
+    def __init__(self, from_lang: str, to_lang: str):
+        self._from_lang = from_lang
+        self._to_lang = to_lang
+
+        self._lemmatizer = Lemmatizer(self._from_lang)
+        self._dictionary_service = DictionaryService(
+            from_lang=self._from_lang, to_lang=self._to_lang
+        )
+
     def parse(
-        cls,
+        self,
         document_path: str,
         lang: Optional[Language] = "en-us",
         start_chapter: int = 0,
@@ -105,15 +113,9 @@ class DocumentParser:
             index=index,
         )
 
-    @classmethod
-    def compare(cls, section: List[str], definitions: List[Definition]) -> int:
-        section_words = set(section)
-
-        section_definition_words = []
-        for definition in definitions:
-            section_definition_words = section_definition_words + definition.words
-
-        section_definitions = set(section_definition_words)
+    def compare_section(self, section1: List[str], section2: List[str]) -> int:
+        section1_words = set(section1)
+        section2_words = set(section2)
 
         # Unique in common / # unique in first chapter
         return (
@@ -123,11 +125,32 @@ class DocumentParser:
                     section_definitions
                 )
             )
-        ) / len(section_words)
+        ) / len(section1_words)
 
-    @classmethod
+    def translate_section(self, section: str) -> List[str]:
+        translations = [
+            (word, self._dictionary_service.translate(word))
+            for word in section.split(" ")
+        ]
+
+        lemmas = []
+        for word, translation in translations:
+            if translation is None:
+                lemmas.append(clean(word))
+                continue
+
+            for definition in translation:
+                for word in definition.words:
+                    lemmas.append(self._lemmatizer.lemmatize(word))
+
+        return lemmas
+
+    def clean_section(self, section: str, *, lang: str) -> List[str]:
+        lemmatizer = Lemmatizer(lang)
+        return [lemmatizer.lemmatize(s) for s in section.split(" ")]
+
     def match(
-        cls, doc1: Document, doc2: Document, from_lang: str, to_lang: str
+        self, doc1: Document, doc2: Document, from_lang: str, to_lang: str
     ) -> Dict[str, str]:
         chapter_map = dict()
         mapped_chapters = set()
@@ -138,14 +161,14 @@ class DocumentParser:
         doc1_sections = [
             (
                 c_id,
-                lemmatizer.lemmatize(c),
+                self.translate_section(c, from_lang=from_lang, to_lang=to_lang),
             )
             for c_id, c in doc1.chapters.items()
         ]
         doc2_section_definitions = [
             (
                 c_id,
-                dictionary_service.translate_section(c),
+                self.clean_section(c, from_lang),
             )
             for c_id, c in doc2.chapters.items()
         ]
@@ -155,7 +178,7 @@ class DocumentParser:
             best_matching_chapter_id = None
             for (chapter2_id, chapter2_definitions) in doc2_section_definitions:
                 # Score match
-                score = cls.compare_section(chapter1, chapter2_definitions)
+                score = self.compare_section(chapter1, chapter2)
 
                 logging.info(f"Score {chapter1_id} / {chapter2_id}: {score}")
 
