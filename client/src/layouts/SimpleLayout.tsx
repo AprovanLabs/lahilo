@@ -1,0 +1,34 @@
+import useAuth from '../hooks/useAuth'
+import logo from '../logo.svg'
+import { Link } from 'react-router-dom'
+
+const SimpleLayout: React.FC<React.PropsWithChildren> = ({
+  children,
+}) => {
+  const { logout, isLoading, user } = useAuth()
+
+  if (isLoading || !user) return <div></div>
+
+  return (
+    <div className="absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400">
+      <header className="mb-4 h-12 max-w-sm select-none">
+        <img src={logo} alt="Lahilo" className="mt-4 h-8" />
+        <button
+          className="absolute top-4 right-4 text-slate-800 transition-all ease-out hover:text-slate-600"
+          onClick={logout}
+        >
+          Logout
+        </button>
+        <Link to="/explore">
+          <button className="absolute top-4 left-4 text-slate-800 transition-all ease-out hover:text-slate-600">
+            Explore
+          </button>
+        </Link>
+      </header>
+
+      {children}
+    </div>
+  )
+}
+
+export default SimpleLayout

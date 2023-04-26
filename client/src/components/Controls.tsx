@@ -38,7 +38,7 @@ const Controls = ({
   onReview,
   onVocab,
 }: ControlsProps) => {
-  const [languageBase, country] = lang.split('-')
+  const [language, variant] = lang.split('-')
 
   return (
     <div className="grid grid-cols-3 justify-items-center py-4">
@@ -67,7 +67,7 @@ const Controls = ({
               color: 'black',
             }}
           >
-            {languageBase} {country.toLocaleUpperCase()}
+            {language} {variant.toLocaleUpperCase()}
           </Tag>
         }
       >

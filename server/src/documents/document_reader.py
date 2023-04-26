@@ -103,7 +103,7 @@ class LocalDocumentReader(DocumentReader):
                 document_id=document_id,
             ).path()
         ) as f:
-            document_metadata = json.load(f)
+            document_metadata = json.load(f)[0]
 
         if to_lang is None:
             return document_metadata
@@ -119,7 +119,7 @@ class LocalDocumentReader(DocumentReader):
                 to_variant=to_variant,
             ).path()
         ) as f:
-            document_mapping = json.load(f)
+            document_mapping = json.load(f)[0].get("mapping", {})
 
         return {**document_metadata, "mapping": document_mapping}
 
@@ -205,14 +205,19 @@ class S3DocumentReader(DocumentReader):
 
     def get_all(
         self,
-        lang: str,
+        lang: Optional[str] = None,
         to_lang: Optional[str] = None,
     ):
-        lang_, variant, *_ = [*lang.split("-"), None]
+        lang_, variant, *_ = (
+            [None, None]
+            if lang is None
+            else [*lang.split("-"), None]
+        )
+
         return wr.s3.read_json(
             self._s3_path
             + DocumentMetadataFile(
                 lang=lang_,
                 variant=variant,
             ).path()
-        )
+        ).to_dict(orient="records")

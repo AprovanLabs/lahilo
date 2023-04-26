@@ -38,7 +38,11 @@ class DocumentService:
 
         return DocumentOverview(**document.dict())
 
-    def get_docs(self, lang: str, to_lang: str = None):
+    def get_docs(
+        self,
+        lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
+    ):
         return self._document_reader.get_all(
             lang=lang,
             to_lang=to_lang,
@@ -95,8 +99,10 @@ class DocumentService:
         to_lang: str,
         chapter_num: int,
     ) -> Optional[int]:
-        return self._get_chapter_mapping(
+        mapping = self._get_chapter_mapping(
             document_id=document_id,
             from_lang=from_lang,
             to_lang=to_lang,
-        ).get(chapter_num)
+        )
+
+        return mapping.get(chapter_num)

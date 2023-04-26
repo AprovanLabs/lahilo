@@ -11,7 +11,12 @@ from pydantic import BaseModel
 import boto3
 
 from language import DictionaryFactory
-from documents import S3DocumentReader, DocumentService, DocumentOverview
+from documents import (
+    S3DocumentReader,
+    LocalDocumentReader,
+    DocumentService,
+    DocumentOverview,
+)
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -26,14 +31,19 @@ if os.getenv("LANGUAGE_PAIRS"):
 logging.info("Loading dictionaries")
 dictionary_factory = DictionaryFactory(preload=language_pairs)
 
-if os.getenv("MODE") != "LOCAL":
+if os.getenv("MODE") == "LOCAL":
+    document_reader = LocalDocumentReader()
+else:
     bucket = boto3.resource("s3").Bucket(document_bucket)
     document_reader = S3DocumentReader(bucket)
+
 
 document_service = DocumentService(document_reader=document_reader)
 
 logging.info("Starting API")
-app = FastAPI()
+app = FastAPI(
+    docs_url='/openapi'
+)
 
 origins = ["*"]
 app.add_middleware(
@@ -75,12 +85,11 @@ async def get_doc(
 
 @app.get("/docs")
 async def get_docs(
-    from_lang: str = Query(alias="fromLang"),
-    to_lang: str = Query(alias="toLang"),
+    request: Request,
 ) -> DocumentOverview:
     return document_service.get_docs(
-        lang=from_lang,
-        to_lang=to_lang,
+        lang=request.query_params.get("fromLang"),
+        to_lang=request.query_params.get("toLang"),
     )
 
 

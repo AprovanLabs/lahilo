@@ -153,30 +153,32 @@ const useAuth = () => {
             },
         )
 
-            ; (async () => {
-                try {
-                    const userInfo =
-                        await Auth.currentAuthenticatedUser()
+        const checkSession = async () => {
+            try {
+                const userInfo =
+                    await Auth.currentAuthenticatedUser()
 
-                    if (!userInfo) {
-                        login()
-                        return
-                    }
-
-                    const token =
-                        userInfo.signInUserSession.accessToken.getJwtToken()
-                    const payload =
-                        userInfo.signInUserSession.accessToken.payload
-
-                    if (!token || !payload || !payload['username'])
-                        return
-
-                    loginSuccess({ token, ...payload });
-                } catch (error) {
-                    console.log(error)
+                if (!userInfo) {
                     login()
+                    return
                 }
-            })()
+
+                const token =
+                    userInfo.signInUserSession.accessToken.getJwtToken()
+                const payload =
+                    userInfo.signInUserSession.accessToken.payload
+
+                if (!token || !payload || !payload['username'])
+                    return
+
+                loginSuccess({ token, ...payload });
+            } catch (error) {
+                console.log(error)
+                login()
+            }
+        }
+        checkSession();
+
     }, [login, loginFailure, loginSuccess])
 
     // Get existing user

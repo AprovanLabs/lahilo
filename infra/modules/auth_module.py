@@ -28,7 +28,7 @@ class AuthModule(Construct):
         self.cognito_user_pool = cognito.UserPool(
             self,
             "Pool",
-            deletion_policy=RemovalPolicy.DESTROY,
+            removal_policy=RemovalPolicy.DESTROY,
             user_pool_name=f"{id}-UserPool",
             custom_attributes={
                 "account_type": cognito.StringAttribute(
@@ -55,13 +55,18 @@ class AuthModule(Construct):
             user_verification=cognito.UserVerificationConfig(
                 email_subject="Verify your email for Lahilo",
                 email_body="""Hello {username},
-                Thanks for signing up for Lahilo! Your temporary password is {####}""",
-                email_style=cognito.VerificationEmailStyle.CODE,
+
+                Thanks for signing up to to Lahilo! Verify account by clicking on {##Verify Email##}
+                """,
+                email_style=cognito.VerificationEmailStyle.LINK,
+
             ),
             user_invitation=cognito.UserInvitationConfig(
                 email_subject="Invite to Lahilo",
                 email_body="""Hello {username},
-                You have been invited to Lahilo! Your temporary password is {####}""",
+
+                You've been invited to join Lahilo! Your temporary password is {####}
+                """,
             ),
             standard_attributes=cognito.StandardAttributes(
                 email=cognito.StandardAttribute(required=True, mutable=True),

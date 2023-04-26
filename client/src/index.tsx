@@ -1,8 +1,18 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
+import {
+  Route,
+  BrowserRouter,
+  Routes,
+  Navigate,
+} from 'react-router-dom'
+
 import { Amplify } from 'aws-amplify'
 import './index.css'
+import ReaderPage from './pages/reader/ReaderPage'
+import ExplorePage from './pages/explore/ExplorePage'
+import useSession from './hooks/useSession'
+import useAuth from './hooks/useAuth'
 
 Amplify.configure({
   Auth: {
@@ -22,6 +32,40 @@ Amplify.configure({
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement,
 )
+
+const App = () => {
+  const { session } = useSession()
+  const { isLoading, user } = useAuth()
+
+  if (isLoading || !user) return <div></div>
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/reader/:documentId"
+          element={<ReaderPage />}
+        />
+        <Route path="/explore" element={<ExplorePage />} />
+        {session.documentId && (
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to={`/reader/${session.documentId}`}
+              />
+            }
+          />
+        )}
+        <Route
+          path="*"
+          element={<Navigate to={'/explore'} />}
+        />
+      </Routes>
+    </BrowserRouter>
+  )
+}
+
 root.render(
   <React.StrictMode>
     <App />

@@ -189,9 +189,7 @@ const useDoc = ({
   useEffect(() => {
     const query = async () => {
       setIsServiceLoading(true)
-      const health = await get(
-        `${API_URL}/healthz`,
-      )
+      const health = await get(`${API_URL}/healthz`)
       console.log('health', health)
     }
 
@@ -211,7 +209,8 @@ const useDoc = ({
     const query = async () => {
       setIsDocLoading(true)
       const doc = await get(
-        `${API_URL}/docs/${documentId}/overview?fromLang=${fromLang}&toLang=${toLang}`,
+        `${API_URL}/docs/${documentId}/overview`,
+        { params: { fromLang, toLang } }
       )
       setIsDocLoading(false)
 
@@ -257,7 +256,8 @@ const useDoc = ({
         original: chapterBody,
         translated: translatedChapterBody,
       } = await get(
-        `${API_URL}/docs/${documentId}/chapters/${chapterNum}?fromLang=${fromLang}&toLang=${toLang}`,
+        `${API_URL}/docs/${documentId}/chapters/${chapterNum}`,
+        { params: { fromLang, toLang } }
       )
       setIsChapterLoading(false)
 
