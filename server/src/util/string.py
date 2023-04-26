@@ -1,5 +1,12 @@
+import re
+
+
 def clean(word: str) -> str:
-    return word.strip(" `~!@#$%^&*()_+=-[{]}\|;:'\",<.>/?\n").lower()
+    return re.sub(
+        r"[,<.>\/?\n¿`~\!¡@#$%\^&\*()_\+=\-\[\{\]\}\\|;:]*",
+        "",
+        word.strip(" '\""),
+    ).lower()
 
 
 def is_basic(word: str) -> bool:

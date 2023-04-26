@@ -1,0 +1,11 @@
+[tool.poetry]
+name = "lahilo-scraper"
+version = "0.1.0"
+description = "A scraper for public domain books in multiple languages"
+readme = "README.md"
+authors = ["Jacob Sampson <jacob.samps@gmail.com>"]
+license = "MIT"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.7.2"

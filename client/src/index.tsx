@@ -1,19 +1,22 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import './index.css'
 import App from './App'
+import { Amplify } from 'aws-amplify'
+import './index.css'
 
-import { initializeApp } from 'firebase/app'
-
-// Use your config values here.
-initializeApp({
-  apiKey: 'AIzaSyAKSsrok4g2gdh-_0ZHTp05ep2VkkeBCyE',
-  authDomain: 'la-hilo.firebaseapp.com',
-  projectId: 'la-hilo',
-  storageBucket: 'la-hilo.appspot.com',
-  messagingSenderId: '863427711673',
-  appId: '1:863427711673:web:afb5016663b5e7893dc168',
-  measurementId: 'G-9JG8XSFWY8',
+Amplify.configure({
+  Auth: {
+    region: process.env.REACT_APP_AWS_REGION,
+    userPoolId: process.env.REACT_APP_USER_POOL_ID,
+    userPoolWebClientId: process.env.REACT_APP_SC_CLIENT_ID,
+    oauth: {
+      domain: `${process.env.REACT_APP_SC_DOMAIN_NAME}.auth.${process.env.REACT_APP_AWS_REGION}.amazoncognito.com`,
+      scope: ['openid', 'aws.cognito.signin.user.admin'],
+      redirectSignIn: process.env.REACT_APP_UI_URL,
+      redirectSignOut: process.env.REACT_APP_UI_URL,
+      responseType: 'code',
+    },
+  },
 })
 
 const root = ReactDOM.createRoot(

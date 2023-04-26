@@ -64,10 +64,10 @@ const calculateCharacterNum = (
 
       return [
         charNum +
-          Math.min(
-            numPagesForCharacters * numCharactersPerPage,
-            indexEntry.numCharacters,
-          ),
+        Math.min(
+          numPagesForCharacters * numCharactersPerPage,
+          indexEntry.numCharacters,
+        ),
         num + numPagesForCharacters,
       ]
     },
@@ -97,9 +97,9 @@ const calculatePageNum = (
         return [
           num + numCharactersForPages,
           pageNum +
-            Math.ceil(
-              numCharactersForPages / numCharactersPerPage,
-            ),
+          Math.ceil(
+            numCharactersForPages / numCharactersPerPage,
+          ),
         ]
       },
       [1, 1],
@@ -122,10 +122,10 @@ const calculateChapterNum = (
 
         return [
           num +
-            Math.ceil(
-              indexEntry.numCharacters /
-                numCharactersPerPage,
-            ),
+          Math.ceil(
+            indexEntry.numCharacters /
+            numCharactersPerPage,
+          ),
           chapterNum + 1,
         ]
       },
@@ -188,7 +188,7 @@ const useDoc = ({
     const query = async () => {
       setIsDocLoading(true)
       const response = await fetch(
-        `${API_URL}/docs/${docId}/overview?lang=${fromLang}`,
+        `${API_URL}/docs/${docId}/overview?fromLang=${fromLang}&toLang=${toLang}`,
       )
       setIsDocLoading(false)
 
@@ -221,7 +221,7 @@ const useDoc = ({
 
     return Math.ceil(
       chapterIndexEntry.numCharacters /
-        numCharactersPerPage,
+      numCharactersPerPage,
     )
   }, [chapterNum, doc, numCharactersPerPage])
 

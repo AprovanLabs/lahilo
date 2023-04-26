@@ -1,6 +1,5 @@
 from functools import lru_cache
 
-from typing import List
 from util import clean
 
 
@@ -26,8 +25,3 @@ class Lemmatizer:
         import spacy
 
         return spacy.load(lang_model, disable=["parser", "ner"])
-
-    @classmethod
-    def lemmatize_section(cls, section: str, *, lang: str) -> List[str]:
-        lemmatizer = Lemmatizer(lang)
-        return [lemmatizer.lemmatize(s) for s in section.split(" ")]

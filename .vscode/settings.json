@@ -12,5 +12,17 @@
     "html.format.wrapAttributes": "auto",
     "html.format.wrapLineLength": 60,
     "python.linting.pylintEnabled": true,
-    "python.linting.enabled": true
+    "python.linting.enabled": true,
+    "python.testing.pytestArgs": [
+        "__test__",
+        "--rootdir",
+        "${workspaceFolder}/server/src",
+        "--log-cli-level=DEBUG",
+        "--capture=tee-sys",
+        "-vv",
+    ],
+    "python.testing.cwd": "${workspaceFolder}/server/src",
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.analysis.inlayHints.pytestParameters": true
 }

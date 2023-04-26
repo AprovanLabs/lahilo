@@ -1,0 +1,80 @@
+include .env
+export
+
+.PHONY: server-lahilo
+server-lahilo:
+	@echo "Deploying 'Lahilo' stack"
+	cdk bootstrap
+	cdk synth
+	cdk deploy --outputs-file cdk.out/outputs.json --require-approval never
+
+	 $(eval USER_POOL_ID=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].value.UserPoolId' \
+	))
+
+	$(eval USER_POOL_CLIENT_ID=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].value.UserPoolClientId' \
+	))
+
+	$(eval STYLESHEET="$(shell cat ../client/cognito/style.css | tr '\t' ' ' | tr '\n' ' ')")
+
+	aws cognito-idp set-ui-customization \
+		--user-pool-id $(USER_POOL_ID) \
+		--client-id $(USER_POOL_CLIENT_ID) \
+		--css $(STYLESHEET) \
+		--image-file "fileb://../client/public/logo-6x.png" > /dev/null
+
+.PHONY: server
+server: server-lahilo
+
+.PHONY: client-lahilo
+client-lahilo:
+	$(eval REACT_APP_AWS_REGION=$(shell echo "$(AWS_DEFAULT_REGION)"))
+
+	# UI/API
+	$(eval REACT_APP_API_URL=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].value.ApiUrl' \
+	))
+	$(eval REACT_APP_UI_URL=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].value.WebUrl' \
+	))
+
+	# Cognito
+	$(eval REACT_APP_USER_POOL_ID=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].UserPoolId' \
+	))
+	$(eval REACT_APP_SC_CLIENT_ID=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].UserPoolClientId' \
+	))
+	$(eval REACT_APP_SC_DOMAIN_NAME=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].UserPoolDomainName' \
+	))
+
+	(cd ../client && npm run build)
+
+	( \
+		cd ../client \
+		&& aws s3 sync \
+			build/ \
+			"s3://aprovan-lahilo-${ENVIRONMENT}-web-${AWS_DEFAULT_REGION}" \
+			--delete \
+	)
+
+.PHONY: client
+client: client-lahilo
+
+.PHONY: install
+install:
+	@echo "Install libraries"
+	pip install -r requirements.txt
+	npm install -g aws-cdk
+
+	@echo "Login to AWS"
+	# aws configure

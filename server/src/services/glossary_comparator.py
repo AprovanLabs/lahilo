@@ -1,0 +1,81 @@
+import re
+from functools import lru_cache
+
+from util.string import clean
+from helpers.similarity import context_diff_similarity
+
+
+def substitute(string, regex):
+    def _sub(match):
+        matches.append(match)
+        return "".join([" "] * len(match.group(0)))
+
+    matches = []
+    new_string = re.sub(regex, _sub, string)
+
+    return new_string, matches
+
+
+class GlossaryComparator:
+    def __init__(self, ds):
+        self._dictionary_service = ds
+
+    @lru_cache(maxsize=1000)
+    def translate_possibilities(self, s: str) -> str:
+        s = clean(s)
+
+        definitions = {}
+
+        # Convert literal phrases
+        for (
+            lemma_definition,
+            definition,
+        ) in self._dictionary_service.lang_dict.entries.items():
+            s, m = substitute(s, r"\b(" + lemma_definition + r")\b")
+
+            for match in m:
+                definitions[match.start()] = definition
+
+        # Convert words or used cleaned version
+        for match in re.finditer(r"[^\s]*", s):
+            cleaned_word = clean(match.group(0))
+            if cleaned_word == "":
+                continue
+
+            translation = self._dictionary_service.translate(cleaned_word)
+            definitions[match.start()] = translation or cleaned_word
+
+        # Combine all possible translations into a single output
+        translated = ""
+        for k in sorted(definitions.keys()):
+            if isinstance(definitions[k], str):
+                translated += definitions[k]
+                translated += "\n"
+                continue
+
+            combined_definitions = []
+            for definition in definitions[k]:
+                combined_definitions.append(clean(definition.definition))
+
+            translated += " ".join(combined_definitions)
+            translated += "\n"
+
+        return translated.rstrip("\n")
+
+    def compare(self, original: str, translated: str):
+        translated_possibilities = self.translate_possibilities(original)
+        cleaned_translation = clean(translated)
+
+        similarity = context_diff_similarity(
+            translated_possibilities,
+            cleaned_translation,
+        )
+
+        original_len = len(clean(original).split())
+        translated_len = len(cleaned_translation.split())
+
+        # Weight by length
+        if translated_len > original_len:
+            return similarity * (original_len / translated_len)
+        else:
+            return similarity * (translated_len / original_len)

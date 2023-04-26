@@ -1,7 +1,6 @@
 import logging
 from typing import Any, Dict, List, Optional, Union
-
-from util.string import clean
+from collections import defaultdict
 
 try:
     from typing import Literal
@@ -12,8 +11,10 @@ import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
-from services import DictionaryService, Definition
+from services import DictionaryService
+from .glossary_comparator import GlossaryComparator
 from helpers import Lemmatizer
+from helpers.similarity import map_consecutive_similarity
 
 
 Language = Union[Literal["en-us"], Literal["es-ar"]]
@@ -46,17 +47,27 @@ def chapter_to_str(chapter):
 
 
 class DocumentParsingService:
-    def __init__(self, from_lang: str, to_lang: str):
+    def __init__(
+        self,
+        from_lang: str,
+        to_lang: str,
+        *,
+        dictionary_service: Optional[DictionaryService] = None,
+    ):
         self._from_lang = from_lang
         self._to_lang = to_lang
 
         self._lemmatizer = Lemmatizer(self._from_lang)
-        self._dictionary_service = DictionaryService(
+        self._dictionary_service = dictionary_service or DictionaryService(
             from_lang=self._from_lang, to_lang=self._to_lang
         )
+        self._glossary_comparator = GlossaryComparator(
+            self._dictionary_service,
+        )
 
+    @classmethod
     def parse(
-        self,
+        cls,
         document_path: str,
         lang: Optional[Language] = "en-us",
         start_chapter: int = 0,
@@ -99,7 +110,10 @@ class DocumentParsingService:
         chapters = {(i + 1): c for i, c in enumerate(chapters)}
 
         # Title
-        (title, *_) = next(iter(book.get_metadata("DC", "title") or (None)), None)
+        (title, *_) = next(
+            iter(book.get_metadata("DC", "title") or (None)),
+            None,
+        )
         identifier = book.get_metadata("DC", "identifier")
         creator = book.get_metadata("DC", "creator")
 
@@ -113,85 +127,50 @@ class DocumentParsingService:
             index=index,
         )
 
-    def compare_section(self, section1: List[str], section2: List[str]) -> int:
-        section1_words = set(section1)
-        section2_words = set(section2)
+    def _similarity_map(
+        self,
+        doc1: Document,
+        doc2: Document,
+    ) -> Dict[str, str]:
+        """
+        Match values between sections in two documents
 
-        # Unique in common / # unique in first chapter
-        return (
-            len(section_words)
-            - len(
-                section_words.union(section_definitions).symmetric_difference(
-                    section_definitions
+        Args:
+            doc1 (Document): First document in original language
+            doc2 (Document): Second document in target language
+
+        Returns:
+            Dict: Mapping of chapter ids from doc1 to chapter ids from doc2 and their score
+        """
+        chapter_score_map = defaultdict(dict)
+
+        for ch1_id in doc1.chapters.keys():
+            for ch2_id in doc2.chapters.keys():
+                # Score match
+                score = self._glossary_comparator.compare(
+                    doc1.chapters[ch1_id],
+                    doc2.chapters[ch2_id],
                 )
-            )
-        ) / len(section1_words)
 
-    def translate_section(self, section: str) -> List[str]:
-        translations = [
-            (word, self._dictionary_service.translate(word))
-            for word in section.split(" ")
-        ]
+                logging.info(f"Score {ch1_id} / {ch2_id}: {score}")
+                chapter_score_map[ch1_id].update(**{ch2_id: score})
 
-        lemmas = []
-        for word, translation in translations:
-            if translation is None:
-                lemmas.append(clean(word))
-                continue
-
-            for definition in translation:
-                for word in definition.words:
-                    lemmas.append(self._lemmatizer.lemmatize(word))
-
-        return lemmas
-
-    def clean_section(self, section: str, *, lang: str) -> List[str]:
-        lemmatizer = Lemmatizer(lang)
-        return [lemmatizer.lemmatize(s) for s in section.split(" ")]
+        return chapter_score_map
 
     def match(
-        self, doc1: Document, doc2: Document, from_lang: str, to_lang: str
+        self,
+        doc1: Document,
+        doc2: Document,
     ) -> Dict[str, str]:
-        chapter_map = dict()
-        mapped_chapters = set()
+        """
+        Match sections between two documents
 
-        dictionary_service = DictionaryService(from_lang=from_lang, to_lang=to_lang)
-        lemmatizer = Lemmatizer(from_lang)
+        Args:
+            doc1 (Document): First document in original language
+            doc2 (Document): Second document in target language
 
-        doc1_sections = [
-            (
-                c_id,
-                self.translate_section(c, from_lang=from_lang, to_lang=to_lang),
-            )
-            for c_id, c in doc1.chapters.items()
-        ]
-        doc2_section_definitions = [
-            (
-                c_id,
-                self.clean_section(c, from_lang),
-            )
-            for c_id, c in doc2.chapters.items()
-        ]
-
-        for (chapter1_id, chapter1) in doc1_sections:
-            best_match_score = -1
-            best_matching_chapter_id = None
-            for (chapter2_id, chapter2_definitions) in doc2_section_definitions:
-                # Score match
-                score = self.compare_section(chapter1, chapter2)
-
-                logging.info(f"Score {chapter1_id} / {chapter2_id}: {score}")
-
-                if score > best_match_score:
-                    best_match_score = score
-                    best_matching_chapter_id = chapter2_id
-
-            if best_matching_chapter_id in mapped_chapters:
-                logging.error(
-                    f"Matched a chapter to two source chapters: {chapter1_id} -> {best_matching_chapter_id}"
-                )
-
-            mapped_chapters.add(best_matching_chapter_id)
-            chapter_map.update({chapter1_id: best_matching_chapter_id})
-
-        return chapter_map
+        Returns:
+            Dict: Mapping of chapter ids from doc1 to chapter ids from doc2
+        """
+        chapter_similarity_map = self._similarity_map(doc1, doc2)
+        return map_consecutive_similarity(chapter_similarity_map)

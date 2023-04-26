@@ -12,6 +12,7 @@ import Token from './components/Token'
 import { stripPunctuation } from './utils/string'
 import useVocab, { Vocab } from './hooks/useVocab'
 import useSession from './hooks/useSession'
+import useAuth from './hooks/useAuth'
 
 type PageProps = {
   document?: Document
@@ -427,7 +428,7 @@ const VocabSheet = ({
   </div>
 )
 
-const App = () => {
+const Reader = () => {
   const { session, save } = useSession()
 
   const [fromLang] = useState(session.fromLang)
@@ -540,11 +541,7 @@ const App = () => {
   ])
 
   return (
-    <div className="absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400">
-      <header className="mb-4 h-12 max-w-sm select-none">
-        <img src={logo} alt="Lahilo" className="mt-4 h-8" />
-      </header>
-
+    <>
       <div className="display-none md:display-block absolute left-1/4 top-1/2 -ml-8 transition ease-in-out hover:-translate-x-2 lg:left-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
         <PageTurner
           onClick={() =>
@@ -599,6 +596,28 @@ const App = () => {
         onClose={() => setIsVocabSheetVisible(false)}
         onRemove={handleRemoveVocab}
       />
+    </>
+  )
+}
+
+const App = () => {
+  const { logout, isLoading, user } = useAuth()
+
+  if (isLoading || !user) return <div></div>
+
+  return (
+    <div className="absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400">
+      <header className="mb-4 h-12 max-w-sm select-none">
+        <img src={logo} alt="Lahilo" className="mt-4 h-8" />
+        <button
+          className="absolute top-4 right-4 text-slate-800 transition-all ease-out hover:text-slate-600"
+          onClick={logout}
+        >
+          Logout
+        </button>
+      </header>
+
+      <Reader />
     </div>
   )
 }
