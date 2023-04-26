@@ -6,9 +6,16 @@ from aws_cdk import (
     aws_lambda as lambda_,
     aws_cognito as cognito,
     aws_s3 as s3,
+    aws_ecr as ecr,
 )
+import cdk_ecr_deployment as ecr_deployment
 from constructs import Construct
-from core.constants import server_root_dir, org_id, project_id, environment
+from core.constants import (
+    project_root_dir,
+    org_id,
+    project_id,
+    environment,
+)
 from core.lambda_ import code_from_requirements
 
 
@@ -48,6 +55,7 @@ class ApiModule(Construct):
         id: str,
         api: apigateway.RestApi,
         cognito_user_pool: cognito.UserPool,
+        image_name: str = "lahilo",
         **kwargs,
     ):
         super().__init__(scope, id, **kwargs)
@@ -70,27 +78,56 @@ class ApiModule(Construct):
             public_read_access=False,
         )
 
+        lambda_function = lambda_.DockerImageFunction(
+            self,
+            "ApiLambda",
+            code=lambda_.DockerImageCode.from_ecr(
+                repository=ecr.Repository.from_repository_name(
+                    self,
+                    "ApiRepository",
+                    repository_name=f"{project_id}-{environment}/app",
+                ),
+                cmd=["app.handler"],
+            ),
+            memory_size=1024,
+            timeout=Duration.seconds(60),
+            environment={
+                "DOCUMENT_BUCKET": document_bucket.bucket_name,
+            },
+        )
+        document_bucket.grant_read_write(lambda_function)
+
+        """
+        # Python Lambda
         lambda_dir = f"{server_root_dir}/src"
         lambda_layer = lambda_.LayerVersion(
             self,
             "ApiLambdaLayer",
             code=code_from_requirements(lambda_dir),
-            compatible_runtimes=[lambda_.Runtime.PYTHON_3_9],
+            compatible_runtimes=[lambda_.Runtime.PYTHON_3_8],
+        )
+        lxml_lambda_layer = lambda_.LayerVersion(
+            self,
+            "ApiLxmlLambdaLayer",
+            code=lambda_.Code.from_asset(str(infra_root_dir / "layers/lxml.zip")),
+            compatible_runtimes=[lambda_.Runtime.PYTHON_3_8],
         )
 
         lambda_function = lambda_.Function(
             self,
             "ApiLambda",
             code=lambda_.Code.from_asset(lambda_dir),
-            handler="main.handler",
-            runtime=lambda_.Runtime.PYTHON_3_9,
+            handler="app.handler",
+            runtime=lambda_.Runtime.PYTHON_3_8,
             timeout=Duration.seconds(60),
             memory_size=1024,
             environment={
                 "DOCUMENT_BUCKET": document_bucket.bucket_name,
+                "LANGUAGE_PAIRS": "es-ar,en-us;en-us,es-ar",
             },
-            layers=[lambda_layer],
+            layers=[lxml_lambda_layer, lambda_layer],
         )
+        """
 
         lambda_integration = apigateway.LambdaIntegration(
             lambda_function,

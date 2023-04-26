@@ -11,7 +11,7 @@ poetry install
 ```
 
 ```sh
-(cd src && uvicorn main:app --reload)
+(cd src && uvicorn app:app --reload)
 ```
 
 https://dumps.wikimedia.org/enwiktionary/20220920/

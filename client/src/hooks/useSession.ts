@@ -6,12 +6,12 @@ type Session = {
   fromLang: string
   toLang: string
   characterNum: number
-  docId: string
+  documentId: string
   vocabList?: Vocab[]
 }
 
 const DEFAULT_SESSION = {
-  docId: DOC_ID,
+  documentId: DOC_ID,
   fromLang: 'es-ar',
   toLang: 'en-us',
   vocabList: [],

@@ -1,9 +1,9 @@
-from services.bi_directional_translation_service import (
-    BiDirectionalTranslationServiceBuilder,
+from translation.bi_directional_translator import (
+    BiDirectionalTranslatorBuilder,
 )
 
 
-class TestBiDirectionalTranslationService:
+class TestBiDirectionalTranslator:
     def test__basic(self):
         #     a                        b          c
         # /        \                /     \       |
@@ -39,7 +39,7 @@ class TestBiDirectionalTranslationService:
         }
 
         bdts = (
-            BiDirectionalTranslationServiceBuilder()
+            BiDirectionalTranslatorBuilder()
             .from_lang("en-us")
             .to_lang("es-ar")
             .dicts(

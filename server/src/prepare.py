@@ -1,14 +1,17 @@
 from argparse import ArgumentParser, Namespace
 import os
-from services import DictionaryService
+from language import Dictionary
 
 import subprocess
 
-SPACY_LANGUAGE_PACKS = ["es_core_news_sm", "en_core_web_sm"]
+SPACY_LANGUAGE_PACKS = [
+    "es_core_news_sm",
+    "en_core_web_sm",
+]
 
 
 def main(**kwargs):
-    parser = ArgumentParser(description="Pre-compute language translation dictionaries")
+    parser = ArgumentParser(description="Pre-compute translation dictionaries")
 
     parser.add_argument(
         "--language-pairs",
@@ -30,8 +33,11 @@ def main(**kwargs):
     )
 
     for from_lang, to_lang in language_pairs:
-        dictionary_service = DictionaryService(from_lang=from_lang, to_lang=to_lang)
-        dictionary_service.dump()
+        dictionary = Dictionary(
+            from_lang=from_lang,
+            to_lang=to_lang,
+        )
+        dictionary.dump()
 
 
 if __name__ == "__main__":

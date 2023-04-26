@@ -5,6 +5,7 @@ import {
   useState,
 } from 'react'
 import { API_URL } from '../constants'
+import { get } from '../utils/http'
 import { clean } from '../utils/string'
 
 export type Word = {
@@ -160,18 +161,19 @@ const calculateChapterPageNumStart = (
 }
 
 const useDoc = ({
-  docId,
+  documentId,
   fromLang,
   toLang,
   numCharactersPerPage = NUM_CHARACTERS_PER_PAGE,
 }: {
-  docId: string
+  documentId: string
   fromLang: string
   toLang: string
   numCharactersPerPage?: number
 }) => {
   const [doc, setDoc] = useState<Document | undefined>()
-  const [isDocLoading, setIsDocLoading] = useState(false)
+  const [isDocLoading, setIsDocLoading] = useState(true)
+  const [isServiceLoading, setIsServiceLoading] = useState(true);
 
   const [pageNum, setPageNum] = useState(1)
 
@@ -184,21 +186,42 @@ const useDoc = ({
   const [isChapterLoading, setIsChapterLoading] =
     useState(false)
 
-  useMemo(() => {
+  useEffect(() => {
+    const query = async () => {
+      setIsServiceLoading(true)
+      const health = await get(
+        `${API_URL}/healthz`,
+      )
+      console.log('health', health)
+    }
+
+    // Attempt 3 times. Cold-start may be over 30 seconds
+    query()
+      .catch(
+        () => query().catch(() => query().catch(() => setIsServiceLoading(false)))).then(() => {
+          setIsServiceLoading(false);
+        }).catch(() => {
+          setIsChapterLoading(false);
+        })
+  }, []);
+
+  useEffect(() => {
+    if (isServiceLoading) return;
+
     const query = async () => {
       setIsDocLoading(true)
-      const response = await fetch(
-        `${API_URL}/docs/${docId}/overview?fromLang=${fromLang}&toLang=${toLang}`,
+      const doc = await get(
+        `${API_URL}/docs/${documentId}/overview?fromLang=${fromLang}&toLang=${toLang}`,
       )
       setIsDocLoading(false)
 
-      const doc = await response.json()
+      if (!doc) return
 
       setDoc(doc)
     }
 
-    return query().catch(() => setIsDocLoading(false))
-  }, [docId, fromLang])
+    query().catch(() => setIsDocLoading(false))
+  }, [documentId, fromLang, toLang, isServiceLoading])
 
   const chapterPageNumStart = useMemo(() => {
     if (!doc) return 1
@@ -226,19 +249,17 @@ const useDoc = ({
   }, [chapterNum, doc, numCharactersPerPage])
 
   useMemo(() => {
-    if (!docId || isDocLoading) return
+    if (!documentId || isDocLoading) return
 
     const query = async () => {
       setIsChapterLoading(true)
-      const response = await fetch(
-        `${API_URL}/docs/${docId}/chapters/${chapterNum}?fromLang=${fromLang}&toLang=${toLang}`,
-      )
-      setIsChapterLoading(false)
-
       const {
         original: chapterBody,
         translated: translatedChapterBody,
-      } = await response.json()
+      } = await get(
+        `${API_URL}/docs/${documentId}/chapters/${chapterNum}?fromLang=${fromLang}&toLang=${toLang}`,
+      )
+      setIsChapterLoading(false)
 
       const numPages = Math.ceil(
         chapterBody.length / NUM_CHARACTERS_PER_PAGE,
@@ -252,7 +273,7 @@ const useDoc = ({
     }
 
     query().catch(() => setIsChapterLoading(false))
-  }, [fromLang, toLang, docId, chapterNum, isDocLoading])
+  }, [fromLang, toLang, documentId, chapterNum, isDocLoading])
 
   const maxNumPages = useMemo(() => {
     if (!doc?.index?.length) return 1

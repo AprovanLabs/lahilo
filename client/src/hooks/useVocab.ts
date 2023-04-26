@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { API_URL } from '../constants'
 import { Definition, Word } from './useDoc'
+import { get } from '../utils/http'
 
 export type Vocab = {
   word: Word
@@ -47,13 +48,12 @@ const useVocab = ({
     (word: Word) => {
       const query = async () => {
         setLoading(true)
-        const response = await fetch(
-          `${API_URL}/definition/${word.clean}?fromLang=${fromLang}&toLang=${toLang}`,
-        )
+        const definitions = (await get(
+          `${API_URL}/definition/${word.clean}?_=_&fromLang=${fromLang}&toLang=${toLang}`,
+        )) as Definition[]
         setLoading(false)
 
-        const definitions =
-          (await response.json()) as Definition[]
+        if (!definitions?.length) return
 
         setVocab({
           word,

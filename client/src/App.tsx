@@ -145,12 +145,20 @@ const Page = ({
         )}
         {translation && (
           <p
-            className={`absolute top-20 left-0 h-[calc(100%-4rem)] w-full overflow-y-auto leading-[2rem] ${
+            className={`absolute top-20 left-0 flex h-[calc(100%-4rem)] w-full flex-col gap-4 overflow-y-auto leading-[2rem] ${
               !isTranslation &&
               'pointer-events-none opacity-0'
             }`}
           >
-            {translation}
+            {translation
+              .split('\n')
+              .filter((l) => !!l)
+              .map((line, index) => (
+                <p>
+                  {index !== 0 && <>&ensp;&ensp;</>}
+                  {line}
+                </p>
+              ))}
           </p>
         )}
         {translation && (
@@ -323,7 +331,7 @@ const VocabTooltip = ({
   return (
     <div
       onClick={onClose}
-      className={`fixed left-1/2 top-8 w-[calc(100%-1rem)] rounded-lg bg-white p-4 shadow-md transition ease-in-out md:max-w-[23rem] ${
+      className={`fixed left-1/2 top-8 z-[100] w-[calc(100%-1rem)] rounded-lg bg-white p-4 shadow-md transition ease-in-out md:max-w-[23rem] ${
         !track && '-z-50 select-none opacity-0'
       }`}
       style={{ transform: `translate(-50%, ${top}px)` }}
@@ -453,7 +461,7 @@ const Reader = () => {
     translation,
     isLoading: isDocLoading,
   } = useDoc({
-    docId: session.docId,
+    documentId: session.documentId,
     fromLang,
     toLang,
   })
@@ -522,7 +530,7 @@ const Reader = () => {
       fromLang,
       toLang,
       characterNum,
-      docId: doc.id,
+      documentId: doc.id,
       vocabList,
     }
 

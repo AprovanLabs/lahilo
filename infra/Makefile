@@ -1,12 +1,35 @@
 include .env
 export
 
+.PHONY:
+image-lahilo:
+	./scripts/create-ecr-repository.sh \
+		-i $(AWS_ACCOUNT_ID) \
+		-r $(AWS_DEFAULT_REGION) \
+		-n "lahilo-$(ENVIRONMENT)/app"
+
+	$(eval IMAGE_URI=$(shell echo "$(AWS_ACCOUNT_ID).dkr.ecr.$(AWS_DEFAULT_REGION).amazonaws.com/lahilo-$(ENVIRONMENT)/app:latest"))
+
+	@echo "Building 'Lahilo' image"
+	( \
+		cd .. \
+		&& docker build . \
+			-f server/Dockerfile \
+			-t ${IMAGE_URI} \
+		&& docker push ${IMAGE_URI} \
+	)
+
+.PHONY: image
+image: image-lahilo
+
 .PHONY: server-lahilo
-server-lahilo:
+server-lahilo: image-lahilo
 	@echo "Deploying 'Lahilo' stack"
 	cdk bootstrap
 	cdk synth
-	cdk deploy --outputs-file cdk.out/outputs.json --require-approval never
+	cdk deploy \
+		--outputs-file cdk.out/outputs.json \
+		--require-approval never
 
 	 $(eval USER_POOL_ID=$(shell \
 		cat cdk.out/outputs.json \
@@ -46,15 +69,15 @@ client-lahilo:
 	# Cognito
 	$(eval REACT_APP_USER_POOL_ID=$(shell \
 		cat cdk.out/outputs.json \
-		| jq -r 'to_entries[0].UserPoolId' \
+		| jq -r 'to_entries[0].value.UserPoolId' \
 	))
 	$(eval REACT_APP_SC_CLIENT_ID=$(shell \
 		cat cdk.out/outputs.json \
-		| jq -r 'to_entries[0].UserPoolClientId' \
+		| jq -r 'to_entries[0].value.UserPoolClientId' \
 	))
 	$(eval REACT_APP_SC_DOMAIN_NAME=$(shell \
 		cat cdk.out/outputs.json \
-		| jq -r 'to_entries[0].UserPoolDomainName' \
+		| jq -r 'to_entries[0].value.UserPoolDomainName' \
 	))
 
 	(cd ../client && npm run build)
@@ -66,6 +89,10 @@ client-lahilo:
 			"s3://aprovan-lahilo-${ENVIRONMENT}-web-${AWS_DEFAULT_REGION}" \
 			--delete \
 	)
+
+	# aws cloudfront create-invalidation \
+	# 	--distribution-id ${CLOUDFRONT_ID} \
+	# 	--paths "/index.html"
 
 .PHONY: client
 client: client-lahilo

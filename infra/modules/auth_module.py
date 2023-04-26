@@ -2,6 +2,7 @@ from constructs import Construct
 from aws_cdk import (
     Stack,
     Duration,
+    RemovalPolicy,
     aws_cognito as cognito,
 )
 from core.constants import environment
@@ -27,6 +28,7 @@ class AuthModule(Construct):
         self.cognito_user_pool = cognito.UserPool(
             self,
             "Pool",
+            deletion_policy=RemovalPolicy.DESTROY,
             user_pool_name=f"{id}-UserPool",
             custom_attributes={
                 "account_type": cognito.StringAttribute(
@@ -34,6 +36,13 @@ class AuthModule(Construct):
                     mutable=True,
                 )
             },
+            sign_in_aliases=cognito.SignInAliases(
+                username=False,
+                email=True,
+            ),
+            auto_verify=cognito.AutoVerifiedAttrs(
+                email=True,
+            ),
             password_policy=cognito.PasswordPolicy(
                 min_length=6,
                 require_lowercase=False,
