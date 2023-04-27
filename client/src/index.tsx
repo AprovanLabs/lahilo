@@ -40,34 +40,34 @@ const App = () => {
   if (isLoading || !user) return <div></div>
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/reader/:documentId"
-          element={<ReaderPage />}
-        />
-        <Route path="/explore" element={<ExplorePage />} />
-        {session.documentId && (
-          <Route
-            path="*"
-            element={
-              <Navigate
-                to={`/reader/${session.documentId}`}
-              />
-            }
-          />
-        )}
+    <Routes>
+      <Route
+        path="/reader/:documentId"
+        element={<ReaderPage />}
+      />
+      <Route path="/explore" element={<ExplorePage />} />
+      {session.documentId && (
         <Route
           path="*"
-          element={<Navigate to={'/explore'} />}
+          element={
+            <Navigate
+              to={`/reader/${session.documentId}sadf`}
+            />
+          }
         />
-      </Routes>
-    </BrowserRouter>
+      )}
+      <Route
+        path="*"
+        element={<Navigate to={'/explore'} />}
+      />
+    </Routes>
   )
 }
 
 root.render(
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>,
 )

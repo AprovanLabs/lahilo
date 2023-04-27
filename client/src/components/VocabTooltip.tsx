@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Vocab } from '../hooks/useVocab'
 import DefinitionText from './DefinitionText'
-import CloseButton from './CloseButton'
+import CloseButton from 'src/components/CloseButton'
 
 type VocabTooltipProps = {
   track?: HTMLElement | undefined

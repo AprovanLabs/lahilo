@@ -57,7 +57,9 @@ const Controls = ({
       >
         Aa
       </Control>
-      <Control onClick={onReview}>✓</Control>
+      <div></div>
+      {/* Additional settings? Review page? Progress? */}
+      {/* <Control onClick={onReview}>✓</Control> */}
       <Control
         onClick={onFlip}
         tag={

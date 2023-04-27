@@ -1,5 +1,5 @@
 import { Vocab } from '../hooks/useVocab'
-import CloseButton from './CloseButton'
+import CloseButton from 'src/components/CloseButton'
 import DefinitionText from './DefinitionText'
 
 type VocabSheetProps = {

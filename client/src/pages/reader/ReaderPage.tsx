@@ -25,8 +25,8 @@ const PageTurner: React.FC<
 const Reader = () => {
   const { session, save } = useSession()
 
-  const [fromLang] = useState(session.fromLang)
-  const [toLang] = useState(session.toLang)
+  const fromLang = session.fromLang
+  const toLang = session.toLang
   const [lang, setLang] = useState(fromLang)
 
   const isTranslation = lang !== fromLang

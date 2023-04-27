@@ -139,6 +139,11 @@ class ApiModule(Construct):
 
         # /docs/{document_id}/overview
         self._add_methods(
+            docs_resource,
+            lambda_integration,
+            ["GET"],
+        )
+        self._add_methods(
             doc_resource.add_resource("overview"),
             lambda_integration,
             ["GET"],
@@ -160,6 +165,15 @@ class ApiModule(Construct):
         # /definition/{word}
         self._add_methods(
             definition_resource.add_resource("{word}"),
+            lambda_integration,
+            ["GET"],
+        )
+
+        # /user/session
+        users_resource = api.root.add_resource("users")
+        user_resource = users_resource.add_resource("{sub}")
+        self._add_methods(
+            user_resource.add_resource("session"),
             lambda_integration,
             ["GET"],
         )

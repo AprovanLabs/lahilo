@@ -14,5 +14,7 @@ COPY server/src ${LAMBDA_TASK_ROOT}
 # Setup language pairs
 ENV LANGUAGE_PAIRS=es-ar,en-us;en-us,es-ar
 RUN python3 ${LAMBDA_TASK_ROOT}/prepare.py
+RUN unset LANGUAGE_PAIRS
+
 
 CMD ["app.handler"]
