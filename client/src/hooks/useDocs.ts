@@ -1,9 +1,6 @@
-import {
-    useEffect,
-    useState,
-} from 'react'
 import { API_URL } from '../constants'
 import { get } from '../utils/http'
+import { useQuery } from '@tanstack/react-query'
 
 type DocumentMetadata = {
     id: string,
@@ -19,24 +16,13 @@ const useDocs = ({
     fromLang?: string
     toLang?: string
 } = {}) => {
-    const [docs, setDocs] = useState<DocumentMetadata[] | undefined>()
-    const [isDocsLoading, setIsDocsLoading] = useState(true)
-
-    useEffect(() => {
-        const query = async () => {
-            setIsDocsLoading(true);
-
-            const response = await get(
-                `${API_URL}/docs`,
-                { params: { fromLang, toLang } }
-            )
-
-            setDocs(response)
-            setIsDocsLoading(false)
-        }
-
-        query()
-    }, [fromLang, toLang]);
+    const { data: docs, isLoading: isDocsLoading } = useQuery<DocumentMetadata[]>(
+        ['docs', fromLang, toLang],
+        () => get(
+            `${API_URL}/docs`,
+            { params: { fromLang, toLang } }
+        )
+    )
 
     return {
         docs,

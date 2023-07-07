@@ -6,13 +6,28 @@ import {
   Routes,
   Navigate,
 } from 'react-router-dom'
-
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from '@tanstack/react-query'
 import { Amplify } from 'aws-amplify'
-import './index.css'
+
 import ReaderPage from './pages/reader/ReaderPage'
 import ExplorePage from './pages/explore/ExplorePage'
 import useSession from './hooks/useSession'
 import useAuth from './hooks/useAuth'
+import './index.css'
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: Infinity,
+      refetchOnMount: false,
+      refetchOnWindowFocus: false,
+    },
+  },
+})
 
 Amplify.configure({
   Auth: {
@@ -46,7 +61,7 @@ const App = () => {
         element={<ReaderPage />}
       />
       <Route path="/explore" element={<ExplorePage />} />
-      {session.documentId && (
+      {session?.documentId && (
         <Route
           path="*"
           element={
@@ -66,8 +81,10 @@ const App = () => {
 
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </QueryClientProvider>
   </React.StrictMode>,
 )

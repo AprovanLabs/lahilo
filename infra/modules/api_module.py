@@ -7,16 +7,26 @@ from aws_cdk import (
     aws_cognito as cognito,
     aws_s3 as s3,
     aws_ecr as ecr,
+    aws_dynamodb as dynamodb,
 )
-import cdk_ecr_deployment as ecr_deployment
 from constructs import Construct
 from core.constants import (
-    project_root_dir,
     org_id,
     project_id,
     environment,
 )
-from core.lambda_ import code_from_requirements
+
+basic_method_responses = [
+    apigateway.MethodResponse(
+        status_code="200",
+        response_parameters={
+            "method.response.header.Access-Control-Allow-Headers": True,
+            "method.response.header.Access-Control-Allow-Methods": True,
+            "method.response.header.Access-Control-Allow-Origin": True,
+        },
+    ),
+    apigateway.MethodResponse(status_code="400"),
+]
 
 
 class ApiModule(Construct):
@@ -32,17 +42,7 @@ class ApiModule(Construct):
             resource.add_method(
                 http_method=http_method,
                 integration=integration,
-                method_responses=[
-                    apigateway.MethodResponse(
-                        status_code="200",
-                        response_parameters={
-                            "method.response.header.Access-Control-Allow-Headers": True,
-                            "method.response.header.Access-Control-Allow-Methods": True,
-                            "method.response.header.Access-Control-Allow-Origin": True,
-                        },
-                    ),
-                    apigateway.MethodResponse(status_code="400"),
-                ],
+                method_responses=basic_method_responses,
                 authorizer=self.authorizer,
                 authorization_type=apigateway.AuthorizationType.COGNITO,
             )
@@ -55,6 +55,7 @@ class ApiModule(Construct):
         id: str,
         api: apigateway.RestApi,
         cognito_user_pool: cognito.UserPool,
+        table: dynamodb.Table,
         image_name: str = "lahilo",
         **kwargs,
     ):
@@ -71,7 +72,15 @@ class ApiModule(Construct):
         document_bucket = s3.Bucket(
             self,
             "DocumentBucket",
-            bucket_name=f"{org_id}-{project_id}-{environment}-documents-{stack.region}",
+            bucket_name="-".join(
+                [
+                    org_id,
+                    project_id,
+                    environment,
+                    "documents",
+                    stack.region,
+                ]
+            ),
             encryption=None,
             removal_policy=RemovalPolicy.DESTROY,
             access_control=s3.BucketAccessControl.PRIVATE,
@@ -93,9 +102,12 @@ class ApiModule(Construct):
             timeout=Duration.seconds(60),
             environment={
                 "DOCUMENT_BUCKET": document_bucket.bucket_name,
+                "SESSION_TABLE": table.table_name,
             },
         )
+
         document_bucket.grant_read_write(lambda_function)
+        table.grant_read_write_data(lambda_function)
 
         """
         # Python Lambda
@@ -173,7 +185,17 @@ class ApiModule(Construct):
         users_resource = api.root.add_resource("users")
         user_resource = users_resource.add_resource("{sub}")
         self._add_methods(
-            user_resource.add_resource("session"),
+            user_resource.add_resource("sessions"),
             lambda_integration,
             ["GET"],
+        )
+
+        # Basic rate throttling
+        api.add_usage_plan(
+            "UsagePlan",
+            name="Basic",
+            throttle=apigateway.ThrottleSettings(
+                rate_limit=10,
+                burst_limit=20,
+            ),
         )

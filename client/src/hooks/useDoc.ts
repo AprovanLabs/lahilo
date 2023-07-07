@@ -7,6 +7,7 @@ import {
 import { API_URL } from '../constants'
 import { get } from '../utils/http'
 import { clean } from '../utils/string'
+import { useQuery } from '@tanstack/react-query'
 
 export type Word = {
   token: string
@@ -164,43 +165,59 @@ const useDoc = ({
   documentId,
   fromLang,
   toLang,
+  characterNum,
   numCharactersPerPage = NUM_CHARACTERS_PER_PAGE,
 }: {
   documentId: string
   fromLang: string
   toLang: string
+  characterNum: number
   numCharactersPerPage?: number
 }) => {
-  const [doc, setDoc] = useState<Document | undefined>()
-  const [isDocLoading, setIsDocLoading] = useState(true)
+  const [pageNum, setPageNum] = useState()
+  const [chapterNum, setChapterNum] = useState()
 
-  const [pageNum, setPageNum] = useState(1)
+  const { data: doc, isLoading: isDocLoading } =
+    useQuery<Document>(
+      ['doc', documentId, fromLang, toLang],
+      () =>
+        get(`${API_URL}/docs/${documentId}/overview`, {
+          params: { fromLang, toLang },
+        }),
+    )
 
-  const [chapter, setChapter] = useState<
-    Chapter | undefined
-  >()
-  const [translatedChapter, setTranslatedChapter] =
-    useState<Chapter | undefined>()
-  const [chapterNum, setChapterNum] = useState(1)
-  const [isChapterLoading, setIsChapterLoading] =
-    useState(false)
+  const { data, isLoading: isChapterLoading } = useQuery<{
+    chapter: Chapter
+    translatedChapter: Chapter
+  }>(
+    ['chapter', documentId, chapterNum, fromLang, toLang],
+    () =>
+      get(
+        `${API_URL}/docs/${documentId}/chapters/${chapterNum}`,
+        { params: { fromLang, toLang } },
+      ).then(
+        ({
+          original: chapterBody,
+          translated: translatedChapterBody,
+        }) => {
+          const numPages = Math.ceil(
+            chapterBody.length / NUM_CHARACTERS_PER_PAGE,
+          )
 
-  useEffect(() => {
-    const query = async () => {
-      setIsDocLoading(true)
-      const doc = await get(
-        `${API_URL}/docs/${documentId}/overview`,
-        { params: { fromLang, toLang } }
-      )
-      setIsDocLoading(false)
+          return {
+            chapter: {
+              body: chapterBody,
+              numPages,
+            },
+            translatedChapter: {
+              body: translatedChapterBody,
+            },
+          }
+        },
+      ),
+  )
 
-      if (!doc) return
-
-      setDoc(doc)
-    }
-
-    query().catch(() => setIsDocLoading(false))
-  }, [documentId, fromLang, toLang])
+  const { chapter, translatedChapter } = data || {}
 
   const chapterPageNumStart = useMemo(() => {
     if (!doc) return 1
@@ -226,34 +243,6 @@ const useDoc = ({
       numCharactersPerPage,
     )
   }, [chapterNum, doc, numCharactersPerPage])
-
-  useMemo(() => {
-    if (!documentId || isDocLoading) return
-
-    const query = async () => {
-      setIsChapterLoading(true)
-      const {
-        original: chapterBody,
-        translated: translatedChapterBody,
-      } = await get(
-        `${API_URL}/docs/${documentId}/chapters/${chapterNum}`,
-        { params: { fromLang, toLang } }
-      )
-      setIsChapterLoading(false)
-
-      const numPages = Math.ceil(
-        chapterBody.length / NUM_CHARACTERS_PER_PAGE,
-      )
-
-      setChapter({
-        body: chapterBody,
-        numPages,
-      })
-      setTranslatedChapter({ body: translatedChapterBody })
-    }
-
-    query().catch(() => setIsChapterLoading(false))
-  }, [fromLang, toLang, documentId, chapterNum, isDocLoading])
 
   const maxNumPages = useMemo(() => {
     if (!doc?.index?.length) return 1
@@ -352,19 +341,8 @@ const useDoc = ({
     return translatedChapter.body
   }, [translatedChapter])
 
-  const characterNum = useMemo(() => {
-    debugger
-    if (!doc) return 1
-
-    return calculateCharacterNum(
-      doc,
-      pageNum,
-      numCharactersPerPage,
-    )
-  }, [doc, numCharactersPerPage, pageNum])
-
-  const handleCharacterNum = useCallback(
-    (characterNum: number) => {
+  useEffect(
+    () => {
       if (!doc) return
 
       handleSetPageNum(
@@ -375,15 +353,14 @@ const useDoc = ({
         ),
       )
     },
-    [doc, handleSetPageNum, numCharactersPerPage],
+    [doc, handleSetPageNum, numCharactersPerPage, characterNum],
   )
 
   return {
     doc,
     pageNum,
     onPageNumChange,
-    characterNum,
-    setCharacterNum: handleCharacterNum,
+    setCharacterNum,
     words,
     translation,
     isLoading: isChapterLoading || isDocLoading,

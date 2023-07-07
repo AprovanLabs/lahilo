@@ -23,7 +23,7 @@ image-lahilo:
 image: image-lahilo
 
 .PHONY: server-lahilo
-server-lahilo: image-lahilo
+server-lahilo:
 	@echo "Deploying 'Lahilo' stack"
 	cdk bootstrap
 	cdk synth

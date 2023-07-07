@@ -4,7 +4,7 @@ import { Vocab } from './useVocab'
 import { useSearchParams } from 'react-router-dom'
 import { LanguageCode } from 'src/models/language'
 
-type Session = {
+export type Session = {
   fromLang: LanguageCode
   toLang: LanguageCode
   characterNum: number
@@ -20,7 +20,7 @@ const DEFAULT_SESSION = {
   characterNum: 1,
 }
 
-const LOCAL_STORAGE_KEY = 'lahilo-session'
+const LOCAL_STORAGE_SESSION_KEY = 'lahilo-session'
 
 const useSession = () => {
   const [searchParams] = useSearchParams()
@@ -30,6 +30,8 @@ const useSession = () => {
     const routeToLang = searchParams.get('toLang')
     const docId = searchParams.get('documentId')
 
+    console.log('searchParams')
+
     return {
       ...(routeFromLang ? { fromLang: routeFromLang as LanguageCode } : {}),
       ...(routeToLang ? { toLang: routeToLang as LanguageCode } : {}),
@@ -38,36 +40,43 @@ const useSession = () => {
   }, [searchParams])
 
   const [session, setSession] =
-    useState<Session>({
-      ...DEFAULT_SESSION,
-      ...searchParamSession,
-    })
+    useState<Session | undefined>()
 
   useEffect(() => {
-    const savedSession = localStorage.getItem(LOCAL_STORAGE_KEY)
+    debugger;
+    console.log('onMount')
+    const savedSession = localStorage.getItem(LOCAL_STORAGE_SESSION_KEY)
+    let newSession = DEFAULT_SESSION;
 
-    if (!savedSession) {
-      return
+    if (savedSession) {
+      try {
+        // Attempt to load session from storage
+        newSession = { ...newSession, ...JSON.parse(savedSession) }
+      } catch { }
     }
 
-    setSession(JSON.parse(savedSession))
+    setSession(newSession)
   }, [])
 
-  useEffect(() => {
-    setSession((prev) => ({
-      ...prev,
-      ...searchParamSession,
-    } as Session))
-  }, [searchParamSession])
-
   const save = useCallback((s: Partial<Session>) => {
-    const newSession = { ...session, ...s }
+    console.log('save')
+    setSession((session) => ({ ...session, ...s } as Session))
+  }, [setSession])
+
+  useEffect(() => {
+    console.log('effect', session)
+    if (!session) return;
+
     localStorage.setItem(
-      LOCAL_STORAGE_KEY,
-      JSON.stringify(newSession),
+      LOCAL_STORAGE_SESSION_KEY,
+      JSON.stringify(session),
     )
-    setSession(newSession)
-  }, [setSession, session])
+  }, [session])
+
+  useEffect(() => {
+    console.log('sessionSave')
+    save(searchParamSession)
+  }, [searchParamSession, save])
 
   return { session, save }
 }

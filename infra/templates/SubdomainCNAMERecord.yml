@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: Add CNAME record to Route 53 domain
+
+Parameters:
+  DomainName:
+    Type: String
+    Description: Domain name
+    Default: lahilo.com
+  SubdomainName:
+    Type: String
+    Description: Subdomain
+    Default: api
+  HostedZoneId:
+    Type: String
+    Description: Route53 hosted zone ID
+    Default: Z046909917DGKP7W30GBS
+  CNAMEDomainName:
+    Type: String
+    Description: Domain name to point CNAME record
+    Default: lahilo.cdn.cloudflare.net
+
+Resources:
+  Route53Record:
+    Type: AWS::Route53::RecordSetGroup
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      RecordSets:
+        - Name: !Sub '${SubdomainName}.${DomainName}.'
+          Type: CNAME
+          ResourceRecords:
+            - !Ref CNAMEDomainName
+
+gloria.ns.cloudflare.com
+lochlan.ns.cloudflare.com
+
+ns-1807.awsdns-33.co.uk.
+ns-1157.awsdns-16.org.
+ns-119.awsdns-14.com.
+ns-576.awsdns-08.net.

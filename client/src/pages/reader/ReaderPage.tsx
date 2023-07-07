@@ -6,7 +6,7 @@ import React, {
 import useSwipe from '../../hooks/useSwipe'
 import useDoc, { Word } from '../../hooks/useDoc'
 import useVocab from '../../hooks/useVocab'
-import useSession from '../../hooks/useSession'
+import useSession, { Session } from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
 import VocabTooltip from '../../components/VocabTooltip'
@@ -22,9 +22,10 @@ const PageTurner: React.FC<
   </button>
 )
 
-const Reader = () => {
-  const { session, save } = useSession()
-
+const Reader: React.FC<{
+  session: Session
+  save: (s: Partial<Session>) => void
+}> = ({ session, save }) => {
   const fromLang = session.fromLang
   const toLang = session.toLang
   const [lang, setLang] = useState(fromLang)
@@ -41,13 +42,13 @@ const Reader = () => {
     doc,
     pageNum,
     onPageNumChange,
-    characterNum,
     setCharacterNum,
     words,
     translation,
     isLoading: isDocLoading,
   } = useDoc({
     documentId: session.documentId,
+    characterNum: session.characterNum,
     fromLang,
     toLang,
   })
@@ -111,28 +112,13 @@ const Reader = () => {
     debugger
     if (!doc) return
 
-    const newSession = {
-      ...session,
-      fromLang,
-      toLang,
+    console.log('session')
+
+    save({
       characterNum,
-      documentId: doc.id,
       vocabList,
-    }
-
-    console.log('session', newSession)
-
-    save(newSession)
-  }, [
-    characterNum,
-    doc,
-    fromLang,
-    pageNum,
-    save,
-    session,
-    toLang,
-    vocabList,
-  ])
+    })
+  }, [doc, characterNum, vocabList, save])
 
   return (
     <>
@@ -194,10 +180,16 @@ const Reader = () => {
   )
 }
 
-const ReaderPage = () => (
-  <SimpleLayout>
-    <Reader />
-  </SimpleLayout>
-)
+const ReaderPage = () => {
+  const { session, save } = useSession()
+
+  console.log('session', session)
+
+  return (
+    <SimpleLayout>
+      {session && <Reader session={session} save={save} />}
+    </SimpleLayout>
+  )
+}
 
 export default ReaderPage

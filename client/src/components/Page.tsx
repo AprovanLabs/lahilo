@@ -79,7 +79,9 @@ const Page = ({
         )}
         {document && (
           <h1 className="relative mx-[2px] mb-4 flex w-[95%] justify-between pt-2 text-lg font-extrabold">
-            <span>{document.title}</span>
+            <div className="overflow-hidden text-ellipsis whitespace-nowrap">
+              {document.title}
+            </div>
             <span
               className={`east-out transition hover:cursor-pointer hover:opacity-50 ${
                 isTranslation && 'opacity-20'
@@ -103,7 +105,7 @@ const Page = ({
           </h1>
         )}
         {isLoading && (
-          <div className="mt-20 max-h-[90%] w-full max-w-xs rounded-lg bg-white">
+          <div className="mt-6 max-h-[90%] w-full max-w-xs rounded-lg bg-white">
             <div className="flex animate-pulse ">
               <div className="flex-1 space-y-6 py-1">
                 <div className="h-2 rounded bg-slate-200 "></div>

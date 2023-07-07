@@ -49,7 +49,7 @@ const useVocab = ({
       const query = async () => {
         setLoading(true)
         const definitions = (await get(
-          `${API_URL}/definition/${word.clean}`,
+          `${API_URL}/definitions/${word.clean}`,
           { params: { '_': '_', fromLang, toLang } }
         )) as Definition[]
         setLoading(false)

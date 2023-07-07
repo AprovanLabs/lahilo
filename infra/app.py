@@ -1,8 +1,11 @@
 import os
 
 import aws_cdk as cdk
-from aws_cdk import Stack, Tags, CfnOutput
-from aws_cdk import aws_certificatemanager as certificatemanager
+from aws_cdk import Stack, Tags, CfnOutput, RemovalPolicy
+from aws_cdk import (
+    aws_certificatemanager as certificatemanager,
+    aws_dynamodb as dynamodb,
+)
 from constructs import Construct
 from modules import (
     ApiModule,
@@ -15,6 +18,32 @@ from core.constants import environment, project_id
 class LahiloStack(Stack):
     def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
+
+        table = dynamodb.Table(
+            self,
+            "Table",
+            table_name=f"{id}",
+            partition_key=dynamodb.Attribute(
+                name="PK", type=dynamodb.AttributeType.STRING
+            ),
+            sort_key=dynamodb.Attribute(
+                name="SK",
+                type=dynamodb.AttributeType.STRING,
+            ),
+            removal_policy=RemovalPolicy.DESTROY,
+        )
+
+        table.add_global_secondary_index(
+            index_name="GSI_Index",
+            projection_type=dynamodb.ProjectionType.ALL,
+            partition_key=dynamodb.Attribute(
+                name="GSI", type=dynamodb.AttributeType.NUMBER
+            ),
+            sort_key=dynamodb.Attribute(
+                name="SK",
+                type=dynamodb.AttributeType.STRING,
+            ),
+        )
 
         web_module = WebModule(
             self,
@@ -39,6 +68,7 @@ class LahiloStack(Stack):
             f"{id}-Api",
             api=web_module.api,
             cognito_user_pool=auth_module.cognito_user_pool,
+            table=table,
         )
 
         CfnOutput(self, "ApiUrl", value=web_module.api.url)
