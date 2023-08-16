@@ -16,32 +16,32 @@ const useVocab = ({
   fromLang: string
   toLang: string
 }) => {
-  const [vocab, setVocab] = useState<Vocab | undefined>()
+  const [vocabWord, setVocabWord] = useState<Vocab | undefined>()
   const [isLoading, setLoading] = useState(false)
-  const [vocabList, setVocabList] = useState<Vocab[]>([])
+  const [vocab, setVocab] = useState<Vocab[]>([])
 
   const add = useCallback(
     (v: Vocab | undefined) => {
       if (!v) return
 
-      setVocabList((list) => {
+      setVocab((list) => {
         if (list.find(({ word }) => word === v.word))
           return list
         return [...list, v]
       })
     },
-    [setVocabList],
+    [setVocab],
   )
 
   const remove = useCallback(
     (v: Vocab | undefined) => {
       if (!v) return
 
-      setVocabList((list) =>
+      setVocab((list) =>
         list.filter(({ word }) => word !== v.word),
       )
     },
-    [setVocabList],
+    [setVocab],
   )
 
   const define = useCallback(
@@ -56,7 +56,7 @@ const useVocab = ({
 
         if (!definitions?.length) return
 
-        setVocab({
+        setVocabWord({
           word,
           lang: fromLang,
           definitions,
@@ -67,7 +67,7 @@ const useVocab = ({
 
       query().catch(() => {
         setLoading(false)
-        setVocab(undefined)
+        setVocabWord(undefined)
       })
     },
     [fromLang, toLang],
@@ -77,10 +77,10 @@ const useVocab = ({
     add,
     remove,
     define,
-    vocabList,
-    setVocabList,
-    setVocab,
     vocab,
+    setVocab,
+    setVocabWord,
+    vocabWord,
     isLoading,
   }
 }

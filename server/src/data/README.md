@@ -11,7 +11,7 @@ This bucket is used to store documents that are uploaded by users. The documents
     └── group_id=...
 └── group=users
     └── group_id=<cognito_sub>
-└── group=org
+└── group=orgs
     └── group_id=<org_uuid>
 ```
 
@@ -27,6 +27,13 @@ lang=<lang_id>
             └── to_variant=<variant_id>
                 └── to_lang_meta.json
 ```
+
+**Note**: The document ID includes the group/group ID so as to:
+
+1. Authorize incoming requests to the correct group without a mapping table
+2. Prevent collisions between documents with the same ID in different groups
+
+_e.g. `users:b4f6e7f4-7b2f-4b31-8ec1-540a5a62ec32:0f0f722f-4333-4d99-8b02-c65829385de9`_
 
 ## Schemas
 

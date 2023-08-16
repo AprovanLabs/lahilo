@@ -9,7 +9,6 @@ import {
 import {
   QueryClient,
   QueryClientProvider,
-  useQuery,
 } from '@tanstack/react-query'
 import { Amplify } from 'aws-amplify'
 

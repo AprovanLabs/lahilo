@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: server/Dockerfile
     environment:
-      - DOCUMENT_BUCKET=lahilo-production-documents-us-east-2
+      - DOCUMENT_BUCKET=lahilo-production-data-us-east-2
     ports:
       - 10000:8080
 

@@ -12,14 +12,17 @@ import boto3
 
 from language import DictionaryFactory
 from documents import (
-    S3DocumentReader,
+    AwsDocumentReader,
     LocalDocumentReader,
     DocumentService,
     DocumentOverview,
 )
 from session import Session, SessionService
+from aws.lambda_requests import get_cognito_sub_from_request
+from auth.request_authorizer import RequestAuthorizer
 
 logging.getLogger().setLevel(logging.INFO)
+
 
 document_bucket = os.getenv("DOCUMENT_BUCKET")
 language_pairs = []
@@ -36,7 +39,7 @@ if os.getenv("MODE") == "LOCAL":
     document_reader = LocalDocumentReader()
 else:
     bucket = boto3.resource("s3").Bucket(document_bucket)
-    document_reader = S3DocumentReader(bucket)
+    document_reader = AwsDocumentReader(bucket)
 
 dynamodb_client = boto3.client("dynamodb")
 
@@ -70,12 +73,28 @@ async def health():
     return {"status": "ok"}
 
 
-@app.get("/docs/{document_id}/overview")
-async def get_doc(
+@app.post("/docs")
+async def upload_doc(
     document_id: str,
+    request: Request,
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> DocumentOverview:
+    raise NotImplementedError()
+
+
+@app.get("/docs/{document_id}/overview")
+async def get_doc(
+    document_id: str,
+    request: Request,
+    from_lang: str = Query(alias="fromLang"),
+    to_lang: str = Query(alias="toLang"),
+) -> DocumentOverview:
+    RequestAuthorizer.authorize_document_request(
+        request,
+        document_id=document_id,
+    )
+
     return document_service.get_overview(
         document_id=document_id,
         from_lang=from_lang,
@@ -86,10 +105,22 @@ async def get_doc(
 @app.get("/docs")
 async def get_docs(
     request: Request,
+    group: Optional[str] = Query(alias="group", default="public"),
+    group_id: Optional[str] = Query(alias="groupId", default="demo"),
+    from_lang: Optional[str] = Query(alias="fromLang"),
+    to_lang: Optional[str] = Query(alias="toLang"),
 ) -> DocumentOverview:
+    RequestAuthorizer.authorize_document_request(
+        request,
+        group=group,
+        group_id=group_id,
+    )
+
     return document_service.get_docs(
-        lang=request.query_params.get("fromLang"),
-        to_lang=request.query_params.get("toLang"),
+        group,
+        group_id,
+        lang=from_lang,
+        to_lang=to_lang,
     )
 
 
@@ -102,9 +133,12 @@ class DocumentResponse(BaseModel):
 async def get_chapter(
     document_id: str,
     chapter_num: str,
+    request: Request,
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> DocumentResponse:
+    RequestAuthorizer(request, document_id)
+
     original_chapter, translated_chapter = document_service.get_chapter(
         document_id=document_id,
         from_lang=from_lang,
@@ -134,54 +168,75 @@ async def get_definition(
 GetDefinitionsRequest = List[str]
 
 
-@app.put("/definitions")
-async def get_definitions(request: GetDefinitionsRequest) -> str:
+@app.get("/definitions")
+async def get_definitions(
+    body: GetDefinitionsRequest,
+    request: Request,
+) -> str:
     dictionary = dictionary_factory.get(
         from_lang=request.query_params.get("fromLang"),
         to_lang=request.query_params.get("toLang"),
     )
 
-    definitions = [dictionary.translate(w) for w in request]
+    definitions = [dictionary.translate(w) for w in body]
 
     return [d.dict(by_alias=True) for d in definitions if d is not None]
 
 
-@app.post("/sessions/{sub}/start")
-async def start_session(sub: str):
-    return session_service.get_start_session(sub)
-
-
-@app.get("/sessions/{sub}/latest")
+@app.get("/users/sessions/latest")
 async def get_latest_session(
-    sub: str,
-    from_lang: str = Query(alias="fromLang"),
-    to_lang: str = Query(alias="toLang"),
+    request: Request,
 ):
     return session_service.get_latest_session(
-        sub,
-        from_lang=from_lang,
-        to_lang=to_lang,
+        get_cognito_sub_from_request(request.scope)
     )
 
 
-@app.get("/sessions/{sub}/documents/{document_id}")
+@app.get("/users/sessions/documents/{document_id}")
 async def get_session(
-    sub: str,
     document_id: str,
+    request: Request,
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> Session:
     return session_service.get_session(
-        sub,
+        get_cognito_sub_from_request(request.scope),
         document_id,
         from_lang=from_lang,
         to_lang=to_lang,
     )
 
 
-@app.post("/sessions/{sub}")
-async def update_session(sub: str, session: Session) -> str:
-    return session_service.update_session(sub, session)
+@app.post("/users/sessions/documents/{document_id}")
+async def start_session(
+    document_id: str,
+    request: Request,
+    from_lang: str = Query(alias="fromLang"),
+    to_lang: str = Query(alias="toLang"),
+) -> Session:
+    return session_service.start_session(
+        get_cognito_sub_from_request(request.scope),
+        document_id=document_id,
+        from_lang=from_lang,
+        to_lang=to_lang,
+    )
+
+
+@app.put("/users/sessions/documents/{document_id}")
+async def update_session(
+    document_id: str,
+    request: Request,
+    session: Session,
+):
+    if session.document_id != document_id:
+        raise Exception("Cannot update session for a different document")
+
+    return session_service.update_session(
+        get_cognito_sub_from_request(
+            request.scope,
+        ),
+        session,
+    )
 
 
 handler = Mangum(app, lifespan="off")

@@ -1,5 +1,5 @@
 from collections import defaultdict
-from helpers.lemmatizer import Lemmatizer
+from language.lemmatizer import Lemmatizer
 from language import LangDict
 
 from typing import Optional

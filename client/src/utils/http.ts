@@ -1,13 +1,16 @@
 import { Auth } from 'aws-amplify'
 
-const getHeaders = async () => (
-    {
+const getHeaders = async () => {
+    const session = ((await Auth.currentSession()) as any).getAccessToken();
+    const token = session.getJwtToken()
+    const sub = session.payload.sub;
+
+    return {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${((await Auth.currentSession()) as any).idToken
-            .jwtToken
-            }`,
+        Authorization: `Bearer ${token}`,
+        'X-User-Id': sub,
     }
-)
+}
 
 
 const parseSearchParams = (params: Record<string, any>) => (
@@ -47,4 +50,17 @@ const post = async (url: string, body: any, rest: any = {}) => {
     return await response.json()
 }
 
-export { get, post };
+const put = async (url: string, body: any, rest: any = {}) => {
+    const { params, method, ...options } = rest;
+
+    const response = await fetch(`${url}?${parseSearchParams(params).toString()}`, {
+        headers: await getHeaders(),
+        method: "PUT",
+        body: JSON.stringify(body),
+        ...options,
+    })
+
+    return await response.json()
+}
+
+export { get, post, put };

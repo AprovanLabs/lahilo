@@ -4,14 +4,14 @@ import DefinitionText from './DefinitionText'
 
 type VocabSheetProps = {
   visible: boolean
-  vocabList: Vocab[]
+  vocab: Vocab[]
   onClose: () => void
   onRemove: (v: Vocab) => void
 }
 
 const VocabSheet = ({
   visible,
-  vocabList,
+  vocab,
   onClose,
   onRemove,
 }: VocabSheetProps) => (
@@ -20,12 +20,12 @@ const VocabSheet = ({
       !visible ? '-z-50 opacity-0' : 'z-50'
     }`}
   >
-    {(!vocabList || vocabList.length === 0) && (
+    {(!vocab || vocab.length === 0) && (
       <span className="text-center italic">
         No vocab words added
       </span>
     )}
-    {vocabList.map((vocab) => (
+    {vocab.map((vocab) => (
       <div
         className="relative max-h-64 overflow-y-auto rounded-lg p-4 shadow-inner ring-2 ring-slate-900/5"
         key={vocab.word.clean}

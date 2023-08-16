@@ -5,19 +5,22 @@ from aws_cdk import Stack, Tags, CfnOutput, RemovalPolicy
 from aws_cdk import (
     aws_certificatemanager as certificatemanager,
     aws_dynamodb as dynamodb,
+    aws_s3 as s3,
 )
 from constructs import Construct
-from modules import (
-    ApiModule,
-    WebModule,
-    AuthModule,
+from src import (
+    Api,
+    Web,
+    Auth,
 )
-from core.constants import environment, project_id
+from core.constants import environment, project_id, org_id
 
 
 class LahiloStack(Stack):
     def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
+
+        stack = Stack.of(self)
 
         table = dynamodb.Table(
             self,
@@ -45,7 +48,25 @@ class LahiloStack(Stack):
             ),
         )
 
-        web_module = WebModule(
+        data_bucket = s3.Bucket(
+            self,
+            "DataBucket",
+            bucket_name="-".join(
+                [
+                    org_id,
+                    project_id,
+                    environment,
+                    "data",
+                    stack.region,
+                ]
+            ),
+            encryption=None,
+            removal_policy=RemovalPolicy.DESTROY,
+            access_control=s3.BucketAccessControl.PRIVATE,
+            public_read_access=False,
+        )
+
+        web = Web(
             self,
             f"{id}-Web",
             domain_name=os.getenv("DOMAIN_NAME"),
@@ -56,37 +77,38 @@ class LahiloStack(Stack):
             ),
         )
 
-        auth_module = AuthModule(
+        auth = Auth(
             self,
             f"{id}-Auth",
-            callback_url=web_module.callback_url,
-            logout_url=web_module.logout_url,
+            callback_url=web.callback_url,
+            logout_url=web.logout_url,
         )
 
-        ApiModule(
+        Api(
             self,
             f"{id}-Api",
-            api=web_module.api,
-            cognito_user_pool=auth_module.cognito_user_pool,
+            api=web.api,
+            cognito_user_pool=auth.cognito_user_pool,
             table=table,
+            data_bucket=data_bucket,
         )
 
-        CfnOutput(self, "ApiUrl", value=web_module.api.url)
-        CfnOutput(self, "WebUrl", value=web_module.url)
+        CfnOutput(self, "ApiUrl", value=web.api.url)
+        CfnOutput(self, "WebUrl", value=web.url)
         CfnOutput(
             self,
             "UserPoolId",
-            value=auth_module.cognito_user_pool.user_pool_id,
+            value=auth.cognito_user_pool.user_pool_id,
         )
         CfnOutput(
             self,
             "UserPoolClientId",
-            value=auth_module.user_pool_client.user_pool_client_id,
+            value=auth.user_pool_client.user_pool_client_id,
         )
         CfnOutput(
             self,
             "UserPoolDomainName",
-            value=auth_module.domain_name,
+            value=auth.domain_name,
         )
 
 

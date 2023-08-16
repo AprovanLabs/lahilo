@@ -1,0 +1,13 @@
+[
+    {
+        "id": "public:demo:don_quixote_volume1",
+        "title": "Don Quixote (I)",
+        "lang": "es-ar",
+        "author": "Miguel de Cervantes Saavedra",
+        "to_langs": [
+            "en-us"
+        ],
+        "group": "public",
+        "group_id": "demo"
+    }
+]

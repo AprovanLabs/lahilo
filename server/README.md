@@ -5,6 +5,7 @@
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
+pyenv shell 3.11.4
 
 pip install poetry
 poetry install

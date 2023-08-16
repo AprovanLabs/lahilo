@@ -17,6 +17,8 @@ import awswrangler as wr
 class DocumentFile(PartitionedFile):
     file_name: ClassVar[str] = "document.epub"
 
+    group: Optional[str]
+    group_id: Optional[str]
     lang: Optional[str]
     variant: Optional[str]
     document_id: Optional[str]
@@ -25,6 +27,8 @@ class DocumentFile(PartitionedFile):
 class DocumentMetadataFile(PartitionedFile):
     file_name: ClassVar[str] = "meta.json"
 
+    group: Optional[str]
+    group_id: Optional[str]
     lang: Optional[str]
     variant: Optional[str]
     document_id: Optional[str]
@@ -33,6 +37,8 @@ class DocumentMetadataFile(PartitionedFile):
 class MappingFile(PartitionedFile):
     file_name: ClassVar[str] = "to_lang_meta.json"
 
+    group: Optional[str]
+    group_id: Optional[str]
     lang: Optional[str]
     variant: Optional[str]
     document_id: Optional[str]
@@ -62,6 +68,8 @@ class DocumentReader:
 
     def get_all(
         self,
+        group: str,
+        group_id: str,
         lang: str,
         to_lang: Optional[str] = None,
     ):
@@ -77,11 +85,15 @@ class LocalDocumentReader(DocumentReader):
     @lru_cache(maxsize=20)
     def read(self, *, document_id: str, lang: str) -> str:
         lang_, variant = lang.split("-")
+        group, group_id, *_ = document_id.split(":")
+
         return DocumentParser.parse(
             self.document_dir
             / DocumentFile(
                 lang=lang_,
                 variant=variant,
+                group=group,
+                group_id=group_id,
                 document_id=document_id,
             ).path(),
             lang=lang,
@@ -95,11 +107,15 @@ class LocalDocumentReader(DocumentReader):
         to_lang: Optional[str] = None,
     ):
         lang_, variant = lang.split("-")
+        group, group_id, *_ = document_id.split(":")
+
         with open(
             self.document_dir
             / DocumentMetadataFile(
                 lang=lang_,
                 variant=variant,
+                group=group,
+                group_id=group_id,
                 document_id=document_id,
             ).path()
         ) as f:
@@ -114,6 +130,8 @@ class LocalDocumentReader(DocumentReader):
             / MappingFile(
                 lang=lang_,
                 variant=variant,
+                group=group,
+                group_id=group_id,
                 document_id=document_id,
                 to_lang=to_lang_,
                 to_variant=to_variant,
@@ -124,15 +142,17 @@ class LocalDocumentReader(DocumentReader):
         return {**document_metadata, "mapping": document_mapping}
 
 
-class S3DocumentReader(DocumentReader):
+class AwsDocumentReader(DocumentReader):
     bucket: str
+    s3_path: str
 
-    def __init__(self, bucket):
+    def __init__(self, bucket, s3_path: str = "documents"):
         self.bucket = bucket
+        self.s3_path = s3_path.rstrip("/") + "/"
 
     @property
     def _s3_path(self):
-        return f"s3://{self.bucket.name}/"
+        return f"s3://{self.bucket.name}/{self.s3_path or ''}"
 
     @lru_cache(maxsize=20)
     def read(self, *, document_id: str, lang: str) -> str:
@@ -140,10 +160,14 @@ class S3DocumentReader(DocumentReader):
             local_file_path = f"{root_dir}/document.epub"
 
             lang_, variant = lang.split("-")
+            group, group_id, *_ = document_id.split(":")
+
             self.bucket.download_file(
                 DocumentFile(
                     lang=lang_,
                     variant=variant,
+                    group=group,
+                    group_id=group_id,
                     document_id=document_id,
                 ).path(),
                 local_file_path,
@@ -166,12 +190,16 @@ class S3DocumentReader(DocumentReader):
             logging.error(f"Invalid lang: {lang}")
             return None
 
+        group, group_id, *_ = document_id.split(":")
+
         document_metadata = (
             wr.s3.read_json(
                 self._s3_path
                 + DocumentMetadataFile(
                     lang=lang_,
                     variant=variant,
+                    group=group,
+                    group_id=group_id,
                     document_id=document_id,
                 ).path(),
             )
@@ -179,7 +207,7 @@ class S3DocumentReader(DocumentReader):
             .to_dict()
         )
 
-        if to_lang is None:
+        if to_lang is None or document_metadata is None:
             return document_metadata
 
         to_lang_, to_variant = to_lang.split("-")
@@ -190,6 +218,8 @@ class S3DocumentReader(DocumentReader):
                 + MappingFile(
                     lang=lang_,
                     variant=variant,
+                    group=group,
+                    group_id=group_id,
                     document_id=document_id,
                     to_lang=to_lang_,
                     to_variant=to_variant,
@@ -205,19 +235,21 @@ class S3DocumentReader(DocumentReader):
 
     def get_all(
         self,
+        group: Optional[str] = None,
+        group_id: Optional[str] = None,
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
     ):
-        lang_, variant, *_ = (
-            [None, None]
-            if lang is None
-            else [*lang.split("-"), None]
-        )
+        lang_, variant, *_ = [None, None] if lang is None else [*lang.split("-"), None]
 
-        return wr.s3.read_json(
+        s3_path = (
             self._s3_path
             + DocumentMetadataFile(
                 lang=lang_,
                 variant=variant,
+                group=group,
+                group_id=group_id,
             ).path()
-        ).to_dict(orient="records")
+        )
+
+        return wr.s3.read_json(s3_path).to_dict(orient="records")

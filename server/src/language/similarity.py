@@ -37,15 +37,15 @@ def context_diff_similarity(actual, target):
     return (num_tokens - num_missing) / num_tokens
 
 
-def map_consecutive_similarity(similarity_map):
-    # Find top choices
-    top_scores = {
-        k: max(v.items(), key=lambda e: e[1])[0] for k, v in similarity_map.items()
-    }
+def _match_best(similarity_map):
+    """Find top score for each item-to-item mapping"""
+    return {k: max(v.items(), key=lambda e: e[1])[0] for k, v in similarity_map.items()}
 
-    # Find matching lines
+
+def _match_lines(matches):
+    """Find matching lines"""
     match_line = dict()
-    for id1, id2 in top_scores.items():
+    for id1, id2 in matches.items():
         prior_sequence = match_line.get(int(id1) - 1)
 
         if prior_sequence is None or (prior_sequence[-1][1]) + 1 != int(id2):
@@ -55,24 +55,55 @@ def map_consecutive_similarity(similarity_map):
         match_line[int(id1)] = [*prior_sequence, [int(id1), int(id2)]]
         del match_line[int(id1) - 1]
 
-    # Find best matches, favoring longer stretches of matches
+    return sorted(
+        match_line.values(),
+        key=len,
+        reverse=True,
+    )
+
+
+def _get_right_bound(output_mapping, index):
+    for index1, index2 in sorted(output_mapping.items(), key=lambda e: e[0]):
+        if index < index1:
+            return index2
+
+
+def _get_left_bound(output_mapping, index):
+    for index1, index2 in sorted(
+        output_mapping.items(), key=lambda e: e[0], reverse=True
+    ):
+        if index > index1:
+            return index2
+
+
+def map_consecutive_similarity(similarity_map):
+    best_matches = _match_best(similarity_map)
+    line_matches = _match_lines(best_matches)
+
+    def similarity_sorter_key(lm):
+        if len(lm) > 1:
+            return len(lm)
+
+        return similarity_map[str(lm[0][0])][str(lm[0][1])]
+
+    line_matches = sorted(line_matches, key=similarity_sorter_key, reverse=True)
+
+    # Find best matches, favoring consecutive, longer stretches of matches
     output_mapping = dict()
     mapped_items = set()
 
-    for matching_line in sorted(
-        match_line.values(),
-        key=lambda e: len(e),
-        reverse=True,
-    ):
+    for matching_line in line_matches:
         for id1, id2 in matching_line:
             id1 = int(id1)
             id2 = int(id2)
 
-            # Load bounds
-            left_bound, right_bound = (
-                output_mapping.get(id1 - 1),
-                output_mapping.get(id1 + 1),
-            )
+            right_bound = _get_right_bound(output_mapping, id1)
+            left_bound = _get_left_bound(output_mapping, id1)
+
+            if id1 == 35:
+                print(f"id1={id1} id2={id2} {output_mapping}")
+                print("left_bound", left_bound)
+                print("right_bound", right_bound)
 
             if id2 not in mapped_items:
                 if not (

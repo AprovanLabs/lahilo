@@ -40,10 +40,17 @@ class DocumentService:
 
     def get_docs(
         self,
+        group: Optional[str] = "public",
+        group_id: Optional[str] = "demo",
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
     ):
+        if group is None or group_id is None:
+            raise Exception("group and group_id must be provided")
+
         return self._document_reader.get_all(
+            group=group,
+            group_id=group_id,
             lang=lang,
             to_lang=to_lang,
         )

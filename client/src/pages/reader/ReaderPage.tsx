@@ -6,7 +6,7 @@ import React, {
 import useSwipe from '../../hooks/useSwipe'
 import useDoc, { Word } from '../../hooks/useDoc'
 import useVocab from '../../hooks/useVocab'
-import useSession, { Session } from '../../hooks/useSession'
+import useSession from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
 import VocabTooltip from '../../components/VocabTooltip'
@@ -22,15 +22,11 @@ const PageTurner: React.FC<
   </button>
 )
 
-const Reader: React.FC<{
-  session: Session
-  save: (s: Partial<Session>) => void
-}> = ({ session, save }) => {
-  const fromLang = session.fromLang
-  const toLang = session.toLang
-  const [lang, setLang] = useState(fromLang)
+const Reader = () => {
+  const { session, save } = useSession()
 
-  const isTranslation = lang !== fromLang
+  const [lang, setLang] = useState(session.fromLang)
+  const isTranslation = lang !== session.fromLang
 
   const [vocabEl, setVocabEl] = useState<
     HTMLElement | undefined
@@ -42,41 +38,32 @@ const Reader: React.FC<{
     doc,
     pageNum,
     onPageNumChange,
-    setCharacterNum,
     words,
     translation,
     isLoading: isDocLoading,
   } = useDoc({
     documentId: session.documentId,
     characterNum: session.characterNum,
-    fromLang,
-    toLang,
+    fromLang: session.fromLang,
+    toLang: session.toLang,
   })
 
   const {
     add: handleAddVocab,
     remove: handleRemoveVocab,
     define: handleDefineVocab,
+    vocabWord,
+    setVocabWord,
     vocab,
-    setVocab,
-    vocabList,
-    setVocabList,
     isLoading: isVocabLoading,
-  } = useVocab({ fromLang, toLang })
-
-  useEffect(() => {
-    if (!session) return
-
-    setCharacterNum(session.characterNum)
-    setVocabList(session.vocabList || [])
-  }, [setCharacterNum, session, setVocabList])
+  } = useVocab(session)
 
   const direction = useSwipe()
 
   const closeVocab = useCallback(() => {
-    setVocab(undefined)
+    setVocabWord(undefined)
     setVocabEl(undefined)
-  }, [setVocab])
+  }, [setVocabWord])
 
   const handleDefine = useCallback(
     (event: any, word: Word) => {
@@ -87,12 +74,12 @@ const Reader: React.FC<{
   )
 
   const handleFlip = useCallback(() => {
-    if (lang === fromLang) {
-      setLang(toLang)
+    if (lang === session.fromLang) {
+      setLang(session.toLang)
       return
     }
-    setLang(fromLang)
-  }, [setLang, lang, fromLang, toLang])
+    setLang(session.fromLang)
+  }, [setLang, lang, session.fromLang, session.toLang])
 
   const handleReview = useCallback(() => {}, [])
 
@@ -109,16 +96,12 @@ const Reader: React.FC<{
 
   // Save session on changes
   useEffect(() => {
-    debugger
     if (!doc) return
 
     console.log('session')
 
-    save({
-      characterNum,
-      vocabList,
-    })
-  }, [doc, characterNum, vocabList, save])
+    save({ vocab })
+  }, [doc, vocab, save])
 
   return (
     <>
@@ -149,9 +132,9 @@ const Reader: React.FC<{
           document={doc}
           words={words}
           translation={translation}
-          numVocab={vocabList.length}
-          fromLang={fromLang}
-          toLang={toLang}
+          numVocab={vocab.length}
+          fromLang={session.fromLang}
+          toLang={session.toLang}
           pageNum={pageNum}
           onPageNumChange={onPageNumChange}
           onWordClick={handleDefine}
@@ -164,15 +147,15 @@ const Reader: React.FC<{
       {/* Tooltip */}
       <VocabTooltip
         track={vocabEl}
-        vocab={vocab}
+        vocab={vocabWord}
         isLoading={isVocabLoading}
         onClose={() => closeVocab()}
-        onAdd={() => handleAddVocab(vocab)}
+        onAdd={() => handleAddVocab(vocabWord)}
       />
 
       <VocabSheet
         visible={isVocabSheetVisible}
-        vocabList={vocabList}
+        vocab={vocab}
         onClose={() => setIsVocabSheetVisible(false)}
         onRemove={handleRemoveVocab}
       />
@@ -180,16 +163,10 @@ const Reader: React.FC<{
   )
 }
 
-const ReaderPage = () => {
-  const { session, save } = useSession()
-
-  console.log('session', session)
-
-  return (
-    <SimpleLayout>
-      {session && <Reader session={session} save={save} />}
-    </SimpleLayout>
-  )
-}
+const ReaderPage = () => (
+  <SimpleLayout>
+    <Reader />
+  </SimpleLayout>
+)
 
 export default ReaderPage

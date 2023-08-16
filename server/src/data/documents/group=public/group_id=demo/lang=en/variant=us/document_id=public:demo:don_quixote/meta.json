@@ -1,0 +1,13 @@
+[
+    {
+        "id": "public:demo:don_quixote",
+        "title": "Don Quixote",
+        "lang": "en-us",
+        "author": "Miguel de Cervantes Saavedra",
+        "to_langs": [
+            "es-ar"
+        ],
+        "group": "public",
+        "group_id": "demo"
+    }
+]

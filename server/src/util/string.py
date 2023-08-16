@@ -5,7 +5,7 @@ def clean(word: str) -> str:
     return re.sub(
         r"[,<.>\/?\n¿`~\!¡@#$%\^&\*()_\+=\-\[\{\]\}\\|;:]*",
         "",
-        word.strip(" '\""),
+        word.replace("\n", " ").strip(" '\""),
     ).lower()
 
 

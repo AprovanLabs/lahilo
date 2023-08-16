@@ -174,8 +174,8 @@ const useDoc = ({
   characterNum: number
   numCharactersPerPage?: number
 }) => {
-  const [pageNum, setPageNum] = useState()
-  const [chapterNum, setChapterNum] = useState()
+  const [pageNum, setPageNum] = useState<number>()
+  const [chapterNum, setChapterNum] = useState<number>()
 
   const { data: doc, isLoading: isDocLoading } =
     useQuery<Document>(
@@ -193,7 +193,7 @@ const useDoc = ({
     ['chapter', documentId, chapterNum, fromLang, toLang],
     () =>
       get(
-        `${API_URL}/docs/${documentId}/chapters/${chapterNum}`,
+        `${API_URL}/docs/${documentId}/chapters/${chapterNum ?? 1}`,
         { params: { fromLang, toLang } },
       ).then(
         ({
@@ -220,7 +220,7 @@ const useDoc = ({
   const { chapter, translatedChapter } = data || {}
 
   const chapterPageNumStart = useMemo(() => {
-    if (!doc) return 1
+    if (!doc || chapterNum === undefined) return 1
 
     return calculateChapterPageNumStart(
       doc,
@@ -274,7 +274,7 @@ const useDoc = ({
     (delta: number) => {
       if (!chapter || !doc) return
 
-      const newPageNum = pageNum + delta
+      const newPageNum = (pageNum ?? 0) + delta
       handleSetPageNum(newPageNum)
     },
     [chapter, doc, pageNum, handleSetPageNum],
@@ -283,7 +283,7 @@ const useDoc = ({
   useEffect(() => {
     // Can use existing chapter
     if (
-      !doc ||
+      !doc || pageNum === undefined ||
       (pageNum >= chapterPageNumStart &&
         pageNum < chapterPageNumStart + chapterNumPages)
     ) {
@@ -309,7 +309,7 @@ const useDoc = ({
   ])
 
   const pageBody = useMemo(() => {
-    if (!chapter) return
+    if (!chapter || pageNum === undefined) return
 
     const numCharactersStart =
       numCharactersPerPage * (pageNum - chapterPageNumStart)
@@ -360,7 +360,6 @@ const useDoc = ({
     doc,
     pageNum,
     onPageNumChange,
-    setCharacterNum,
     words,
     translation,
     isLoading: isChapterLoading || isDocLoading,

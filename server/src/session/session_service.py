@@ -2,6 +2,7 @@ import datetime
 from typing import Optional
 
 from .session import Session
+from aws.dynamodb import serialize
 
 import boto3
 
@@ -47,52 +48,109 @@ class SessionService:
     def _key(
         self,
         user_id: str,
-        document_id: str,
-        from_lang: str,
-        to_lang: str,
+        document_id: Optional[str] = None,
+        from_lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
     ):
-        return {
-            "SK": {"S": self._sk(from_lang, to_lang)},
-            "PK": {"S": self._pk(user_id, document_id)},
-        }
+        sk = (
+            self._sk(
+                document_id=document_id,
+                from_lang=from_lang,
+                to_lang=to_lang,
+            )
+            if document_id and from_lang and to_lang
+            else "latest"
+        )
+
+        return self._pk(user_id), sk
 
     def update_session(
         self,
         user_id: str,
         session: Session,
-    ) -> Optional[Session]:
-        response = self.dynamodb_client.update_item(
-            TableName=self.table_name,
-            UpdateExpression="SET last_updated = :now",
-            Key=self._key(
-                user_id=user_id,
-                document_id=session.document_id,
-                from_lang=session.from_lang,
-                to_lang=session.to_lang,
-            ),
-            # ExpressionAttributeValues={":now": {"S": str(datetime.now())}},
-            ReturnValues="ALL_NEW",
+    ):
+        pk, sk = self._key(
+            user_id=user_id,
+            document_id=session.document_id,
+            from_lang=session.from_lang,
+            to_lang=session.to_lang,
         )
-        return Session(**response.get("Attributes"))
 
-    def start_session(self, user_id: str):
+        self.dynamodb_client.put_item(
+            TableName=self.table_name,
+            Item=serialize(
+                {"PK": pk, "SK": sk, **session.dict()},
+            ),
+        )
+
+    def start_session(
+        self,
+        user_id: str,
+        document_id: str,
+        from_lang: str,
+        to_lang: str,
+    ) -> Optional[Session]:
+        self.dynamodb_client.put_item(
+            Item={
+                **self._key(user_id),
+                "document_id": document_id,
+                "from_lang": from_lang,
+                "to_lang": to_lang,
+                "last_updated": str(datetime.now()),
+            },
+        )
+
+        session = self.get_session(
+            user_id=user_id,
+            document_id=document_id,
+            from_lang=from_lang,
+            to_lang=to_lang,
+        )
+
+        if session:
+            return session
+
         response = self.dynamodb_client.put_item(
             TableName=self.table_name,
             Item={
-                "PK": {"S": self._pk(user_id)},
-                "SK": {"S": self._sk()},
-                "user_id": user_id,
-                "last_updated": {"S": str(datetime.now())},
+                **self.__key(
+                    user_id=user_id,
+                    document_id=document_id,
+                    from_lang=from_lang,
+                    to_lang=to_lang,
+                ),
+                "last_updated": str(datetime.now()),
+                "num_characters": 0,
             },
         )
-        return response.get("Item")
 
-    def get_latest_session(self, session_id: str) -> Optional[str]:
+        if not response.get("Item"):
+            return None
+
+        return Session(**response.get("Item"))
+
+    def get_latest_session(self, user_id: str) -> Optional[str]:
+        pk, sk = self._key(user_id)
+
         response = self.dynamodb_client.get_item(
             TableName=self.table_name,
-            Key=self._key(session_id),
+            Key={
+                "PK": {"S": pk},
+                "SK": {"S": sk},
+            },
         )
-        return response.get("Item", {}).get("user_id")
+
+        if not response.get("Item"):
+            return None
+
+        session = Session(**response.get("Item"))
+
+        return self.get_session(
+            user_id=user_id,
+            document_id=session.document_id,
+            from_lang=session.from_lang,
+            to_lang=session.to_lang,
+        )
 
     def get_session(
         self,
@@ -100,29 +158,18 @@ class SessionService:
         document_id: str,
         from_lang: str,
         to_lang: str,
-    ):
-        response = self.dynamodb_client.query(
-            TableName=self.table_name,
-            KeyConditionExpression="PK = :pk AND begins_with(SK, :sk)",
-            ExpressionAttributeValues={
-                ":pk": self._pk(user_id),
-                ":sk": self._sk(document_id, from_lang, to_lang),
-            },
-        )
-        return response.get("Item")
-
-    def get_session_(
-        self,
-        document_id: str,
-        from_lang: str,
-        to_lang: str,
-    ) -> Session:
+    ) -> Optional[Session]:
         response = self.dynamodb_client.get_item(
             TableName=self.table_name,
-            Key=self._key(
-                document_id,
+            ExpressionAttributeValues=self._key(
+                user_id=user_id,
+                document_id=document_id,
                 from_lang=from_lang,
                 to_lang=to_lang,
             ),
         )
+
+        if not response.get("Item"):
+            return None
+
         return Session(**response.get("Item"))

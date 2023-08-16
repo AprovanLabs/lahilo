@@ -3,7 +3,7 @@ from .document_service import DocumentService
 from .document_reader import (
     DocumentReader,
     LocalDocumentReader,
-    S3DocumentReader,
+    AwsDocumentReader,
 )
 
 __all__ = [
@@ -13,5 +13,5 @@ __all__ = [
     "DocumentService",
     "DocumentReader",
     "LocalDocumentReader",
-    "S3DocumentReader",
+    "AwsDocumentReader",
 ]

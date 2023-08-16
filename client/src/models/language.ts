@@ -1,7 +1,7 @@
 export enum LanguageCode {
     EnglishUs = 'en-us',
-    SpanishSpain = 'es-es',
     SpanishArgentina = 'es-ar',
+    // SpanishSpain = 'es-es',
 }
 
 export const LANGUAGE_CODES = Object.values(LanguageCode)
