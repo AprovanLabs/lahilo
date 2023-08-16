@@ -159,7 +159,7 @@ const useAuth = () => {
                     await Auth.currentAuthenticatedUser()
 
                 if (!userInfo) {
-                    login()
+                    // login()
                     return
                 }
 
@@ -174,7 +174,7 @@ const useAuth = () => {
                 loginSuccess({ token, ...payload });
             } catch (error) {
                 console.log(error)
-                login()
+                // login()
             }
         }
         checkSession();
@@ -197,11 +197,17 @@ const useAuth = () => {
                 return
             }
 
-            login()
+            // login()
         })().catch(() => { })
     }, [token, loginSuccess, login])
 
+    const isLoggedIn = useMemo(
+        () => !isLoading && !!user,
+        [user, isLoading],
+    )
+
     return {
+        isLoggedIn,
         isLoading,
         user,
         error,

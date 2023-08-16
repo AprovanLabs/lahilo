@@ -137,7 +137,10 @@ async def get_chapter(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> DocumentResponse:
-    RequestAuthorizer(request, document_id)
+    RequestAuthorizer.authorize_document_request(
+        request,
+        document_id=document_id,
+    )
 
     original_chapter, translated_chapter = document_service.get_chapter(
         document_id=document_id,

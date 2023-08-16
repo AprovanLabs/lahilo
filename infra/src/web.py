@@ -13,6 +13,7 @@ from core.constants import org_id, project_id, environment
 
 class Web(Construct):
     api: apigateway.RestApi
+    public_api: apigateway.RestApi
     hosting_bucket: s3.Bucket
     url: str
     api_arn: str
@@ -102,6 +103,18 @@ class Web(Construct):
             binary_media_types=["multipart/form-data"],
         )
 
+        self.public_api = apigateway.RestApi(
+            self,
+            "PublicApi",
+            rest_api_name=f"{id}-PublicApi",
+            deploy=True,
+            # CORS
+            default_cors_preflight_options=apigateway.CorsOptions(
+                allow_origins=apigateway.Cors.ALL_ORIGINS,
+                allow_methods=apigateway.Cors.ALL_METHODS,
+            ),
+        )
+
         cloudfront_s3_access = iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             actions=[
@@ -121,5 +134,6 @@ class Web(Construct):
         self.url = f"https://{domain_name}"
 
         self.api_arn = self.api.arn_for_execute_api()
+        self.public_api_arn = self.public_api.arn_for_execute_api()
         self.callback_url = self.url
         self.logout_url = self.url

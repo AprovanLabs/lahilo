@@ -4,7 +4,6 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { API_URL } from '../constants'
 import { get } from '../utils/http'
 import { clean } from '../utils/string'
 import { useQuery } from '@tanstack/react-query'
@@ -181,7 +180,7 @@ const useDoc = ({
     useQuery<Document>(
       ['doc', documentId, fromLang, toLang],
       () =>
-        get(`${API_URL}/docs/${documentId}/overview`, {
+        get(`docs/${documentId}/overview`, {
           params: { fromLang, toLang },
         }),
     )
@@ -193,7 +192,7 @@ const useDoc = ({
     ['chapter', documentId, chapterNum, fromLang, toLang],
     () =>
       get(
-        `${API_URL}/docs/${documentId}/chapters/${chapterNum ?? 1}`,
+        `docs/${documentId}/chapters/${chapterNum ?? 1}`,
         { params: { fromLang, toLang } },
       ).then(
         ({

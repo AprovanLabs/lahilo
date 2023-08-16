@@ -88,6 +88,7 @@ class LahiloStack(Stack):
             self,
             f"{id}-Api",
             api=web.api,
+            public_api=web.public_api,
             cognito_user_pool=auth.cognito_user_pool,
             table=table,
             data_bucket=data_bucket,

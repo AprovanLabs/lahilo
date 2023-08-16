@@ -6,9 +6,9 @@ import { Link } from 'react-router-dom'
 const SimpleLayout: React.FC<
   React.PropsWithChildren<JSX.IntrinsicElements['div']>
 > = ({ children, className }) => {
-  const { logout, isLoading, user } = useAuth()
+  const { logout, isLoading, isLoggedIn } = useAuth()
 
-  if (isLoading || !user) return <div></div>
+  if (isLoading) return <div></div>
 
   return (
     <div
@@ -23,12 +23,22 @@ const SimpleLayout: React.FC<
           alt="Lahilo"
           className="mx-auto mt-4 h-8"
         />
-        <button
-          className="absolute top-4 right-4 text-slate-800 transition-all ease-out hover:text-slate-600"
-          onClick={logout}
-        >
-          Logout
-        </button>
+        {!isLoggedIn && (
+          <button
+            className="absolute top-4 right-4 text-slate-800 transition-all ease-out hover:text-slate-600"
+            onClick={logout}
+          >
+            Sign Up
+          </button>
+        )}
+        {isLoggedIn && (
+          <button
+            className="absolute top-4 right-4 text-slate-800 transition-all ease-out hover:text-slate-600"
+            onClick={logout}
+          >
+            Logout
+          </button>
+        )}
         <Link to="/explore">
           <button className="absolute top-4 left-4 text-slate-800 transition-all ease-out hover:text-slate-600">
             Explore

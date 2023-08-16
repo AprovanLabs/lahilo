@@ -144,15 +144,15 @@ class LocalDocumentReader(DocumentReader):
 
 class AwsDocumentReader(DocumentReader):
     bucket: str
-    s3_path: str
+    s3_prefix: str
 
-    def __init__(self, bucket, s3_path: str = "documents"):
+    def __init__(self, bucket, s3_prefix: str = "documents"):
         self.bucket = bucket
-        self.s3_path = s3_path.rstrip("/") + "/"
+        self.s3_prefix = s3_prefix.rstrip("/") + "/"
 
     @property
     def _s3_path(self):
-        return f"s3://{self.bucket.name}/{self.s3_path or ''}"
+        return f"s3://{self.bucket.name}/{self.s3_prefix or ''}"
 
     @lru_cache(maxsize=20)
     def read(self, *, document_id: str, lang: str) -> str:
@@ -162,16 +162,18 @@ class AwsDocumentReader(DocumentReader):
             lang_, variant = lang.split("-")
             group, group_id, *_ = document_id.split(":")
 
-            self.bucket.download_file(
-                DocumentFile(
+            s3_path = (
+                self.s3_prefix
+                + DocumentFile(
                     lang=lang_,
                     variant=variant,
                     group=group,
                     group_id=group_id,
                     document_id=document_id,
-                ).path(),
-                local_file_path,
+                ).path()
             )
+
+            self.bucket.download_file(s3_path, local_file_path)
 
             return DocumentParser.parse(
                 local_file_path,
@@ -253,3 +255,6 @@ class AwsDocumentReader(DocumentReader):
         )
 
         return wr.s3.read_json(s3_path).to_dict(orient="records")
+
+
+# Exception: group=public/group_id=demo/lang=en/variant=us/document_id=public:demo:don_quixote_volume1/document.epub

@@ -4,12 +4,13 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { API_URL, DOC_ID } from '../constants'
+import { DOC_ID } from '../constants'
 import { Vocab } from './useVocab'
 import { useSearchParams } from 'react-router-dom'
 import { LanguageCode } from 'src/models/language'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { get, put } from 'src/utils/http'
+import useAuth from './useAuth'
 
 export type Session = {
   fromLang: LanguageCode
@@ -30,6 +31,9 @@ const DEFAULT_SESSION = {
 const LOCAL_STORAGE_SESSION_KEY = 'lahilo-session'
 
 const useSession = () => {
+  const { isLoggedIn } = useAuth();
+  const isDemo = !isLoggedIn;
+
   const [searchParams] = useSearchParams()
 
   const searchParamSession: Partial<Session> =
@@ -67,7 +71,7 @@ const useSession = () => {
     ],
     () =>
       get(
-        `${API_URL}/users/sessions/documents/${searchParamSession?.documentId}`,
+        `users/sessions/documents/${searchParamSession?.documentId}`,
         {
           params: {
             fromLang: searchParamSession?.fromLang,
@@ -77,6 +81,7 @@ const useSession = () => {
       ),
     {
       enabled:
+        !isDemo &&
         !!searchParamSession?.documentId &&
         !!searchParamSession?.fromLang &&
         !!searchParamSession?.toLang,
@@ -86,7 +91,7 @@ const useSession = () => {
     [],
     (s: Session) =>
       put(
-        `${API_URL}/users/sessions/documents/${s?.documentId}`,
+        `/users/sessions/documents/${s?.documentId}`,
         s,
         {
           params: {
@@ -101,7 +106,7 @@ const useSession = () => {
     data: latestSession,
     isLoading: isLatestSessionLoading,
   } = useQuery<Session>(['session', 'latest'], () =>
-    get(`${API_URL}/users/sessions/latest`, {
+    get(`users/sessions/latest`, {
       params: {
         fromLang: searchParamSession?.fromLang,
         toLang: searchParamSession?.toLang,
@@ -140,7 +145,7 @@ const useSession = () => {
   )
 
   useEffect(() => {
-    if (!session) return
+    if (!session || isDemo) return
 
     localStorage.setItem(
       LOCAL_STORAGE_SESSION_KEY,
@@ -150,24 +155,26 @@ const useSession = () => {
     if (!session || !session?.documentId || !session?.fromLang || !session?.toLang) return;
 
     updateSession(session)
-  }, [session, updateSession])
+  }, [session, isDemo, updateSession])
 
   useEffect(() => {
+    if (!isDemo) return;
+
     console.log('sessionSave')
     save(searchParamSession)
-  }, [searchParamSession, save])
+  }, [searchParamSession, isDemo, save])
 
   useEffect(() => {
-    if (isLatestSessionLoading || !latestSession || latestSession?.documentId !== searchParamSession?.documentId) return
+    if (isDemo || isLatestSessionLoading || !latestSession || latestSession?.documentId !== searchParamSession?.documentId) return
 
     setSession(latestSession)
-  }, [isLatestSessionLoading, latestSession, searchParamSession?.documentId]);
+  }, [isDemo, isLatestSessionLoading, latestSession, searchParamSession?.documentId]);
 
   useEffect(() => {
-    if (isSavedDocumentSessionloading || !savedDocumentSession || savedDocumentSession?.documentId !== searchParamSession?.documentId) return
+    if (isDemo || isSavedDocumentSessionloading || !savedDocumentSession || savedDocumentSession?.documentId !== searchParamSession?.documentId) return
 
     setSession(savedDocumentSession)
-  }, [isSavedDocumentSessionloading, savedDocumentSession, searchParamSession?.documentId]);
+  }, [isDemo, isSavedDocumentSessionloading, savedDocumentSession, searchParamSession?.documentId]);
 
   return {
     latestSession,

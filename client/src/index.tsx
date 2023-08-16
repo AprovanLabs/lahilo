@@ -49,9 +49,9 @@ const root = ReactDOM.createRoot(
 
 const App = () => {
   const { session } = useSession()
-  const { isLoading, user } = useAuth()
+  const { isLoading } = useAuth()
 
-  if (isLoading || !user) return <div></div>
+  if (isLoading) return <div></div>
 
   return (
     <Routes>

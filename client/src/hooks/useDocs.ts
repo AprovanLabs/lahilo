@@ -1,4 +1,3 @@
-import { API_URL } from '../constants'
 import { get } from '../utils/http'
 import { useQuery } from '@tanstack/react-query'
 
@@ -21,7 +20,7 @@ const useDocs = ({
     const { data: docs, isLoading: isDocsLoading } = useQuery<
         DocumentMetadata[]
     >(['docs', fromLang, toLang], () =>
-        get(`${API_URL}/docs`, {
+        get(`docs`, {
             params: { fromLang, toLang },
         }).then((res) =>
             res
