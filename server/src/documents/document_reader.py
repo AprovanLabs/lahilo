@@ -1,17 +1,22 @@
 from pathlib import Path
+import os
 from functools import lru_cache
 from tempfile import TemporaryDirectory
 from typing import ClassVar, Optional
 import json
 import logging
+import urllib.request
 
 from .document import (
     DocumentParser,
     Document,
+    get_group_and_group_id_from_document_id,
+    get_lang_and_variant_from_lang,
 )
 from .partitioned_file import PartitionedFile
 
 import awswrangler as wr
+import numpy as np
 
 
 class DocumentFile(PartitionedFile):
@@ -47,6 +52,15 @@ class MappingFile(PartitionedFile):
 
 
 class DocumentReader:
+    def download(
+        self,
+        url: str,
+        *,
+        document_id: str,
+        lang: str,
+    ) -> bool:
+        raise NotImplementedError()
+
     def read(self, *, document_id: str, lang: str) -> str:
         raise NotImplementedError()
 
@@ -80,12 +94,43 @@ class LocalDocumentReader(DocumentReader):
     document_dir: str
 
     def __init__(self, document_dir: str = None):
-        self.document_dir = document_dir or Path(__file__).parent.absolute() / "../data"
+        self.document_dir = (
+            document_dir or Path(__file__).parent.absolute() / "../data/documents"
+        )
+
+    def download(self, url: str, *, document_id: str, lang: str) -> bool:
+        """Download document from url and save to local file system"""
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
+
+        local_path = (
+            self.document_dir
+            / DocumentFile(
+                lang=lang_,
+                variant=variant,
+                group=group,
+                group_id=group_id,
+                document_id=document_id,
+            ).path()
+        )
+
+        if local_path.exists():
+            logging.info(f"Document already exists at {local_path}")
+            return False
+
+        logging.info(f"Downloading document from {url} to {local_path}")
+
+        os.makedirs(local_path.parent, exist_ok=True)
+        with urllib.request.urlopen(url) as u, open(local_path, "wb") as f:
+            s = u.read()
+            f.write(s)
+
+            return True
 
     @lru_cache(maxsize=20)
     def read(self, *, document_id: str, lang: str) -> str:
-        lang_, variant = lang.split("-")
-        group, group_id, *_ = document_id.split(":")
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
 
         return DocumentParser.parse(
             self.document_dir
@@ -106,16 +151,16 @@ class LocalDocumentReader(DocumentReader):
         lang: str,
         to_lang: Optional[str] = None,
     ):
-        lang_, variant = lang.split("-")
-        group, group_id, *_ = document_id.split(":")
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
 
         with open(
             self.document_dir
             / DocumentMetadataFile(
-                lang=lang_,
-                variant=variant,
                 group=group,
                 group_id=group_id,
+                lang=lang_,
+                variant=variant,
                 document_id=document_id,
             ).path()
         ) as f:
@@ -159,8 +204,8 @@ class AwsDocumentReader(DocumentReader):
         with TemporaryDirectory() as root_dir:
             local_file_path = f"{root_dir}/document.epub"
 
-            lang_, variant = lang.split("-")
-            group, group_id, *_ = document_id.split(":")
+            lang_, variant = get_lang_and_variant_from_lang(lang)
+            group, group_id = get_group_and_group_id_from_document_id(document_id)
 
             s3_path = (
                 self.s3_prefix
@@ -187,26 +232,28 @@ class AwsDocumentReader(DocumentReader):
         to_lang: str = None,
     ):
         try:
-            lang_, variant = lang.split("-")
+            lang_, variant = get_lang_and_variant_from_lang(lang)
         except Exception:
             logging.error(f"Invalid lang: {lang}")
             return None
 
-        group, group_id, *_ = document_id.split(":")
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
+
+        s3_path = (
+            self._s3_path
+            + DocumentMetadataFile(
+                group=group,
+                group_id=group_id,
+                lang=lang_,
+                variant=variant,
+                document_id=document_id,
+            ).path()
+        )
+
+        logging.info(f"Reading metadata from {s3_path}")
 
         document_metadata = (
-            wr.s3.read_json(
-                self._s3_path
-                + DocumentMetadataFile(
-                    lang=lang_,
-                    variant=variant,
-                    group=group,
-                    group_id=group_id,
-                    document_id=document_id,
-                ).path(),
-            )
-            .iloc[0]
-            .to_dict()
+            wr.s3.read_json(s3_path).iloc[0].replace([np.nan], [None]).to_dict()
         )
 
         if to_lang is None or document_metadata is None:
@@ -229,6 +276,7 @@ class AwsDocumentReader(DocumentReader):
                 dtype=False,
                 orient="columns",
             )
+            .replace([np.nan], [None])
             .iloc[0]
             .to_dict()
         ).get("mapping", {})
@@ -254,7 +302,6 @@ class AwsDocumentReader(DocumentReader):
             ).path()
         )
 
-        return wr.s3.read_json(s3_path).to_dict(orient="records")
-
-
-# Exception: group=public/group_id=demo/lang=en/variant=us/document_id=public:demo:don_quixote_volume1/document.epub
+        return (
+            wr.s3.read_json(s3_path).replace([np.nan], [None]).to_dict(orient="records")
+        )

@@ -1,0 +1,22 @@
+[
+    {
+        "id": "public:community:tragic_sense_of_life",
+        "title": "Tragic Sense Of Life",
+        "lang": "en-us",
+        "author": "Miguel de Unamuno",
+        "url": "https://www.ebooksread.com/dl2.php?action=output_file&id=14636&ext=epub_gut&f=gut14636&a_id=1728",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "community"
+    },
+    {
+        "id": "public:community:tragic_sense_of_life",
+        "title": "Del sentimiento trágico de la vida",
+        "lang": "es-es",
+        "author": "Miguel de Unamuno",
+        "url": "https://www.gutenberg.org/ebooks/59852.epub3.images",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "community"
+    }
+]

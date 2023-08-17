@@ -5,6 +5,7 @@ import { get } from '../utils/http'
 export type Vocab = {
   word: Word
   lang: string
+  characterNum?: number
   definitions?: Definition[]
 }
 

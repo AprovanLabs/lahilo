@@ -3,10 +3,11 @@ from typing import Optional
 from fastapi import Request
 
 from aws.lambda_requests import get_cognito_sub_from_request
+from documents.document import get_group_and_group_id_from_document_id
 
 
 def _parse_document_id(document_id: str):
-    group, group_id, *_ = document_id.split(":")
+    group, group_id = get_group_and_group_id_from_document_id(document_id)
 
     return group, group_id
 

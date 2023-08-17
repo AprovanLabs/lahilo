@@ -8,6 +8,8 @@
             "en-us"
         ],
         "group": "public",
-        "group_id": "demo"
+        "group_id": "demo",
+        "file_name": "document.epub",
+        "format": "application/epub+zip"
     }
 ]

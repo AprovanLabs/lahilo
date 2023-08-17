@@ -6,14 +6,14 @@ import { Link } from 'react-router-dom'
 const SimpleLayout: React.FC<
   React.PropsWithChildren<JSX.IntrinsicElements['div']>
 > = ({ children, className }) => {
-  const { logout, isLoading, isLoggedIn } = useAuth()
+  const { logout, login, isLoading, isLoggedIn } = useAuth()
 
   if (isLoading) return <div></div>
 
   return (
     <div
       className={cn(
-        'absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-slate-400',
+        'absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-white p-0 md:bg-white',
         className,
       )}
     >
@@ -26,9 +26,9 @@ const SimpleLayout: React.FC<
         {!isLoggedIn && (
           <button
             className="absolute top-4 right-4 text-slate-800 transition-all ease-out hover:text-slate-600"
-            onClick={logout}
+            onClick={login}
           >
-            Sign Up
+            Sign In
           </button>
         )}
         {isLoggedIn && (

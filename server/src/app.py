@@ -10,7 +10,7 @@ import uvicorn
 from pydantic import BaseModel
 import boto3
 
-from language import DictionaryFactory
+from language import DictionaryFactory, Vocab, Word
 from documents import (
     AwsDocumentReader,
     LocalDocumentReader,
@@ -105,23 +105,52 @@ async def get_doc(
 @app.get("/docs")
 async def get_docs(
     request: Request,
-    group: Optional[str] = Query(alias="group", default="public"),
-    group_id: Optional[str] = Query(alias="groupId", default="demo"),
     from_lang: Optional[str] = Query(alias="fromLang"),
     to_lang: Optional[str] = Query(alias="toLang"),
-) -> DocumentOverview:
+    group: Optional[str] = Query(alias="group", default="public"),
+) -> List[DocumentOverview]:
+    group_id = request.query_params.get("groupId")
+
+    if group == "public" and group_id == "demo":
+        return document_service.get_docs(
+            "public",
+            "demo",
+            lang=from_lang,
+            to_lang=to_lang,
+        )
+
     RequestAuthorizer.authorize_document_request(
         request,
         group=group,
         group_id=group_id,
     )
 
-    return document_service.get_docs(
-        group,
-        group_id,
+    if group_id is not None:
+        return document_service.get_docs(
+            group,
+            group_id,
+            lang=from_lang,
+            to_lang=to_lang,
+        )
+
+    # Get both public and user documents
+    user_docs = document_service.get_docs(
+        "users",
+        get_cognito_sub_from_request(request.scope),
         lang=from_lang,
         to_lang=to_lang,
     )
+    public_docs = document_service.get_docs(
+        "public",
+        None,
+        lang=from_lang,
+        to_lang=to_lang,
+    )
+
+    return [
+        *(user_docs or []),
+        *(public_docs or []),
+    ]
 
 
 class DocumentResponse(BaseModel):
@@ -187,9 +216,7 @@ async def get_definitions(
 
 
 @app.get("/users/sessions/latest")
-async def get_latest_session(
-    request: Request,
-):
+async def get_latest_session(request: Request):
     return session_service.get_latest_session(
         get_cognito_sub_from_request(request.scope)
     )
@@ -202,12 +229,35 @@ async def get_session(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> Session:
-    return session_service.get_session(
+    session = session_service.get_session(
         get_cognito_sub_from_request(request.scope),
         document_id,
         from_lang=from_lang,
         to_lang=to_lang,
     )
+
+    if session is None:
+        return session
+
+    ds = dictionary_factory.get(from_lang, to_lang)
+    vocab = [
+        v
+        if not isinstance(v, tuple)
+        else Vocab(
+            word=Word(
+                token=v[0],
+                clean=v[1],
+            ),
+            character_num=v[2],
+            definitions=ds.translate(v[1]),
+        )
+        for v in session.vocab
+    ]
+
+    return {
+        **session.dict(exclude={"vocab"}),
+        "vocab": vocab,
+    }
 
 
 @app.post("/users/sessions/documents/{document_id}")
@@ -216,7 +266,7 @@ async def start_session(
     request: Request,
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
-) -> Session:
+):
     return session_service.start_session(
         get_cognito_sub_from_request(request.scope),
         document_id=document_id,
@@ -238,7 +288,19 @@ async def update_session(
         get_cognito_sub_from_request(
             request.scope,
         ),
-        session,
+        Session(
+            **session.dict(exclude={"vocab"}),
+            vocab=[
+                v
+                if isinstance(v, tuple)
+                else (
+                    v.word.token,
+                    v.word.clean,
+                    v.character_num,
+                )
+                for v in session.vocab
+            ]
+        ),
     )
 
 

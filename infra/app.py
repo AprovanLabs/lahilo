@@ -95,6 +95,7 @@ class LahiloStack(Stack):
         )
 
         CfnOutput(self, "ApiUrl", value=web.api.url)
+        CfnOutput(self, "PublicApiUrl", value=web.public_api.url)
         CfnOutput(self, "WebUrl", value=web.url)
         CfnOutput(
             self,

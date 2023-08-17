@@ -58,9 +58,12 @@ const VocabTooltip = ({
     <div
       onClick={onClose}
       className={`fixed left-1/2 top-8 z-[100] w-[calc(100%-1rem)] rounded-lg bg-white p-4 shadow-md transition ease-in-out md:max-w-[23rem] ${
-        !track && '-z-50 select-none opacity-0'
+        !track && 'opacity-0'
       }`}
-      style={{ transform: `translate(-50%, ${top}px)` }}
+      style={{
+        transform: `translate(-50%, ${top}px)`,
+        ...(!track ? { zIndex: -50, select: 'none' } : {}),
+      }}
     >
       {/* Pointer */}
       <div

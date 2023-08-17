@@ -65,6 +65,10 @@ client-lahilo:
 		cat cdk.out/outputs.json \
 		| jq -r 'to_entries[0].value.ApiUrl' \
 	))
+	$(eval REACT_APP_PUBLIC_API_URL=$(shell \
+		cat cdk.out/outputs.json \
+		| jq -r 'to_entries[0].value.PublicApiUrl' \
+	))
 	$(eval REACT_APP_UI_URL=$(shell \
 		cat cdk.out/outputs.json \
 		| jq -r 'to_entries[0].value.WebUrl' \

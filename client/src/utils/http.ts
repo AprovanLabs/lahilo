@@ -1,5 +1,5 @@
 import { Auth } from 'aws-amplify'
-import { API_URL, PUBLIC_API_URL } from 'src/constants';
+import { API_URL, PUBLIC_API_URL, MODE } from 'src/constants';
 
 const getHeaders = async () => {
     const session = ((await Auth.currentSession().catch(() => undefined)) as any)?.getAccessToken();
@@ -9,13 +9,23 @@ const getHeaders = async () => {
     return {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
-        'X-User-Id': sub,
+        ...(
+            MODE === 'local' ? {
+                'X-User-Id': sub,
+            } : {})
     }
 }
 
-const getIsLoggedIn = async () => (await Auth.currentSession().catch(() => false) as any).then(() => true)
+const getIsLoggedIn = async () => {
+    try {
+        return (await Auth.currentSession().catch(() => false) as any).then(() => true)
+    } catch (enabled) {
+        return false
+    }
+}
 
 const getApiUrl = async () => {
+    debugger;
     const isLoggedIn = await getIsLoggedIn();
     return isLoggedIn ? API_URL : PUBLIC_API_URL
 }
@@ -34,10 +44,11 @@ const parseSearchParams = (params: Record<string, any>) => (
 
 
 const get = async (url: string, rest: any = {}) => {
+    debugger;
     const apiUrl = await getApiUrl();
     const { params, method, ...options } = rest;
 
-    const response = await fetch(`${url}?${parseSearchParams(params).toString()}`, {
+    const response = await fetch(`${apiUrl}/${url}?${parseSearchParams(params).toString()}`, {
         headers: await getHeaders(),
         ...options
     })
@@ -46,9 +57,10 @@ const get = async (url: string, rest: any = {}) => {
 }
 
 const post = async (url: string, body: any, rest: any = {}) => {
+    const apiUrl = await getApiUrl();
     const { params, method, ...options } = rest;
 
-    const response = await fetch(`${url}?${parseSearchParams(params).toString()}`, {
+    const response = await fetch(`${apiUrl}/${url}?${parseSearchParams(params).toString()}`, {
         headers: await getHeaders(),
         method: "POST",
         body: JSON.stringify(body),
@@ -59,9 +71,10 @@ const post = async (url: string, body: any, rest: any = {}) => {
 }
 
 const put = async (url: string, body: any, rest: any = {}) => {
+    const apiUrl = await getApiUrl();
     const { params, method, ...options } = rest;
 
-    const response = await fetch(`${url}?${parseSearchParams(params).toString()}`, {
+    const response = await fetch(`${apiUrl}/${url}?${parseSearchParams(params).toString()}`, {
         headers: await getHeaders(),
         method: "PUT",
         body: JSON.stringify(body),

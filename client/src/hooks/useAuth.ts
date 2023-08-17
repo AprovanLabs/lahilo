@@ -67,7 +67,6 @@ const useAuth = () => {
 
         (async () => {
             await Auth.signOut({ global: true })
-            logout();
         })();
     }, []);
 

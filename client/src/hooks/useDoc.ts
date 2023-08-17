@@ -328,7 +328,7 @@ const useDoc = ({
     if (!pageBody) return
 
     return pageBody
-      .split(' ')
+      .split(/\s+/)
       .map((s) => s.trim())
       .filter((s) => s)
       .map((s) => ({ token: s, clean: clean(s) }))
@@ -355,6 +355,18 @@ const useDoc = ({
     [doc, handleSetPageNum, numCharactersPerPage, characterNum],
   )
 
+  const getCharacterNum = useCallback((
+    pageNum: number,
+  ) => {
+    if (!doc) return 1
+
+    return calculateCharacterNum(
+      doc,
+      pageNum,
+      numCharactersPerPage,
+    )
+  }, [doc, numCharactersPerPage])
+
   return {
     doc,
     pageNum,
@@ -362,6 +374,7 @@ const useDoc = ({
     words,
     translation,
     isLoading: isChapterLoading || isDocLoading,
+    getCharacterNum,
   }
 }
 

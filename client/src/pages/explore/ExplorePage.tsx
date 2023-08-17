@@ -16,6 +16,7 @@ import {
   LANGUAGE_CODES,
   LanguageCode,
 } from 'src/models/language'
+import useAuth from 'src/hooks/useAuth'
 
 const LanguageSelect = ({
   lang,
@@ -57,6 +58,7 @@ const LanguageSelect = ({
 
 const Docs: React.FC = ({ ...props }) => {
   const { latestSession } = useSession()
+  const { isLoggedIn } = useAuth()
 
   const [fromLang, setFromLang] = useState<LanguageCode>(
     latestSession?.fromLang ?? LanguageCode.EnglishUs,
@@ -68,6 +70,7 @@ const Docs: React.FC = ({ ...props }) => {
   const { docs, isLoading } = useDocs({
     fromLang,
     toLang,
+    ...(!isLoggedIn ? { groupId: 'demo' } : {}),
   })
 
   const toggle = useCallback(() => {
@@ -87,7 +90,7 @@ const Docs: React.FC = ({ ...props }) => {
   return (
     <section {...props}>
       {isLoading && (
-        <div>
+        <div className="mx-auto w-full">
           <Spinner />
         </div>
       )}
@@ -129,7 +132,7 @@ const Docs: React.FC = ({ ...props }) => {
             return (
               <Link
                 key={`${id}-${lang}-${index}`}
-                to={`/reader/${id}?fromLang=${fromLang}&toLang=${toLang}`}
+                to={`/reader/${id}?fromLang=${fromLang}&toLang=${toLang}&documentId=${id}`}
               >
                 <div className="relative mx-4 mb-4 block rounded border-b-2 bg-slate-50 px-4 pb-4 pt-4 transition-all ease-in-out hover:bg-slate-200">
                   <h3>{title}</h3>
@@ -137,7 +140,7 @@ const Docs: React.FC = ({ ...props }) => {
                   <div className="absolute right-2 mt-2 flex gap-2">
                     <Tag className="black bg-slate-300">
                       {group}{' '}
-                      {group === 'user'
+                      {group === 'users'
                         ? ''
                         : ' / ' + groupId}
                     </Tag>
@@ -157,36 +160,38 @@ const Docs: React.FC = ({ ...props }) => {
           },
         )}
 
-      <section className="align-center relative m-4 flex justify-center gap-4 rounded-sm bg-yellow-200 p-4">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          className="lucide lucide-construction"
-        >
-          <rect
-            x="2"
-            y="6"
-            width="20"
-            height="8"
-            rx="1"
-          ></rect>
-          <path d="M17 14v7"></path>
-          <path d="M7 14v7"></path>
-          <path d="M17 3v3"></path>
-          <path d="M7 3v3"></path>
-          <path d="M10 14 2.3 6.3"></path>
-          <path d="m14 6 7.7 7.7"></path>
-          <path d="m8 6 8 8"></path>
-        </svg>
-        <pre>Demo </pre>
-      </section>
+      {!isLoading && !isLoggedIn && (
+        <section className="align-center relative m-4 flex justify-center gap-4 rounded-sm bg-yellow-200 p-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            className="lucide lucide-construction"
+          >
+            <rect
+              x="2"
+              y="6"
+              width="20"
+              height="8"
+              rx="1"
+            ></rect>
+            <path d="M17 14v7"></path>
+            <path d="M7 14v7"></path>
+            <path d="M17 3v3"></path>
+            <path d="M7 3v3"></path>
+            <path d="M10 14 2.3 6.3"></path>
+            <path d="m14 6 7.7 7.7"></path>
+            <path d="m8 6 8 8"></path>
+          </svg>
+          <pre>Demo </pre>
+        </section>
+      )}
     </section>
   )
 }

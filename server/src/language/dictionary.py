@@ -83,8 +83,12 @@ class Dictionary:
 
     def parse_definition(self, line: str) -> Optional[Definition]:
         # word or phrase {part_of_speech} [more] :: definition (ie)
-        pattern = r"(?P<word>[^\{]+)\{(?P<part_of_speech>[^\}]*)\}[^\[\:]*(?P<more>[\[]*\[[^\]]*\])?[\s\:]*(?P<definition>[^\(]*)\(?(?P<ie>[^\)]*)"
+        # word or phrase {part_of_speech} (more) :: definition (ie)
+        pattern = r"(?P<word>[^\{]+)\{(?P<part_of_speech>[^\}]*)\}[^\[\:\(]*(?P<more>[\(\[]*[\[\(][^\]\)]*[\]\)])?[\s\:]*(?P<definition>[^\(]*)\(?(?P<ie>[^\)]*)"
 
+        # Remove additional items between part-of-speach and
+        line = re.sub(r"}[^(]*\(", "} (", line)
+        line = line.replace("::", "|").replace(":", ",").replace("|", "::")
         matches = re.match(pattern, line)
 
         try:
@@ -108,7 +112,7 @@ class Dictionary:
             if part_of_speech in ["suffix", "prefix", "letter", "symbol"]:
                 return None
 
-            more = None if more is None else more.strip(" []")
+            more = None if more is None else more.strip(" []()")
             definition = None if definition is None else definition.strip()
             ie = None if ie is None else ie.strip()
 
@@ -217,7 +221,7 @@ class DictionaryFactory:
                 self.get(
                     from_lang=from_lang,
                     to_lang=to_lang,
-                )
+                ).dump()
 
     @lru_cache(maxsize=None)
     def get(self, from_lang: str, to_lang: str):

@@ -1,8 +1,8 @@
-import datetime
+from datetime import datetime
 from typing import Optional
 
 from .session import Session
-from aws.dynamodb import serialize
+from aws.dynamodb import serialize, deserialize
 
 import boto3
 
@@ -82,6 +82,24 @@ class SessionService:
                 {"PK": pk, "SK": sk, **session.dict()},
             ),
         )
+        self.dynamodb_client.put_item(
+            TableName=self.table_name,
+            Item=serialize(
+                {
+                    "PK": pk,
+                    "SK": "latest",
+                    **session.dict(
+                        include={
+                            "document_id",
+                            "from_lang",
+                            "to_lang",
+                            "last_updated",
+                        }
+                    ),
+                    "last_updated": str(datetime.now()),
+                },
+            ),
+        )
 
     def start_session(
         self,
@@ -89,7 +107,7 @@ class SessionService:
         document_id: str,
         from_lang: str,
         to_lang: str,
-    ) -> Optional[Session]:
+    ):
         self.dynamodb_client.put_item(
             Item={
                 **self._key(user_id),
@@ -143,7 +161,7 @@ class SessionService:
         if not response.get("Item"):
             return None
 
-        session = Session(**response.get("Item"))
+        session = Session(**deserialize(response.get("Item")))
 
         return self.get_session(
             user_id=user_id,
@@ -159,17 +177,21 @@ class SessionService:
         from_lang: str,
         to_lang: str,
     ) -> Optional[Session]:
+        pk, sk = self._key(
+            user_id=user_id,
+            document_id=document_id,
+            from_lang=from_lang,
+            to_lang=to_lang,
+        )
         response = self.dynamodb_client.get_item(
             TableName=self.table_name,
-            ExpressionAttributeValues=self._key(
-                user_id=user_id,
-                document_id=document_id,
-                from_lang=from_lang,
-                to_lang=to_lang,
-            ),
+            Key={
+                "PK": {"S": pk},
+                "SK": {"S": sk},
+            },
         )
 
         if not response.get("Item"):
             return None
 
-        return Session(**response.get("Item"))
+        return Session(**deserialize(response.get("Item")))

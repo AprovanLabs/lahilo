@@ -8,7 +8,10 @@ import { DOC_ID } from '../constants'
 import { Vocab } from './useVocab'
 import { useSearchParams } from 'react-router-dom'
 import { LanguageCode } from 'src/models/language'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import {
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query'
 import { get, put } from 'src/utils/http'
 import useAuth from './useAuth'
 
@@ -31,8 +34,8 @@ const DEFAULT_SESSION = {
 const LOCAL_STORAGE_SESSION_KEY = 'lahilo-session'
 
 const useSession = () => {
-  const { isLoggedIn } = useAuth();
-  const isDemo = !isLoggedIn;
+  const { isLoggedIn } = useAuth()
+  const isDemo = !isLoggedIn
 
   const [searchParams] = useSearchParams()
 
@@ -87,20 +90,39 @@ const useSession = () => {
         !!searchParamSession?.toLang,
     },
   )
+  console.log(
+    'enabled',
+    isDemo,
+    searchParamSession,
+    !isDemo &&
+    !!searchParamSession?.documentId &&
+    !!searchParamSession?.fromLang &&
+    !!searchParamSession?.toLang,
+  )
   const { mutate: updateSession } = useMutation(
     [],
     (s: Session) =>
       put(
-        `/users/sessions/documents/${s?.documentId}`,
-        s,
+        `users/sessions/documents/${s?.documentId}`,
+        {
+          ...session,
+          vocab:
+            (session?.vocab ?? []).filter((x) => !x).map(
+              ({ word, characterNum }) => [
+                word.token,
+                word.clean,
+                characterNum,
+              ],
+            ),
+        },
         {
           params: {
             fromLang: s?.fromLang,
             toLang: s?.toLang,
           },
-        }
+        },
       ),
-  );
+  )
 
   const {
     data: latestSession,
@@ -115,8 +137,6 @@ const useSession = () => {
   )
 
   useEffect(() => {
-    debugger
-    console.log('onMount')
     const savedSession = localStorage.getItem(
       LOCAL_STORAGE_SESSION_KEY,
     )
@@ -145,41 +165,84 @@ const useSession = () => {
   )
 
   useEffect(() => {
-    if (!session || isDemo) return
+    if (
+      isLatestSessionLoading ||
+      isSavedDocumentSessionloading ||
+      !session ||
+      isDemo
+    )
+      return
 
     localStorage.setItem(
       LOCAL_STORAGE_SESSION_KEY,
       JSON.stringify(session),
     )
 
-    if (!session || !session?.documentId || !session?.fromLang || !session?.toLang) return;
+    if (
+      !session ||
+      !session?.documentId ||
+      !session?.fromLang ||
+      !session?.toLang
+    )
+      return
 
+    console.log('updateSession', session)
     updateSession(session)
-  }, [session, isDemo, updateSession])
+  }, [
+    session,
+    isDemo,
+    updateSession,
+    isLatestSessionLoading,
+    isSavedDocumentSessionloading,
+  ])
 
   useEffect(() => {
-    if (!isDemo) return;
+    if (!isDemo) return
 
     console.log('sessionSave')
     save(searchParamSession)
   }, [searchParamSession, isDemo, save])
 
   useEffect(() => {
-    if (isDemo || isLatestSessionLoading || !latestSession || latestSession?.documentId !== searchParamSession?.documentId) return
+    if (
+      isDemo ||
+      isLatestSessionLoading ||
+      !latestSession ||
+      latestSession?.documentId !==
+      searchParamSession?.documentId
+    )
+      return
 
     setSession(latestSession)
-  }, [isDemo, isLatestSessionLoading, latestSession, searchParamSession?.documentId]);
+  }, [
+    isDemo,
+    isLatestSessionLoading,
+    latestSession,
+    searchParamSession?.documentId,
+  ])
 
   useEffect(() => {
-    if (isDemo || isSavedDocumentSessionloading || !savedDocumentSession || savedDocumentSession?.documentId !== searchParamSession?.documentId) return
+    if (
+      isDemo ||
+      isSavedDocumentSessionloading ||
+      !savedDocumentSession ||
+      savedDocumentSession?.documentId !==
+      searchParamSession?.documentId
+    )
+      return
 
     setSession(savedDocumentSession)
-  }, [isDemo, isSavedDocumentSessionloading, savedDocumentSession, searchParamSession?.documentId]);
+  }, [
+    isDemo,
+    isSavedDocumentSessionloading,
+    savedDocumentSession,
+    searchParamSession?.documentId,
+  ])
 
   return {
     latestSession,
     session: session ?? DEFAULT_SESSION,
-    save
+    save,
   }
 }
 

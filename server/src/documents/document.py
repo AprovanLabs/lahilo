@@ -1,5 +1,5 @@
 import logging
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union, Tuple
 from collections import defaultdict
 
 try:
@@ -10,7 +10,7 @@ except ImportError:
 import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, Extra
 from language import Dictionary, Lemmatizer, GlossaryComparator
 from language.similarity import map_consecutive_similarity
 
@@ -18,13 +18,33 @@ from language.similarity import map_consecutive_similarity
 Language = Union[Literal["en-us"], Literal["es-ar"]]
 
 
-class DocumentOverview(BaseModel, allow_population_by_field_name=True):
+def get_group_and_group_id_from_document_id(
+    document_id: str,
+) -> Tuple[str, str]:
+    group, group_id, *_ = document_id.split(":")
+    return group, group_id
+
+
+def get_lang_and_variant_from_lang(
+    lang: str,
+) -> Tuple[str, str]:
+    lang_, variant = lang.split("-")
+    return lang_, variant
+
+
+class DocumentOverview(
+    BaseModel,
+    extra=Extra.ignore,
+    allow_population_by_field_name=True,
+):
     id: Optional[str]
     title: str
     lang: str
     num_chapters: int = Field(alias="numChapters")
     identifier: Optional[Any]
     creator: Optional[Any]
+    file_name: Optional[str] = Field(alias="fileName")
+    url: Optional[str]
 
     class IndexEntry(BaseModel, allow_population_by_field_name=True):
         chapter_num: int = Field(alias="chapterNum")

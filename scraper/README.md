@@ -1,6 +1,44 @@
 # Lahilo / Scraper
 
-https://github.com/openzim/gutenberg
+## Scrapers
+
+### Project Gutenberg Scraper
+
+[openzim/gutenberg](https://github.com/openzim/gutenberg)
+
+```sh
+scraper$> brew install advancecomp jpegoptim pngquant p7zip gifsicle
+scraper$> mkdir -p bin && cd bin
+scraper$> mkdir -p bin && cd bin \
+          && git clone git@github.com:kiwix/gutenberg.git \
+          && cd gutenberg \
+          && virtualenv gut-env \
+          && ./gut-env/bin/pip install -r requirements.pip
+scraper$> ./gutenberg2zim \
+    -l en,es \
+    -f epub \
+    -c 1 \
+    --title-search
+```
+
+## APIs
+
+### Project Gutenberg API
+
+```sh
+curl 'https://gutendex.com/books/?author_year_end=19000&languages=es&formats=application/epub+zip&copyright=false' \
+    > index/index.json
+
+# curl 'https://gutendex.com/books/?search=Unamuno%20Niebla' \
+curl 'https://gutendex.com/books/?search=Unamuno' \
+    > index/index.json
+
+curl 'https://gutendex.com/books/28281/'
+```
+
+## Others
+
+https://gutendex.com/
 
 https://www.reddit.com/r/languagelearning/comments/g9y5r5/public_domain_books_in_various_language/
 
@@ -9,3 +47,5 @@ https://es.wikisource.org/wiki/Autor:Mary_Shelley
 https://www.gutenberg.org/ebooks/67092
 
 https://www.elejandria.com/libro/descargar/don-quijote-de-la-mancha/cervantes-miguel/77/1135
+
+https://www.ebooksread.com/dl2.shtml?id=14636&ext=epub_gut&f=gut14636

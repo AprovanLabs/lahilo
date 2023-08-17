@@ -45,9 +45,6 @@ class DocumentService:
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
     ):
-        if group is None or group_id is None:
-            raise Exception("group and group_id must be provided")
-
         return self._document_reader.get_all(
             group=group,
             group_id=group_id,

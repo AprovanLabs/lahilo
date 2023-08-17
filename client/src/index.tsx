@@ -55,21 +55,19 @@ const App = () => {
 
   return (
     <Routes>
-      <Route
-        path="/reader/:documentId"
-        element={<ReaderPage />}
-      />
-      <Route path="/explore" element={<ExplorePage />} />
       {session?.documentId && (
         <Route
-          path="*"
-          element={
-            <Navigate
-              to={`/reader/${session.documentId}sadf`}
-            />
-          }
+          path="/reader/:documentId"
+          element={<ReaderPage />}
         />
       )}
+      <Route path="/explore" element={<ExplorePage />} />
+      <Route
+        path="*"
+        element={
+          <Navigate to={`/reader/${session.documentId}`} />
+        }
+      />
       <Route
         path="*"
         element={<Navigate to={'/explore'} />}

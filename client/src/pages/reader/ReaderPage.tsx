@@ -5,7 +5,7 @@ import React, {
 } from 'react'
 import useSwipe from '../../hooks/useSwipe'
 import useDoc, { Word } from '../../hooks/useDoc'
-import useVocab from '../../hooks/useVocab'
+import useVocab, { Vocab } from '../../hooks/useVocab'
 import useSession from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
@@ -16,7 +16,7 @@ const PageTurner: React.FC<
   JSX.IntrinsicElements['button']
 > = ({ children, ...props }) => (
   <button type="submit" {...props}>
-    <span className="select-none text-3xl text-white">
+    <span className="select-none text-3xl text-black">
       {children}
     </span>
   </button>
@@ -27,6 +27,13 @@ const Reader = () => {
 
   const [lang, setLang] = useState(session.fromLang)
   const isTranslation = lang !== session.fromLang
+
+  console.log('lang', lang, session.fromLang, isTranslation)
+
+  useEffect(() => {
+    if (!session?.fromLang) return
+    setLang(session.fromLang)
+  }, [session?.fromLang])
 
   const [vocabEl, setVocabEl] = useState<
     HTMLElement | undefined
@@ -41,6 +48,7 @@ const Reader = () => {
     words,
     translation,
     isLoading: isDocLoading,
+    getCharacterNum,
   } = useDoc({
     documentId: session.documentId,
     characterNum: session.characterNum,
@@ -91,8 +99,20 @@ const Reader = () => {
       !isTranslation
     ) {
       onPageNumChange(Math.sign(direction))
+
+      if (pageNum === null || pageNum === undefined) return
+
+      const characterNum = getCharacterNum(pageNum)
+      save({ characterNum })
     }
-  }, [direction, onPageNumChange, isTranslation])
+  }, [
+    direction,
+    onPageNumChange,
+    isTranslation,
+    pageNum,
+    getCharacterNum,
+    save,
+  ])
 
   // Save session on changes
   useEffect(() => {
@@ -150,7 +170,15 @@ const Reader = () => {
         vocab={vocabWord}
         isLoading={isVocabLoading}
         onClose={() => closeVocab()}
-        onAdd={() => handleAddVocab(vocabWord)}
+        onAdd={() =>
+          handleAddVocab(
+            vocabWord &&
+              ({
+                ...vocabWord,
+                characterNum: getCharacterNum(pageNum ?? 1),
+              } as Vocab),
+          )
+        }
       />
 
       <VocabSheet
