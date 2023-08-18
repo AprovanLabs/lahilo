@@ -23,6 +23,8 @@ from auth.request_authorizer import RequestAuthorizer
 
 logging.getLogger().setLevel(logging.INFO)
 
+__version__ = "1.0.0"
+
 
 document_bucket = os.getenv("DOCUMENT_BUCKET")
 language_pairs = []
@@ -39,7 +41,7 @@ if os.getenv("MODE") == "LOCAL":
     document_reader = LocalDocumentReader()
 else:
     bucket = boto3.resource("s3").Bucket(document_bucket)
-    document_reader = AwsDocumentReader(bucket)
+    document_reader = AwsDocumentReader(bucket, "documents")
 
 dynamodb_client = boto3.client("dynamodb")
 
@@ -50,7 +52,7 @@ session_service = SessionService(
 )
 
 
-logging.info("Starting API")
+logging.info(f"Starting API: {__version__}")
 app = FastAPI(docs_url="/openapi")
 
 origins = ["*"]
@@ -133,16 +135,21 @@ async def get_docs(
             to_lang=to_lang,
         )
 
-    # Get both public and user documents
-    user_docs = document_service.get_docs(
-        "users",
-        get_cognito_sub_from_request(request.scope),
-        lang=from_lang,
-        to_lang=to_lang,
-    )
     public_docs = document_service.get_docs(
         "public",
         None,
+        lang=from_lang,
+        to_lang=to_lang,
+    )
+
+    user_id = get_cognito_sub_from_request(request.scope)
+    if user_id is None:
+        return public_docs
+
+    # Get both public and user documents
+    user_docs = document_service.get_docs(
+        "users",
+        user_id,
         lang=from_lang,
         to_lang=to_lang,
     )
@@ -212,14 +219,21 @@ async def get_definitions(
 
     definitions = [dictionary.translate(w) for w in body]
 
-    return [d.dict(by_alias=True) for d in definitions if d is not None]
+    return [
+        d.dict(by_alias=True, by_by_alias=True) for d in definitions if d is not None
+    ]
 
 
 @app.get("/users/sessions/latest")
 async def get_latest_session(request: Request):
-    return session_service.get_latest_session(
+    session = session_service.get_latest_session(
         get_cognito_sub_from_request(request.scope)
     )
+
+    if session is None:
+        return None
+
+    return session.dict(by_alias=True, exclude={"vocab"})
 
 
 @app.get("/users/sessions/documents/{document_id}")
@@ -244,18 +258,19 @@ async def get_session(
         v
         if not isinstance(v, tuple)
         else Vocab(
+            lang=to_lang,
             word=Word(
                 token=v[0],
                 clean=v[1],
             ),
             character_num=v[2],
-            definitions=ds.translate(v[1]),
+            definitions=ds.translate(v[1]) or [],
         )
         for v in session.vocab
     ]
 
     return {
-        **session.dict(exclude={"vocab"}),
+        **session.dict(by_alias=True, exclude={"vocab"}),
         "vocab": vocab,
     }
 
@@ -289,7 +304,7 @@ async def update_session(
             request.scope,
         ),
         Session(
-            **session.dict(exclude={"vocab"}),
+            **session.dict(by_alias=True, exclude={"vocab"}),
             vocab=[
                 v
                 if isinstance(v, tuple)
@@ -299,7 +314,7 @@ async def update_session(
                     v.character_num,
                 )
                 for v in session.vocab
-            ]
+            ],
         ),
     )
 

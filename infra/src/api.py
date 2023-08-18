@@ -46,7 +46,35 @@ class Api(Construct):
             for http_method in http_methods
         ]
 
-    def _add_all_methods(
+    def _add_private_methods(self, api, lambda_integration, **kwargs):
+        # /user/sessions
+        users_resource = api.root.add_resource("users")
+        sessions_resource = users_resource.add_resource("sessions")
+
+        self._add_methods(
+            sessions_resource,
+            lambda_integration,
+            ["PUT"],
+            **kwargs,
+        )
+
+        # /user/sessions/latest
+        self._add_methods(
+            sessions_resource.add_resource("latest"),
+            lambda_integration,
+            ["GET"],
+            **kwargs,
+        )
+
+        # /user/sessions/documents/{document_id}
+        self._add_methods(
+            sessions_resource.add_resource("documents").add_resource("{document_id}"),
+            lambda_integration,
+            ["GET", "POST", "PUT"],
+            **kwargs,
+        )
+
+    def _add_public_methods(
         self,
         api,
         lambda_integration,
@@ -94,33 +122,6 @@ class Api(Construct):
             definitions_resource.add_resource("{word}"),
             lambda_integration,
             ["GET"],
-            **kwargs,
-        )
-
-        # /user/sessions
-        users_resource = api.root.add_resource("users")
-        sessions_resource = users_resource.add_resource("sessions")
-
-        self._add_methods(
-            sessions_resource,
-            lambda_integration,
-            ["PUT"],
-            **kwargs,
-        )
-
-        # /user/session/latest
-        self._add_methods(
-            sessions_resource.add_resource("latest"),
-            lambda_integration,
-            ["GET"],
-            **kwargs,
-        )
-
-        # /user/session/documents/{document_id}
-        self._add_methods(
-            sessions_resource.add_resource("documents").add_resource("{document_id}"),
-            lambda_integration,
-            ["GET", "POST"],
             **kwargs,
         )
 
@@ -197,24 +198,29 @@ class Api(Construct):
             layers=[lxml_lambda_layer, lambda_layer],
         )
         """
+        lambda_integration = apigateway.LambdaIntegration(
+            lambda_function,
+            proxy=True,
+        )
 
-        self._add_all_methods(
+        self._add_public_methods(
+            api,
+            lambda_integration,
+            authorizer=self.authorizer,
+            authorization_type=apigateway.AuthorizationType.COGNITO,
+        )
+        self._add_private_methods(
             api,
             apigateway.LambdaIntegration(
                 lambda_function,
                 proxy=True,
+                allow_test_invoke=False,
             ),
             authorizer=self.authorizer,
             authorization_type=apigateway.AuthorizationType.COGNITO,
         )
 
-        self._add_all_methods(
-            public_api,
-            apigateway.LambdaIntegration(
-                lambda_function,
-                proxy=True,
-            ),
-        )
+        self._add_public_methods(public_api, lambda_integration)
 
         # Basic rate throttling
         api.add_usage_plan(

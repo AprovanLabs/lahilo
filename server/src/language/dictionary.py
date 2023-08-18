@@ -221,7 +221,7 @@ class DictionaryFactory:
                 self.get(
                     from_lang=from_lang,
                     to_lang=to_lang,
-                ).dump()
+                )
 
     @lru_cache(maxsize=None)
     def get(self, from_lang: str, to_lang: str):

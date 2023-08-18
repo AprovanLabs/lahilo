@@ -1,20 +1,22 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import {
   Route,
   BrowserRouter,
   Routes,
   Navigate,
+  useLocation,
 } from 'react-router-dom'
 import {
   QueryClient,
   QueryClientProvider,
+  useQueryClient,
 } from '@tanstack/react-query'
 import { Amplify } from 'aws-amplify'
 
 import ReaderPage from './pages/reader/ReaderPage'
 import ExplorePage from './pages/explore/ExplorePage'
-import useSession from './hooks/useSession'
+import { useLatestSession } from './hooks/useSession'
 import useAuth from './hooks/useAuth'
 import './index.css'
 
@@ -24,6 +26,7 @@ const queryClient = new QueryClient({
       staleTime: Infinity,
       refetchOnMount: false,
       refetchOnWindowFocus: false,
+      retry: false,
     },
   },
 })
@@ -48,26 +51,36 @@ const root = ReactDOM.createRoot(
 )
 
 const App = () => {
-  const { session } = useSession()
+  const { latestSession } = useLatestSession()
   const { isLoading } = useAuth()
+  const { pathname } = useLocation()
+  const queryClient = useQueryClient()
+
+  // Remove cached sessions when navigating away from the 'reader'
+  useEffect(() => {
+    if (pathname?.indexOf('/reader') === 0) return
+    queryClient.invalidateQueries(['session'])
+  }, [pathname, queryClient])
 
   if (isLoading) return <div></div>
 
   return (
     <Routes>
-      {session?.documentId && (
+      <Route
+        path="/reader/:documentId"
+        element={<ReaderPage />}
+      />
+      <Route path="/explore" element={<ExplorePage />} />
+      {latestSession?.documentId && (
         <Route
-          path="/reader/:documentId"
-          element={<ReaderPage />}
+          path="*"
+          element={
+            <Navigate
+              to={`/reader/${latestSession.documentId}`}
+            />
+          }
         />
       )}
-      <Route path="/explore" element={<ExplorePage />} />
-      <Route
-        path="*"
-        element={
-          <Navigate to={`/reader/${session.documentId}`} />
-        }
-      />
       <Route
         path="*"
         element={<Navigate to={'/explore'} />}

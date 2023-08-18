@@ -10,7 +10,7 @@
         "format": "application/epub+zip",
         "file_name": "document.epub",
         "to_langs": [
-            "es-es"
+            "es-ar"
         ]
     }
 ]

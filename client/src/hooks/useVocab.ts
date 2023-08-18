@@ -10,24 +10,29 @@ export type Vocab = {
 }
 
 const useVocab = ({
+  vocab,
+  setVocab,
   fromLang,
   toLang,
 }: {
   fromLang: string
   toLang: string
+  vocab?: Vocab[]
+  setVocab: ((
+    callback: (v: Vocab[] | undefined) => Vocab[] | undefined
+  ) => void)
 }) => {
-  const [vocabWord, setVocabWord] = useState<Vocab | undefined>()
-  const [isLoading, setLoading] = useState(false)
-  const [vocab, setVocab] = useState<Vocab[]>([])
+  const [vocabWord, setVocabWord] = useState<Vocab | undefined>();
+  const [isLoading, setLoading] = useState(false);
 
   const add = useCallback(
     (v: Vocab | undefined) => {
       if (!v) return
 
       setVocab((list) => {
-        if (list.find(({ word }) => word === v.word))
+        if ((list ?? []).find(({ word }) => word?.token === v.word?.token))
           return list
-        return [...list, v]
+        return [...(list ?? []), v]
       })
     },
     [setVocab],
@@ -38,7 +43,7 @@ const useVocab = ({
       if (!v) return
 
       setVocab((list) =>
-        list.filter(({ word }) => word !== v.word),
+        (list ?? []).filter(({ word }) => word !== v.word),
       )
     },
     [setVocab],

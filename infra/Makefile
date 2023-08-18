@@ -98,9 +98,9 @@ client-lahilo:
 			--delete \
 	)
 
-	# aws cloudfront create-invalidation \
-	# 	--distribution-id ${CLOUDFRONT_ID} \
-	# 	--paths "/index.html"
+	aws cloudfront create-invalidation \
+		--distribution-id ${CLOUDFRONT_ID} \
+		--paths "/index.html"
 
 .PHONY: client
 client: client-lahilo

@@ -6,11 +6,13 @@ import React, {
 import useSwipe from '../../hooks/useSwipe'
 import useDoc, { Word } from '../../hooks/useDoc'
 import useVocab, { Vocab } from '../../hooks/useVocab'
-import useSession from '../../hooks/useSession'
+import useSession, { Session } from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
 import VocabTooltip from '../../components/VocabTooltip'
 import Page from '../../components/Page'
+import useAuth from 'src/hooks/useAuth'
+import { LanguageCode } from 'src/models/language'
 
 const PageTurner: React.FC<
   JSX.IntrinsicElements['button']
@@ -22,18 +24,20 @@ const PageTurner: React.FC<
   </button>
 )
 
-const Reader = () => {
-  const { session, save } = useSession()
-
+const Reader = ({
+  session,
+  save,
+}: {
+  session: Session
+  save: (s: Partial<Session>) => void
+}) => {
   const [lang, setLang] = useState(session.fromLang)
   const isTranslation = lang !== session.fromLang
 
-  console.log('lang', lang, session.fromLang, isTranslation)
-
   useEffect(() => {
-    if (!session?.fromLang) return
+    if (!session.fromLang) return
     setLang(session.fromLang)
-  }, [session?.fromLang])
+  }, [session.fromLang])
 
   const [vocabEl, setVocabEl] = useState<
     HTMLElement | undefined
@@ -48,13 +52,23 @@ const Reader = () => {
     words,
     translation,
     isLoading: isDocLoading,
-    getCharacterNum,
+    characterNum,
   } = useDoc({
     documentId: session.documentId,
     characterNum: session.characterNum,
     fromLang: session.fromLang,
     toLang: session.toLang,
   })
+
+  const setVocab = useCallback(
+    (
+      cb: (v: Vocab[] | undefined) => Vocab[] | undefined,
+    ) => {
+      const updatedVocab = cb(session?.vocab)
+      save({ vocab: updatedVocab })
+    },
+    [save, session?.vocab],
+  )
 
   const {
     add: handleAddVocab,
@@ -64,7 +78,10 @@ const Reader = () => {
     setVocabWord,
     vocab,
     isLoading: isVocabLoading,
-  } = useVocab(session)
+  } = useVocab({
+    ...session,
+    setVocab,
+  })
 
   const direction = useSwipe()
 
@@ -91,6 +108,20 @@ const Reader = () => {
 
   const handleReview = useCallback(() => {}, [])
 
+  const handlePageNumChange = useCallback(
+    (delta: number) => {
+      const characterNum = onPageNumChange(delta)
+
+      if (
+        characterNum === null ||
+        characterNum === undefined
+      )
+        return
+      save({ characterNum })
+    },
+    [onPageNumChange, save],
+  )
+
   // Turn page on swipe
   useEffect(() => {
     if (
@@ -98,30 +129,15 @@ const Reader = () => {
       Math.abs(direction) > 120 &&
       !isTranslation
     ) {
-      onPageNumChange(Math.sign(direction))
-
-      if (pageNum === null || pageNum === undefined) return
-
-      const characterNum = getCharacterNum(pageNum)
-      save({ characterNum })
+      handlePageNumChange(Math.sign(direction))
     }
   }, [
     direction,
-    onPageNumChange,
+    handlePageNumChange,
     isTranslation,
     pageNum,
-    getCharacterNum,
     save,
   ])
-
-  // Save session on changes
-  useEffect(() => {
-    if (!doc) return
-
-    console.log('session')
-
-    save({ vocab })
-  }, [doc, vocab, save])
 
   return (
     <>
@@ -152,7 +168,7 @@ const Reader = () => {
           document={doc}
           words={words}
           translation={translation}
-          numVocab={vocab.length}
+          numVocab={vocab?.length ?? 0}
           fromLang={session.fromLang}
           toLang={session.toLang}
           pageNum={pageNum}
@@ -173,28 +189,59 @@ const Reader = () => {
         onAdd={() =>
           handleAddVocab(
             vocabWord &&
+              (characterNum ? true : undefined) &&
               ({
                 ...vocabWord,
-                characterNum: getCharacterNum(pageNum ?? 1),
+                characterNum,
               } as Vocab),
           )
         }
       />
 
-      <VocabSheet
-        visible={isVocabSheetVisible}
-        vocab={vocab}
-        onClose={() => setIsVocabSheetVisible(false)}
-        onRemove={handleRemoveVocab}
-      />
+      {vocab && (
+        <VocabSheet
+          visible={isVocabSheetVisible}
+          vocab={vocab}
+          onClose={() => setIsVocabSheetVisible(false)}
+          onRemove={handleRemoveVocab}
+        />
+      )}
     </>
   )
 }
 
-const ReaderPage = () => (
-  <SimpleLayout>
-    <Reader />
-  </SimpleLayout>
-)
+const DemoReader = () => {
+  const { searchParamSession } = useSession()
+
+  const [demoSession, setDemoSession] = useState<Session>({
+    documentId: 'public:demo:don_quixote_volume1',
+    characterNum: 1,
+    fromLang: LanguageCode.SpanishArgentina,
+    toLang: LanguageCode.EnglishUs,
+  })
+
+  const demoSave = useCallback((s: Partial<Session>) => {
+    setDemoSession((ds) => ({ ...ds, ...s }))
+  }, [])
+
+  useEffect(() => {
+    if (!searchParamSession) return
+    demoSave(searchParamSession)
+  }, [searchParamSession, demoSave])
+
+  return <Reader session={demoSession} save={demoSave} />
+}
+
+const ReaderPage = () => {
+  const { isLoggedIn } = useAuth()
+  const { session, save } = useSession()
+
+  return (
+    <SimpleLayout>
+      {!session && !isLoggedIn && <DemoReader />}
+      {session && <Reader session={session} save={save} />}
+    </SimpleLayout>
+  )
+}
 
 export default ReaderPage

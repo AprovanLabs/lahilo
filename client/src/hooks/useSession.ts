@@ -4,7 +4,6 @@ import {
   useMemo,
   useState,
 } from 'react'
-import { DOC_ID } from '../constants'
 import { Vocab } from './useVocab'
 import { useSearchParams } from 'react-router-dom'
 import { LanguageCode } from 'src/models/language'
@@ -20,18 +19,32 @@ export type Session = {
   toLang: LanguageCode
   characterNum: number
   documentId: string
-  vocab?: Vocab[]
-}
-
-const DEFAULT_SESSION = {
-  documentId: DOC_ID,
-  fromLang: LanguageCode.SpanishArgentina,
-  toLang: LanguageCode.EnglishUs,
-  vocab: [],
-  characterNum: 1,
+  vocab?: Vocab[] | any[]
 }
 
 const LOCAL_STORAGE_SESSION_KEY = 'lahilo-session'
+
+export const useLatestSession = ({
+  fromLang,
+  toLang,
+}: { fromLang?: string, toLang?: string } | undefined = {}) => {
+  const {
+    data: latestSession,
+    isLoading,
+  } = useQuery<Session>(['session', 'latest'], () =>
+    get(`users/sessions/latest`, {
+      params: {
+        fromLang,
+        toLang
+      },
+    }),
+  )
+
+  return {
+    latestSession,
+    isLoading,
+  }
+}
 
 const useSession = () => {
   const { isLoggedIn } = useAuth()
@@ -45,8 +58,6 @@ const useSession = () => {
       const routeToLang = searchParams.get('toLang')
       const docId = searchParams.get('documentId')
 
-      console.log('searchParams')
-
       return {
         ...(routeFromLang
           ? { fromLang: routeFromLang as LanguageCode }
@@ -58,62 +69,74 @@ const useSession = () => {
       }
     }, [searchParams])
 
-  const [session, setSession] = useState<
-    Session | undefined
-  >()
+  const fromLang = useMemo(
+    () => searchParamSession?.fromLang,
+    [searchParamSession?.fromLang],
+  )
+  const toLang = useMemo(
+    () => searchParamSession?.toLang,
+    [searchParamSession?.toLang],
+  )
 
   const {
     data: savedDocumentSession,
-    isLoading: isSavedDocumentSessionloading,
+    isFetching: isLoading,
   } = useQuery<Session>(
     [
       'session',
       searchParamSession?.documentId,
-      searchParamSession?.fromLang,
-      searchParamSession?.toLang,
+      fromLang,
+      toLang,
     ],
     () =>
       get(
         `users/sessions/documents/${searchParamSession?.documentId}`,
         {
           params: {
-            fromLang: searchParamSession?.fromLang,
-            toLang: searchParamSession?.toLang,
+            fromLang: fromLang,
+            toLang: toLang,
           },
         },
-      ),
+      ).then((r) => {
+        if (r) return r;
+        return {
+          documentId: searchParamSession?.documentId,
+          fromLang,
+          toLang,
+          characterNum: 1,
+        }
+      }),
     {
       enabled:
         !isDemo &&
         !!searchParamSession?.documentId &&
-        !!searchParamSession?.fromLang &&
-        !!searchParamSession?.toLang,
+        !!fromLang &&
+        !!toLang,
     },
   )
-  console.log(
-    'enabled',
-    isDemo,
-    searchParamSession,
-    !isDemo &&
-    !!searchParamSession?.documentId &&
-    !!searchParamSession?.fromLang &&
-    !!searchParamSession?.toLang,
-  )
+  const [session, setSession] = useState<Session | undefined>();
+
+  useEffect(() => {
+    if (isLoading) return;
+    setSession(savedDocumentSession);
+  }, [isLoading, setSession, savedDocumentSession])
+
   const { mutate: updateSession } = useMutation(
     [],
     (s: Session) =>
       put(
         `users/sessions/documents/${s?.documentId}`,
         {
-          ...session,
-          vocab:
-            (session?.vocab ?? []).filter((x) => !x).map(
-              ({ word, characterNum }) => [
-                word.token,
-                word.clean,
-                characterNum,
-              ],
-            ),
+          ...s,
+          vocab: (s?.vocab ?? [])
+            .filter(
+              (x: Vocab | []) => (x as [])?.length !== 0,
+            )
+            .map(({ word, characterNum }) => [
+              word.token,
+              word.clean,
+              characterNum,
+            ])
         },
         {
           params: {
@@ -124,124 +147,28 @@ const useSession = () => {
       ),
   )
 
-  const {
-    data: latestSession,
-    isLoading: isLatestSessionLoading,
-  } = useQuery<Session>(['session', 'latest'], () =>
-    get(`users/sessions/latest`, {
-      params: {
-        fromLang: searchParamSession?.fromLang,
-        toLang: searchParamSession?.toLang,
-      },
-    }),
-  )
-
-  useEffect(() => {
-    const savedSession = localStorage.getItem(
-      LOCAL_STORAGE_SESSION_KEY,
-    )
-    let newSession = DEFAULT_SESSION
-
-    if (savedSession) {
-      try {
-        // Attempt to load session from storage
-        newSession = {
-          ...newSession,
-          ...JSON.parse(savedSession),
-        }
-      } catch { }
-    }
-
-    setSession(newSession)
-  }, [])
-
   const save = useCallback(
     (s: Partial<Session>) => {
-      setSession(
-        (session) => ({ ...session, ...s } as Session),
-      )
+      if (isLoading || isDemo)
+        return
+
+      setSession((currSession: Session | undefined) => {
+        const newSession = {
+          ...(currSession ?? {}),
+          ...(s ?? {}),
+        } as unknown as Session;
+
+        updateSession(newSession)
+
+        return newSession;
+      })
     },
-    [setSession],
+    [isDemo, isLoading, updateSession],
   )
 
-  useEffect(() => {
-    if (
-      isLatestSessionLoading ||
-      isSavedDocumentSessionloading ||
-      !session ||
-      isDemo
-    )
-      return
-
-    localStorage.setItem(
-      LOCAL_STORAGE_SESSION_KEY,
-      JSON.stringify(session),
-    )
-
-    if (
-      !session ||
-      !session?.documentId ||
-      !session?.fromLang ||
-      !session?.toLang
-    )
-      return
-
-    console.log('updateSession', session)
-    updateSession(session)
-  }, [
-    session,
-    isDemo,
-    updateSession,
-    isLatestSessionLoading,
-    isSavedDocumentSessionloading,
-  ])
-
-  useEffect(() => {
-    if (!isDemo) return
-
-    console.log('sessionSave')
-    save(searchParamSession)
-  }, [searchParamSession, isDemo, save])
-
-  useEffect(() => {
-    if (
-      isDemo ||
-      isLatestSessionLoading ||
-      !latestSession ||
-      latestSession?.documentId !==
-      searchParamSession?.documentId
-    )
-      return
-
-    setSession(latestSession)
-  }, [
-    isDemo,
-    isLatestSessionLoading,
-    latestSession,
-    searchParamSession?.documentId,
-  ])
-
-  useEffect(() => {
-    if (
-      isDemo ||
-      isSavedDocumentSessionloading ||
-      !savedDocumentSession ||
-      savedDocumentSession?.documentId !==
-      searchParamSession?.documentId
-    )
-      return
-
-    setSession(savedDocumentSession)
-  }, [
-    isDemo,
-    isSavedDocumentSessionloading,
-    savedDocumentSession,
-    searchParamSession?.documentId,
-  ])
-
   return {
-    latestSession,
-    session: session ?? DEFAULT_SESSION,
+    session,
+    searchParamSession,
     save,
   }
 }

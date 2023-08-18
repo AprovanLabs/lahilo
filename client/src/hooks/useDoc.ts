@@ -269,14 +269,19 @@ const useDoc = ({
     [maxNumPages],
   )
 
-  const onPageNumChange = useCallback(
+  /**
+   * @return New character number
+   */
+  const onPageNumChange: (delta: number) => number | undefined = useCallback(
     (delta: number) => {
       if (!chapter || !doc) return
 
       const newPageNum = (pageNum ?? 0) + delta
       handleSetPageNum(newPageNum)
+
+      return calculateCharacterNum(doc, newPageNum, numCharactersPerPage);
     },
-    [chapter, doc, pageNum, handleSetPageNum],
+    [chapter, doc, pageNum, handleSetPageNum, numCharactersPerPage],
   )
 
   useEffect(() => {
@@ -355,17 +360,15 @@ const useDoc = ({
     [doc, handleSetPageNum, numCharactersPerPage, characterNum],
   )
 
-  const getCharacterNum = useCallback((
-    pageNum: number,
-  ) => {
-    if (!doc) return 1
+  const currentCharacterNum: undefined | number = useMemo(() => {
+    if (!doc || pageNum === undefined) return;
 
     return calculateCharacterNum(
       doc,
       pageNum,
       numCharactersPerPage,
     )
-  }, [doc, numCharactersPerPage])
+  }, [doc, numCharactersPerPage, pageNum])
 
   return {
     doc,
@@ -374,7 +377,7 @@ const useDoc = ({
     words,
     translation,
     isLoading: isChapterLoading || isDocLoading,
-    getCharacterNum,
+    characterNum: currentCharacterNum,
   }
 }
 

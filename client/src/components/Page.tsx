@@ -84,7 +84,7 @@ const Page = ({
             </div>
             <span
               className={`east-out transition hover:cursor-pointer hover:opacity-50 ${
-                isTranslation && 'opacity-20'
+                !!isTranslation && 'opacity-20'
               }`}
             >
               <div>
@@ -95,9 +95,9 @@ const Page = ({
                   onBlur={() => handleBlur(localPageNum)}
                   className="w-16 rounded-sm border-solid border-black px-2 text-right"
                   value={
-                    localPageNum === undefined
+                    (localPageNum === undefined
                       ? pageNum
-                      : localPageNum
+                      : localPageNum) || 1
                   }
                 />
               </div>

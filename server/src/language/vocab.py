@@ -18,4 +18,4 @@ class Vocab(
     word: Word
     lang: str
     character_num: int = Field(alias="characterNum")
-    definitions: List[Definition]
+    definitions: List[Definition] = Field(default_factory=list)

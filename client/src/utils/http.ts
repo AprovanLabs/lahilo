@@ -2,7 +2,7 @@ import { Auth } from 'aws-amplify'
 import { API_URL, PUBLIC_API_URL, MODE } from 'src/constants';
 
 const getHeaders = async () => {
-    const session = ((await Auth.currentSession().catch(() => undefined)) as any)?.getAccessToken();
+    const session = ((await Auth.currentSession().catch(() => undefined)) as any)?.getIdToken();
     const token = session?.getJwtToken()
     const sub = session?.payload?.sub;
 
@@ -18,14 +18,13 @@ const getHeaders = async () => {
 
 const getIsLoggedIn = async () => {
     try {
-        return (await Auth.currentSession().catch(() => false) as any).then(() => true)
+        return (await Auth.currentSession().then(() => true).catch(() => false) as any)
     } catch (enabled) {
         return false
     }
 }
 
 const getApiUrl = async () => {
-    debugger;
     const isLoggedIn = await getIsLoggedIn();
     return isLoggedIn ? API_URL : PUBLIC_API_URL
 }
@@ -44,7 +43,6 @@ const parseSearchParams = (params: Record<string, any>) => (
 
 
 const get = async (url: string, rest: any = {}) => {
-    debugger;
     const apiUrl = await getApiUrl();
     const { params, method, ...options } = rest;
 

@@ -3,8 +3,13 @@ import useDocs from '../../hooks/useDocs'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import Tag from '../../components/Tag'
 import Spinner from '../../components/Spinner'
-import useSession from '../../hooks/useSession'
-import { useCallback, useMemo, useState } from 'react'
+import { useLatestSession } from '../../hooks/useSession'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import {
   Select,
   SelectContent,
@@ -57,15 +62,21 @@ const LanguageSelect = ({
 )
 
 const Docs: React.FC = ({ ...props }) => {
-  const { latestSession } = useSession()
+  const { latestSession } = useLatestSession()
   const { isLoggedIn } = useAuth()
 
   const [fromLang, setFromLang] = useState<LanguageCode>(
-    latestSession?.fromLang ?? LanguageCode.EnglishUs,
+    LanguageCode.SpanishArgentina,
   )
   const [toLang, setToLang] = useState<LanguageCode>(
-    latestSession?.toLang ?? LanguageCode.SpanishArgentina,
+    LanguageCode.EnglishUs,
   )
+
+  useEffect(() => {
+    if (!latestSession) return
+    setToLang(latestSession?.toLang)
+    setFromLang(latestSession?.fromLang)
+  }, [latestSession])
 
   const { docs, isLoading } = useDocs({
     fromLang,
@@ -169,9 +180,9 @@ const Docs: React.FC = ({ ...props }) => {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             className="lucide lucide-construction"
           >
             <rect
