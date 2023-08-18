@@ -26,16 +26,52 @@ scraper$> ./gutenberg2zim \
 ### Project Gutenberg API
 
 ```sh
-curl 'https://gutendex.com/books/?author_year_end=19000&languages=es&formats=application/epub+zip&copyright=false' \
+curl 'https://gutendex.com/books/?author_year_end=1900&languages=es&formats=application/epub+zip&copyright=false' \
  | jq -r \
  > index/index.json
 
 # curl 'https://gutendex.com/books/?search=Unamuno%20Niebla' \
-curl 'https://gutendex.com/books/?search=Benito%20Pérez%20Galdós' \
+curl 'https://gutendex.com/books/?search=the%20odyssey' \
     | jq -r \
     > index/index.json
 
 curl 'https://gutendex.com/books/28281/'
+```
+
+```json
+// group=public/group_id=demo/document_id=public:demo:the_odyssey/index.json
+[
+  {
+    "id": "public:demo:the_odyssey",
+    "title": "The Odyssey",
+    "lang": "en-us",
+    "author": "Homer",
+    "url": "https://www.gutenberg.org/ebooks/1727.epub3.images",
+    "format": "application/epub+zip",
+    "group": "public",
+    "group_id": "demo"
+  },
+  {
+    "id": "public:demo:the_odyssey",
+    "title": "La Odisea",
+    "lang": "es-es",
+    "author": "Homer",
+    "url": "https://www.gutenberg.org/ebooks/58221.epub3.images",
+    "format": "application/epub+zip",
+    "group": "public",
+    "group_id": "demo"
+  },
+  {
+    "id": "public:demo:the_odyssey",
+    "title": "L'Odyssée",
+    "lang": "fr-fr",
+    "author": "Homer",
+    "url": "https://www.gutenberg.org/ebooks/52927.epub3.images",
+    "format": "application/epub+zip",
+    "group": "public",
+    "group_id": "demo"
+  }
+]
 ```
 
 ## Others

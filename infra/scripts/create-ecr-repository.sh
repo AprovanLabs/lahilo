@@ -40,7 +40,7 @@ policy=$(jq -cn '{
         "tagStatus": "untagged",
         "countType": "sinceImagePushed",
         "countUnit": "days",
-        "countNumber": 0
+        "countNumber": 1
       },
       "action": {
         "type": "expire"

@@ -1,0 +1,32 @@
+[
+    {
+        "id": "public:demo:the_odyssey",
+        "title": "The Odyssey",
+        "lang": "en-us",
+        "author": "Homer",
+        "url": "https://www.gutenberg.org/ebooks/1727.epub3.images",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "demo"
+    },
+    {
+        "id": "public:demo:the_odyssey",
+        "title": "La Odisea",
+        "lang": "es-es",
+        "author": "Homer",
+        "url": "https://www.gutenberg.org/ebooks/58221.epub3.images",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "demo"
+    },
+    {
+        "id": "public:demo:the_odyssey",
+        "title": "L'Odyssée",
+        "lang": "fr-fr",
+        "author": "Homer",
+        "url": "https://www.gutenberg.org/ebooks/52927.epub3.images",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "demo"
+    }
+]

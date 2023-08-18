@@ -1,4 +1,5 @@
 from typing import List, Mapping, Tuple, Set
+import logging
 import itertools
 import json
 import os
@@ -13,6 +14,17 @@ from .document_reader import (
 )
 from .document import DocumentParser, Document, get_lang_and_variant_from_lang
 from language import DictionaryFactory
+
+
+logging.getLogger().setLevel(logging.INFO)
+
+
+SUPPORTED_LANGUAGE_PAIRS = {
+    "en-us": ["es-ar", "es-es"],
+    "es-ar": ["en-us"],
+    "es-es": ["en-us"],
+    "fr-fr": ["en-us"],
+}
 
 
 class DocumentImportService:
@@ -151,20 +163,33 @@ class DocumentImportService:
             if self.document_reader.download(
                 di.url, document_id=document_id, lang=di.lang
             )
-            or True
         ]
 
         if len(document_indices) == 0:
             return
 
         documents = self._read_all(document_id, document_indices)
-
         languages = set([doc_index.lang for _, doc_index in documents])
 
         for (doc1, doc1_index), (doc2, doc2_index) in itertools.combinations(
             documents,
             2,
         ):
+            if doc2.lang not in SUPPORTED_LANGUAGE_PAIRS.get(doc1.lang):
+                doc1, doc2 = doc2, doc1
+                doc1_index, doc2_index = doc2_index, doc1_index
+
+            if doc2.lang not in SUPPORTED_LANGUAGE_PAIRS.get(doc1.lang):
+                continue
+
+            logging.info(
+                "%s (%s) -> %s (%s)",
+                doc1_index.title,
+                doc1_index.lang,
+                doc2_index.title,
+                doc2_index.lang,
+            )
+
             # Doc 1
             d12_mapping = self.get_mapping(doc1, doc2)
             self._write_meta(
@@ -180,7 +205,8 @@ class DocumentImportService:
             )
 
             # Doc 2
-            d21_mapping = self.get_mapping(doc2, doc1)
+            # d21_mapping = self.get_mapping(doc2, doc1)
+            d21_mapping = {v: k for k, v in d12_mapping.items()}
             self._write_meta(
                 document_id,
                 languages=languages,

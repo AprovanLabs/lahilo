@@ -156,7 +156,7 @@ class Api(Construct):
                 ),
                 cmd=["app.handler"],
             ),
-            memory_size=1024,
+            memory_size=2048,
             timeout=Duration.seconds(60),
             environment={
                 "DOCUMENT_BUCKET": data_bucket.bucket_name,

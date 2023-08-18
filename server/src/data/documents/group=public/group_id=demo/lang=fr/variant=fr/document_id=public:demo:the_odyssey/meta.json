@@ -1,0 +1,16 @@
+[
+    {
+        "id": "public:demo:the_odyssey",
+        "title": "L'Odyss\u00e9e",
+        "lang": "fr-fr",
+        "author": "Homer",
+        "group": "public",
+        "group_id": "demo",
+        "url": "https://www.gutenberg.org/ebooks/52927.epub3.images",
+        "format": "application/epub+zip",
+        "file_name": "document.epub",
+        "to_langs": [
+            "en-us"
+        ]
+    }
+]

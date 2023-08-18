@@ -7,6 +7,7 @@ from util import clean
 LANG_CORPUS_MAP = {
     "es": "es_core_news_sm",
     "en": "en_core_web_sm",
+    "fr": "fr_core_news_sm",
 }
 
 

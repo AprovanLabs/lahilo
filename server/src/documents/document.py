@@ -15,7 +15,12 @@ from language import Dictionary, Lemmatizer, GlossaryComparator
 from language.similarity import map_consecutive_similarity
 
 
-Language = Union[Literal["en-us"], Literal["es-ar"]]
+Language = Union[
+    Literal["en-us"],
+    Literal["es-ar"],
+    Literal["es-es"],
+    Literal["fr-fr"],
+]
 
 
 def get_group_and_group_id_from_document_id(

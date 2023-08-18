@@ -1,0 +1,22 @@
+[
+    {
+        "id": "public:demo:the_divine_comedy",
+        "title": "The Divine Comedy",
+        "lang": "en-us",
+        "author": "Dante Alighieri",
+        "url": "https://www.gutenberg.org/ebooks/8800.epub3.images",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "demo"
+    },
+    {
+        "id": "public:demo:the_divine_comedy",
+        "title": "La Divina Comedia",
+        "lang": "es-es",
+        "author": "Dante Alighieri",
+        "url": "https://www.gutenberg.org/ebooks/57303.epub3.images",
+        "format": "application/epub+zip",
+        "group": "public",
+        "group_id": "demo"
+    }
+]

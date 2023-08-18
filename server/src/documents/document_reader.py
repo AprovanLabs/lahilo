@@ -115,10 +115,10 @@ class LocalDocumentReader(DocumentReader):
         )
 
         if local_path.exists():
-            logging.info(f"Document already exists at {local_path}")
+            logging.debug("Document already exists at %s", local_path)
             return False
 
-        logging.info(f"Downloading document from {url} to {local_path}")
+        logging.info("Downloading document from %s to %s", url, local_path)
 
         os.makedirs(local_path.parent, exist_ok=True)
         with urllib.request.urlopen(url) as u, open(local_path, "wb") as f:
@@ -302,6 +302,15 @@ class AwsDocumentReader(DocumentReader):
             ).path()
         )
 
-        return (
+        docs = (
             wr.s3.read_json(s3_path).replace([np.nan], [None]).to_dict(orient="records")
         )
+
+        if docs is None:
+            return docs
+
+        return [
+            doc
+            for doc in docs
+            if doc.get("lang") == lang and to_lang in doc.get("to_langs", [])
+        ]

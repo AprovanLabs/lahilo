@@ -7,6 +7,14 @@ import subprocess
 SPACY_LANGUAGE_PACKS = [
     "es_core_news_sm",
     "en_core_web_sm",
+    "fr_core_news_sm",
+]
+DEFAULT_LANGUAGE_PAIRS = [
+    "es-ar,en-us",
+    "en-us,es-ar",
+    "en-us,es-es",
+    "es-es,en-us",
+    "fr-fr,en-us",
 ]
 
 
@@ -29,7 +37,13 @@ def main(**kwargs):
 
     language_pairs = map(
         lambda x: x.split(","),
-        (args.language_pairs or os.getenv("LANGUAGE_PAIRS")).split(";"),
+        (
+            args.language_pairs
+            or os.getenv(
+                "LANGUAGE_PAIRS",
+                ";".join(DEFAULT_LANGUAGE_PAIRS),
+            )
+        ).split(";"),
     )
 
     for from_lang, to_lang in language_pairs:
