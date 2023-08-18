@@ -18,6 +18,7 @@ import ReaderPage from './pages/reader/ReaderPage'
 import ExplorePage from './pages/explore/ExplorePage'
 import { useLatestSession } from './hooks/useSession'
 import useAuth from './hooks/useAuth'
+import * as serviceWorkerRegistration from './serviceWorkerRegistration'
 import './index.css'
 
 const queryClient = new QueryClient({
@@ -98,3 +99,5 @@ root.render(
     </QueryClientProvider>
   </React.StrictMode>,
 )
+
+serviceWorkerRegistration.unregister()

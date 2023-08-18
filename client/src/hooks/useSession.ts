@@ -22,7 +22,7 @@ export type Session = {
   vocab?: Vocab[] | any[]
 }
 
-const LOCAL_STORAGE_SESSION_KEY = 'lahilo-session'
+// const LOCAL_STORAGE_SESSION_KEY = 'lahilo-session'
 
 export const useLatestSession = ({
   fromLang,
