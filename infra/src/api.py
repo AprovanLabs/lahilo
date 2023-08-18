@@ -211,11 +211,7 @@ class Api(Construct):
         )
         self._add_private_methods(
             api,
-            apigateway.LambdaIntegration(
-                lambda_function,
-                proxy=True,
-                allow_test_invoke=False,
-            ),
+            lambda_integration,
             authorizer=self.authorizer,
             authorization_type=apigateway.AuthorizationType.COGNITO,
         )

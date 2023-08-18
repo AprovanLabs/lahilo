@@ -162,24 +162,25 @@ class DocumentImportService:
         languages = set([doc_index.lang for _, doc_index in documents])
 
         for (doc1, doc1_index), (doc2, doc2_index) in itertools.combinations(
-            documents, 2
+            documents,
+            2,
         ):
             # Doc 1
-            # mapping = self.get_mapping(doc1, doc2)
-            # self._write_meta(
-            #     document_id,
-            #     languages=languages,
-            #     doc_index=doc1_index,
-            # )
-            # self._write_mapping(
-            #     document_id,
-            #     doc_index=doc1_index,
-            #     to_lang=doc2_index.lang,
-            #     mapping=mapping,
-            # )
+            d12_mapping = self.get_mapping(doc1, doc2)
+            self._write_meta(
+                document_id,
+                languages=languages,
+                doc_index=doc1_index,
+            )
+            self._write_mapping(
+                document_id,
+                doc_index=doc1_index,
+                to_lang=doc2_index.lang,
+                mapping=d12_mapping,
+            )
 
             # Doc 2
-            mapping = self.get_mapping(doc2, doc1)
+            d21_mapping = self.get_mapping(doc2, doc1)
             self._write_meta(
                 document_id,
                 languages=languages,
@@ -189,5 +190,5 @@ class DocumentImportService:
                 document_id,
                 doc_index=doc2_index,
                 to_lang=doc1_index.lang,
-                mapping=mapping,
+                mapping=d21_mapping,
             )

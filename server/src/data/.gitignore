@@ -1,2 +1,4 @@
 documents/group=users
 documents/group=orgs
+index/group=users
+index/group=orgs

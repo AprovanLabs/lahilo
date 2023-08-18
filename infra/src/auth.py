@@ -54,16 +54,14 @@ class Auth(Construct):
             self_sign_up_enabled=True,
             user_verification=cognito.UserVerificationConfig(
                 email_subject="Verify your email for Lahilo",
-                email_body="""Hello {username},
-
-                Thanks for signing up to to Lahilo! Verify account by clicking on {##Verify Email##}
+                email_body="""Thanks for signing up to to Lahilo! Verify account by clicking on {##Verify Email##}
                 """,
                 email_style=cognito.VerificationEmailStyle.LINK,
             ),
             user_invitation=cognito.UserInvitationConfig(
                 email_subject="Invite to Lahilo",
                 email_body="""Hello {username},
-
+                
                 You've been invited to join Lahilo! Your temporary password is {####}
                 """,
             ),

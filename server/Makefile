@@ -12,3 +12,7 @@ install:
 	poetry install
 
 	(cd src && python3 prepare.py)
+
+.PHONY: import
+import:
+	(cd src && python3 import.py)

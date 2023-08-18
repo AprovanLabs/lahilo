@@ -147,17 +147,21 @@ async def get_docs(
         return public_docs
 
     # Get both public and user documents
-    user_docs = document_service.get_docs(
-        "users",
-        user_id,
-        lang=from_lang,
-        to_lang=to_lang,
-    )
+    try:
+        user_docs = document_service.get_docs(
+            "users",
+            user_id,
+            lang=from_lang,
+            to_lang=to_lang,
+        )
 
-    return [
-        *(user_docs or []),
-        *(public_docs or []),
-    ]
+        return [
+            *(user_docs or []),
+            *(public_docs or []),
+        ]
+
+    except Exception:
+        return public_docs
 
 
 class DocumentResponse(BaseModel):

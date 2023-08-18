@@ -100,11 +100,6 @@ def map_consecutive_similarity(similarity_map):
             right_bound = _get_right_bound(output_mapping, id1)
             left_bound = _get_left_bound(output_mapping, id1)
 
-            if id1 == 35:
-                print(f"id1={id1} id2={id2} {output_mapping}")
-                print("left_bound", left_bound)
-                print("right_bound", right_bound)
-
             if id2 not in mapped_items:
                 if not (
                     (left_bound is not None and id2 <= left_bound)

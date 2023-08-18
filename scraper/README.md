@@ -27,10 +27,12 @@ scraper$> ./gutenberg2zim \
 
 ```sh
 curl 'https://gutendex.com/books/?author_year_end=19000&languages=es&formats=application/epub+zip&copyright=false' \
-    > index/index.json
+ | jq -r \
+ > index/index.json
 
 # curl 'https://gutendex.com/books/?search=Unamuno%20Niebla' \
-curl 'https://gutendex.com/books/?search=Unamuno' \
+curl 'https://gutendex.com/books/?search=Benito%20Pérez%20Galdós' \
+    | jq -r \
     > index/index.json
 
 curl 'https://gutendex.com/books/28281/'
