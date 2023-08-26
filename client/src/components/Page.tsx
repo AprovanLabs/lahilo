@@ -3,6 +3,7 @@ import { Document, Word } from '../hooks/useDoc'
 import Controls from './Controls'
 import Token from './Token'
 import { Vocab } from 'src/hooks/useVocab'
+import { clean } from 'src/utils/string'
 
 type PageProps = {
   document?: Document
@@ -177,9 +178,15 @@ const Page = ({
                   )}
                   {!matchingVocab && (
                     <Token
-                      onClick={(event) =>
+                      onClick={(event) => {
+                        debugger
+                        console.log(
+                          'w',
+                          word,
+                          clean(word.token),
+                        )
                         onWordClick(event, word)
-                      }
+                      }}
                       key={`${word.token}-${index}`}
                     >
                       {word.token}
