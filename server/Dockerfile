@@ -11,9 +11,7 @@ RUN cd ${LAMBDA_TASK_ROOT} && poetry install
 
 COPY server/src ${LAMBDA_TASK_ROOT}
 
-# Setup language pairs
-ENV LANGUAGE_PAIRS=es-es,en-us;en-us,es-es
-RUN unset LANGUAGE_PAIRS
-
+# Setup language packs
+RUN python3 ${LAMBDA_TASK_ROOT}/prepare.py --skip-dictionaries
 
 CMD ["app.handler"]

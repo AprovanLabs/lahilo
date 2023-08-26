@@ -160,7 +160,7 @@ const Page = ({
                 (v) =>
                   characterNum &&
                   v.characterNum &&
-                  characterNum > v.characterNum &&
+                  // characterNum > v.characterNum &&
                   v.word.token === word.token,
               )
 
