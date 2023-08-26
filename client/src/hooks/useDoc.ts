@@ -272,22 +272,35 @@ const useDoc = ({
   /**
    * @return New character number
    */
-  const onPageNumChange: (delta: number) => number | undefined = useCallback(
+  const onPageNumChange: (
+    delta: number,
+  ) => number | undefined = useCallback(
     (delta: number) => {
       if (!chapter || !doc) return
 
       const newPageNum = (pageNum ?? 0) + delta
       handleSetPageNum(newPageNum)
 
-      return calculateCharacterNum(doc, newPageNum, numCharactersPerPage);
+      return calculateCharacterNum(
+        doc,
+        newPageNum,
+        numCharactersPerPage,
+      )
     },
-    [chapter, doc, pageNum, handleSetPageNum, numCharactersPerPage],
+    [
+      chapter,
+      doc,
+      pageNum,
+      handleSetPageNum,
+      numCharactersPerPage,
+    ],
   )
 
   useEffect(() => {
     // Can use existing chapter
     if (
-      !doc || pageNum === undefined ||
+      !doc ||
+      pageNum === undefined ||
       (pageNum >= chapterPageNumStart &&
         pageNum < chapterPageNumStart + chapterNumPages)
     ) {
@@ -312,32 +325,71 @@ const useDoc = ({
     pageNum,
   ])
 
-  const pageBody = useMemo(() => {
-    if (!chapter || pageNum === undefined) return
+  const pages: Record<number, Word[]> | undefined =
+    useMemo(() => {
+      if (!chapter?.body) return
 
-    const numCharactersStart =
-      numCharactersPerPage * (pageNum - chapterPageNumStart)
+      const cleanedWords: Word[] = chapter.body
+        .split(/\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s)
+        .map((s) => ({ token: s, clean: clean(s) }))
 
-    return chapter.body.slice(
-      numCharactersStart,
-      numCharactersStart + numCharactersPerPage,
-    )
-  }, [
-    chapter,
-    chapterPageNumStart,
-    numCharactersPerPage,
-    pageNum,
-  ])
+      const result = cleanedWords.reduce(
+        (
+          {
+            mappedPages,
+            currentPageNum,
+            currentPageCharacterNum,
+          }: {
+            mappedPages: Record<number, Word[]>
+            currentPageNum: number
+            currentPageCharacterNum: number
+          },
+          word: Word,
+        ) => {
+          const wordLength = word.clean.length + 1
 
-  const words: Word[] | undefined = useMemo(() => {
-    if (!pageBody) return
+          if (
+            currentPageCharacterNum + wordLength >
+            numCharactersPerPage
+          ) {
+            currentPageNum += 1
+            currentPageCharacterNum = 0
+          }
 
-    return pageBody
-      .split(/\s+/)
-      .map((s) => s.trim())
-      .filter((s) => s)
-      .map((s) => ({ token: s, clean: clean(s) }))
-  }, [pageBody])
+          if (!mappedPages[currentPageNum]) {
+            mappedPages[currentPageNum] = []
+          }
+
+          mappedPages[currentPageNum].push(word)
+          currentPageCharacterNum += wordLength
+
+          return {
+            mappedPages,
+            currentPageNum,
+            currentPageCharacterNum,
+          }
+        },
+        {
+          mappedPages: {},
+          currentPageCharacterNum: 0,
+          currentPageNum: chapterPageNumStart,
+        },
+      )
+
+      return result.mappedPages
+    }, [
+      chapter?.body,
+      chapterPageNumStart,
+      numCharactersPerPage,
+    ])
+
+  const words = useMemo(() => {
+    if (!pages || pageNum === null || pageNum === undefined)
+      return []
+    return pages[pageNum]
+  }, [pages, pageNum])
 
   const translation: string | undefined = useMemo(() => {
     if (!translatedChapter) return
@@ -345,30 +397,33 @@ const useDoc = ({
     return translatedChapter.body
   }, [translatedChapter])
 
-  useEffect(
-    () => {
-      if (!doc) return
+  useEffect(() => {
+    if (!doc) return
 
-      handleSetPageNum(
-        calculatePageNum(
-          doc,
-          characterNum,
-          numCharactersPerPage,
-        ),
-      )
-    },
-    [doc, handleSetPageNum, numCharactersPerPage, characterNum],
-  )
-
-  const currentCharacterNum: undefined | number = useMemo(() => {
-    if (!doc || pageNum === undefined) return;
-
-    return calculateCharacterNum(
-      doc,
-      pageNum,
-      numCharactersPerPage,
+    handleSetPageNum(
+      calculatePageNum(
+        doc,
+        characterNum,
+        numCharactersPerPage,
+      ),
     )
-  }, [doc, numCharactersPerPage, pageNum])
+  }, [
+    doc,
+    handleSetPageNum,
+    numCharactersPerPage,
+    characterNum,
+  ])
+
+  const currentCharacterNum: undefined | number =
+    useMemo(() => {
+      if (!doc || pageNum === undefined) return
+
+      return calculateCharacterNum(
+        doc,
+        pageNum,
+        numCharactersPerPage,
+      )
+    }, [doc, numCharactersPerPage, pageNum])
 
   return {
     doc,
