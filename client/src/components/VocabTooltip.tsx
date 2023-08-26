@@ -77,14 +77,10 @@ const VocabTooltip = ({
         onClick={() => !isNoDefinition && onAdd()}
       >
         <div
-          className={`flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md  font-extrabold text-white shadow-md transition ease-in-out hover:translate-y-1 hover:opacity-80 ${
+          className={`flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md  bg-[rgb(143,231,138)] font-extrabold text-black shadow-md transition ease-in-out hover:translate-y-1 hover:opacity-80 ${
             isNoDefinition &&
             'pointer-events-none opacity-50'
           }`}
-          style={{
-            backgroundColor: 'rgb(189, 153, 254)',
-            // backgroundColor: 'rgb(143, 231, 138)',
-          }}
         >
           +
         </div>

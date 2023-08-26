@@ -66,7 +66,7 @@ const Docs: React.FC = ({ ...props }) => {
   const { isLoggedIn } = useAuth()
 
   const [fromLang, setFromLang] = useState<LanguageCode>(
-    LanguageCode.SpanishArgentina,
+    LanguageCode.SpanishSpain,
   )
   const [toLang, setToLang] = useState<LanguageCode>(
     LanguageCode.EnglishUs,

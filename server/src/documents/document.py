@@ -17,7 +17,7 @@ from language.similarity import map_consecutive_similarity
 
 Language = Union[
     Literal["en-us"],
-    Literal["es-ar"],
+    Literal["es-es"],
     Literal["es-es"],
     Literal["fr-fr"],
 ]

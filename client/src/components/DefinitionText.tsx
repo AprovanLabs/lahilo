@@ -62,8 +62,8 @@ const DefinitionText = ({
                   </span>
                   {'  '}
                   <span>
-                    {definition || ie}
-                    {definition && ie && `. ${ie}`}
+                    {ie && !definition ? ie : definition}
+                    {ie && definition ? `, ${ie}` : ''}
                     {more && ` (${more})`}
                   </span>
                 </span>

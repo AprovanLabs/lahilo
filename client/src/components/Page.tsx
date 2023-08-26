@@ -2,11 +2,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { Document, Word } from '../hooks/useDoc'
 import Controls from './Controls'
 import Token from './Token'
+import { Vocab } from 'src/hooks/useVocab'
 
 type PageProps = {
   document?: Document
   words?: Word[]
+  vocab?: Vocab[]
   pageNum?: number
+  characterNum?: number
   translation?: string
   fromLang: string
   toLang: string
@@ -15,6 +18,11 @@ type PageProps = {
   isLoading: boolean
   onPageNumChange: (pageNum: number) => any
   onWordClick: (event: any, word: Word) => any
+  onVocabCheck: (
+    event: any,
+    word: Word,
+    vocab?: Vocab[],
+  ) => any
   onFlip: () => any
   onReview: () => any
   onVocab: () => any
@@ -25,7 +33,9 @@ const Page = ({
   words,
   translation,
   pageNum,
+  characterNum,
   numVocab,
+  vocab,
   fromLang,
   toLang,
   lang,
@@ -33,6 +43,7 @@ const Page = ({
   onWordClick,
   onFlip,
   onReview,
+  onVocabCheck,
   onVocab,
   isLoading,
 }: PageProps) => {
@@ -105,7 +116,7 @@ const Page = ({
           </h1>
         )}
         {isLoading && (
-          <div className="mt-6 max-h-[90%] w-full max-w-xs rounded-lg bg-white">
+          <div className="mt-6 max-h-[90%] w-full rounded-lg bg-white">
             <div className="flex animate-pulse ">
               <div className="flex-1 space-y-6 py-1">
                 <div className="h-2 rounded bg-slate-200 "></div>
@@ -144,27 +155,50 @@ const Page = ({
         )}
         {!isLoading && words && !isTranslation && (
           <p className="h-[calc(100%-4rem) relative leading-8">
-            {words.map((word: Word, index: number) => (
-              <>
-                {/* Spacer. Allows word-wrapping */}
-                {index !== 0 && (
-                  <span
-                    className="display-none select-none"
-                    key={`spacer-${index}`}
-                  >
-                    {' '}
-                  </span>
-                )}
-                <Token
-                  onClick={(event) =>
-                    onWordClick(event, word)
-                  }
-                  key={`${word.token}-${index}`}
-                >
-                  {word.token}
-                </Token>
-              </>
-            ))}
+            {words.map((word: Word, index: number) => {
+              const matchingVocab = vocab?.find(
+                (v) =>
+                  characterNum &&
+                  v.characterNum &&
+                  characterNum > v.characterNum &&
+                  v.word.token === word.token,
+              )
+
+              return (
+                <>
+                  {/* Spacer. Allows word-wrapping */}
+                  {index !== 0 && (
+                    <span
+                      className="display-none select-none"
+                      key={`spacer-${index}`}
+                    >
+                      {' '}
+                    </span>
+                  )}
+                  {!matchingVocab && (
+                    <Token
+                      onClick={(event) =>
+                        onWordClick(event, word)
+                      }
+                      key={`${word.token}-${index}`}
+                    >
+                      {word.token}
+                    </Token>
+                  )}
+                  {matchingVocab && (
+                    <Token
+                      className="bg-[rgb(143,231,138)]"
+                      onClick={(event) =>
+                        onVocabCheck(event, word, vocab)
+                      }
+                      key={`${word.token}-${index}`}
+                    >
+                      {word.token}
+                    </Token>
+                  )}
+                </>
+              )
+            })}
           </p>
         )}
       </div>
@@ -172,6 +206,8 @@ const Page = ({
       <Controls
         numVocab={numVocab}
         lang={lang}
+        fromLang={fromLang}
+        toLang={toLang}
         onFlip={onFlip}
         onReview={onReview}
         onVocab={onVocab}

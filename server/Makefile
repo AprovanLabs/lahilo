@@ -8,7 +8,6 @@ start:
 .PHONY: install
 install:
 	pip install spacy
-	pip install spacy
 	poetry install
 
 	(cd src && python3 prepare.py)
@@ -16,3 +15,7 @@ install:
 .PHONY: import
 import:
 	(cd src && python3 import.py)
+
+.PHONY: prepare
+prepare:
+	(cd src && python3 prepare.py)

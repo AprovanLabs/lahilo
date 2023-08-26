@@ -1,14 +1,13 @@
-import logging
 from typing import List, Any, Optional, Tuple
 from collections import OrderedDict
 from pydantic import BaseModel, Field
 from pathlib import Path
-import re
 import pickle
 from functools import lru_cache
 
 from .lemmatizer import Lemmatizer
-from util import clean, is_basic
+from .definition import Definition, WiktionaryDefinition
+from util import clean
 
 
 def ascii_sort_key(s: str):
@@ -17,16 +16,6 @@ def ascii_sort_key(s: str):
         ascii_value += ord(c) / (100**i)
 
     return ascii_value
-
-
-class Definition(BaseModel, allow_population_by_field_name=True):
-    lemma: str
-    word: str
-    words: List[str]
-    definition: str
-    part_of_speech: str = Field(alias="partOfSpeech")
-    more: Optional[str]
-    ie: Optional[str]
 
 
 class LangDict(BaseModel, allow_population_by_field_name=True):
@@ -59,10 +48,7 @@ class Dictionary:
 
     def _load_lang_dict(self):
         try:
-            with open(
-                self._serialize_path(),
-                "rb",
-            ) as f:
+            with open(self._serialize_path(), "rb") as f:
                 return pickle.loads(f.read())
         except Exception:
             return None
@@ -71,77 +57,12 @@ class Dictionary:
         output = self._serialize_path()
         output.parent.mkdir(exist_ok=True, parents=True)
 
-        with open(
-            output,
-            "wb+",
-        ) as f:
+        with open(output, "wb+") as f:
             f.write(pickle.dumps(self.lang_dict))
 
     @property
     def lang_dict(self) -> LangDict:
         return self._lang_dict
-
-    def parse_definition(self, line: str) -> Optional[Definition]:
-        # word or phrase {part_of_speech} [more] :: definition (ie)
-        # word or phrase {part_of_speech} (more) :: definition (ie)
-        pattern = r"(?P<word>[^\{]+)\{(?P<part_of_speech>[^\}]*)\}[^\[\:\(]*(?P<more>[\(\[]*[\[\(][^\]\)]*[\]\)])?[\s\:]*(?P<definition>[^\(]*)\(?(?P<ie>[^\)]*)"
-
-        # Remove additional items between part-of-speach and
-        line = re.sub(r"}[^(]*\(", "} (", line)
-        line = line.replace("::", "|").replace(":", ",").replace("|", "::")
-        matches = re.match(pattern, line)
-
-        try:
-            word = matches.group("word")
-
-            word = clean(word)
-            lemma = word
-
-            # Not a phrase
-            if len(word.split()) == 1:
-                lemma = self._lemmatizer.lemmatize(word)
-
-            if lemma == "":
-                return None
-
-            part_of_speech = matches.group("part_of_speech")
-            more = matches.group("more")
-            definition = matches.group("definition")
-            ie = matches.group("ie")
-
-            if part_of_speech in ["suffix", "prefix", "letter", "symbol"]:
-                return None
-
-            more = None if more is None else more.strip(" []()")
-            definition = None if definition is None else definition.strip()
-            ie = None if ie is None else ie.strip()
-
-            # Remove items in {}, [], or ()
-            cleaned_definition = re.sub("[\{\(\[].*?[\}\)\]]", "", definition)
-
-            words = set(
-                [self._lemmatizer.lemmatize(w) for w in cleaned_definition.split()]
-            )
-
-            if len(words) > 1:
-                words = [w for w in words if not is_basic(w)]
-            else:
-                words = list(words)
-
-            return Definition(
-                lemma=lemma,
-                word=word,
-                part_of_speech=None
-                if part_of_speech is None
-                else part_of_speech.strip(),
-                more=None if more is None else more.strip(),
-                definition=definition,
-                words=words,
-                ie=ie,
-            )
-
-        except Exception as e:
-            logging.info(f"Failed to parse line '{line}': {e}")
 
     def load_lang_dict(self, from_lang: str, to_lang: str):
         """Load language-to-language dictionary file
@@ -164,7 +85,10 @@ class Dictionary:
                 if line[0] == "#":
                     continue
 
-                definition = self.parse_definition(line)
+                definition = WiktionaryDefinition.from_line(
+                    line,
+                    self._lemmatizer,
+                )
 
                 if definition is None:
                     continue
@@ -225,7 +149,4 @@ class DictionaryFactory:
 
     @lru_cache(maxsize=None)
     def get(self, from_lang: str, to_lang: str):
-        return Dictionary(
-            from_lang=from_lang,
-            to_lang=to_lang,
-        )
+        return Dictionary(from_lang=from_lang, to_lang=to_lang)

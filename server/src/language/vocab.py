@@ -2,7 +2,7 @@ from typing import List
 
 from pydantic import BaseModel, Field, Extra
 
-from .dictionary import Definition
+from .definition import Definition
 
 
 class Word(BaseModel):

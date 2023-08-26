@@ -13,18 +13,10 @@ from .document_reader import (
     MappingFile,
 )
 from .document import DocumentParser, Document, get_lang_and_variant_from_lang
-from language import DictionaryFactory
+from language import DictionaryFactory, SUPPORTED_LANGUAGE_PAIRS
 
 
 logging.getLogger().setLevel(logging.INFO)
-
-
-SUPPORTED_LANGUAGE_PAIRS = {
-    "en-us": ["es-ar", "es-es"],
-    "es-ar": ["en-us"],
-    "es-es": ["en-us"],
-    "fr-fr": ["en-us"],
-}
 
 
 class DocumentImportService:

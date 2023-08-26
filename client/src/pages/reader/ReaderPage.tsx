@@ -122,11 +122,20 @@ const Reader = ({
     [onPageNumChange, save],
   )
 
+  const handleVocabCheck = useCallback(
+    (event: any, word: Word, vocab?: Vocab[]) => {
+      console.log('vocab', word, vocab)
+      setVocabEl(event.target)
+      handleDefineVocab(word)
+    },
+    [handleDefineVocab],
+  )
+
   // Turn page on swipe
   useEffect(() => {
     if (
       direction &&
-      Math.abs(direction) > 120 &&
+      Math.abs(direction) > 80 &&
       !isTranslation
     ) {
       handlePageNumChange(Math.sign(direction))
@@ -141,7 +150,7 @@ const Reader = ({
 
   return (
     <>
-      <div className="display-none md:display-block absolute left-1/4 top-1/2 -ml-8 transition ease-in-out hover:-translate-x-2 lg:left-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
+      <div className="display-none sm:display-block absolute left-1/4 top-1/2 -ml-8 transition ease-in-out hover:-translate-x-2 sm:z-50 lg:left-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
         <PageTurner
           onClick={() =>
             !isTranslation && onPageNumChange(-1)
@@ -151,7 +160,7 @@ const Reader = ({
         </PageTurner>
       </div>
 
-      <div className="display-none md:display-block absolute right-1/4 top-1/2 -mr-8 transition ease-in-out hover:translate-x-2 lg:right-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
+      <div className="display-none sm:display-block absolute right-1/4 top-1/2 -mr-8 transition ease-in-out hover:translate-x-2 sm:z-50 lg:right-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
         <PageTurner
           onClick={() =>
             !isTranslation && onPageNumChange(1)
@@ -161,19 +170,22 @@ const Reader = ({
         </PageTurner>
       </div>
 
-      <main className="relative max-h-full w-full max-w-full flex-grow overflow-hidden rounded-xl md:max-h-[45rem] md:max-w-sm">
+      <main className="relative max-h-full w-full max-w-full flex-grow overflow-hidden rounded-xl sm:max-h-[45rem] sm:max-w-sm">
         <Page
           lang={lang}
           isLoading={isDocLoading}
           document={doc}
           words={words}
+          vocab={vocab}
           translation={translation}
           numVocab={vocab?.length ?? 0}
           fromLang={session.fromLang}
           toLang={session.toLang}
           pageNum={pageNum}
+          characterNum={characterNum}
           onPageNumChange={onPageNumChange}
           onWordClick={handleDefine}
+          onVocabCheck={handleVocabCheck}
           onFlip={handleFlip}
           onReview={() => handleReview()}
           onVocab={() => setIsVocabSheetVisible(true)}
@@ -216,7 +228,7 @@ const DemoReader = () => {
   const [demoSession, setDemoSession] = useState<Session>({
     documentId: 'public:demo:don_quixote_volume1',
     characterNum: 1,
-    fromLang: LanguageCode.SpanishArgentina,
+    fromLang: LanguageCode.SpanishSpain,
     toLang: LanguageCode.EnglishUs,
   })
 

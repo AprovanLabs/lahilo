@@ -26,6 +26,8 @@ export const Control = ({
 export type ControlsProps = {
   numVocab: number
   lang: string
+  fromLang: string
+  toLang: string
   onFlip: () => any
   onReview: () => any
   onVocab: () => any
@@ -34,11 +36,14 @@ export type ControlsProps = {
 const Controls = ({
   numVocab,
   lang,
+  fromLang,
+  toLang,
   onFlip,
   onReview,
   onVocab,
 }: ControlsProps) => {
-  const [language, variant] = lang.split('-')
+  const [fromLangId, fromVariant] = fromLang.split('-')
+  const [toLangId, toVariant] = toLang.split('-')
 
   return (
     <div className="grid grid-cols-3 justify-items-center py-4">
@@ -47,8 +52,8 @@ const Controls = ({
         tag={
           <Tag
             style={{
-              backgroundColor: '#bd99fe',
-              color: 'white',
+              backgroundColor: '#8fe78a',
+              color: 'black',
             }}
           >
             {numVocab}
@@ -63,14 +68,38 @@ const Controls = ({
       <Control
         onClick={onFlip}
         tag={
-          <Tag
-            style={{
-              backgroundColor: '#8fe78a',
-              color: 'black',
-            }}
-          >
-            {language} {variant.toLocaleUpperCase()}
-          </Tag>
+          <div>
+            <Tag
+              style={{
+                color: 'white',
+                position: 'absolute',
+                backgroundColor:
+                  toLang === lang ? '#bd99fe' : 'gray',
+                transform:
+                  toLang === lang
+                    ? 'translate(30%, -100%) scale(100%)'
+                    : 'translate(50%, 0%) scale(80%)',
+                transition: 'all 0.2s ease-in-out',
+              }}
+            >
+              {toLangId} {toVariant.toLocaleUpperCase()}
+            </Tag>
+            <Tag
+              style={{
+                color: 'white',
+                position: 'absolute',
+                backgroundColor:
+                  fromLang === lang ? '#bd99fe' : 'gray',
+                transform:
+                  fromLang === lang
+                    ? 'translate(30%, -100%) scale(100%)'
+                    : 'translate(50%, 0%) scale(80%)',
+                transition: 'all 0.2s ease-in-out',
+              }}
+            >
+              {fromLangId} {fromVariant.toLocaleUpperCase()}
+            </Tag>
+          </div>
         }
       >
         ↩

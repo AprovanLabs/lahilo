@@ -193,7 +193,7 @@ class Api(Construct):
             memory_size=1024,
             environment={
                 "DOCUMENT_BUCKET": data_bucket.bucket_name,
-                "LANGUAGE_PAIRS": "es-ar,en-us;en-us,es-ar",
+                "LANGUAGE_PAIRS": "es-es,en-us;en-us,es-es",
             },
             layers=[lxml_lambda_layer, lambda_layer],
         )

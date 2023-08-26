@@ -13,7 +13,7 @@ services:
       - key: PORT
         value: 10000
       - key: LANGUAGE_PAIRS
-        value: es-ar,en-us;en-us,es-ar
+        value: es-es,en-us;en-us,es-es
 
   # Web client
   - type: web
