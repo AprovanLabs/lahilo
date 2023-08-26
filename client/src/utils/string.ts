@@ -5,6 +5,7 @@ export const stripPunctuation = (word: string): string =>
       /(?:[\(\)\-&$#!\[\]{}\"\',«»\.]+(?:\s|$)|(?:^|\s)[\(\)\-&$#!\[\]{}\"\',«»\.¿]+)/g,
       '',
     ).replace('?', '')
+    .replace(/(^-)|(-$)/g, '')
     .trim()
 
 export const clean = (word: string): string =>
