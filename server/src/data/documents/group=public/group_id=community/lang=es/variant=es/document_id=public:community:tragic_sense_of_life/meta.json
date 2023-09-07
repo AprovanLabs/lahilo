@@ -9,6 +9,8 @@
         "url": "https://www.gutenberg.org/ebooks/59852.epub3.images",
         "format": "application/epub+zip",
         "file_name": "document.epub",
+        "subjects": [],
+        "difficulty": 2,
         "to_langs": [
             "en-us"
         ]

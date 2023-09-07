@@ -26,7 +26,9 @@ Language = Union[
 def get_group_and_group_id_from_document_id(
     document_id: str,
 ) -> Tuple[str, str]:
-    group, group_id, *_ = document_id.split(":")
+    group, *rest = document_id.split(":")
+    group_id = ":".join(rest[0:-1])
+
     return group, group_id
 
 
@@ -50,6 +52,8 @@ class DocumentOverview(
     creator: Optional[Any]
     file_name: Optional[str] = Field(alias="fileName")
     url: Optional[str]
+    subjects: List[str] = Field(default_factory=list)
+    difficulty: Optional[Union[Literal[0], Literal[1], Literal[2]]]
 
     class IndexEntry(BaseModel, allow_population_by_field_name=True):
         chapter_num: int = Field(alias="chapterNum")

@@ -1,6 +1,7 @@
 import logging
 import os
 from typing import Optional, List
+from itertools import chain
 
 from fastapi import FastAPI, Query, Request
 from fastapi.responses import RedirectResponse
@@ -18,8 +19,13 @@ from documents import (
     DocumentOverview,
 )
 from session import Session, SessionService
-from aws.lambda_requests import get_cognito_sub_from_request
+from aws.lambda_requests import (
+    get_cognito_sub_from_request,
+    get_cognito_groups_from_request,
+    get_cognito_username_from_request,
+)
 from auth.request_authorizer import RequestAuthorizer
+from group import OrgService
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -51,6 +57,14 @@ session_service = SessionService(
     table_name=os.getenv("SESSION_TABLE"),
 )
 
+org_service = None
+user_pool_id = os.getenv("USER_POOL_ID")
+
+if user_pool_id:
+    org_service = OrgService(
+        boto3.client("cognito-idp"),
+        user_pool_id=user_pool_id,
+    )
 
 logging.info(f"Starting API: {__version__}")
 app = FastAPI(docs_url="/openapi")
@@ -114,12 +128,7 @@ async def get_docs(
     group_id = request.query_params.get("groupId")
 
     if group == "public" and group_id == "demo":
-        return document_service.get_docs(
-            "public",
-            "demo",
-            lang=from_lang,
-            to_lang=to_lang,
-        )
+        return document_service.get_docs("public", "demo", lang=from_lang)
 
     RequestAuthorizer.authorize_document_request(
         request,
@@ -128,40 +137,32 @@ async def get_docs(
     )
 
     if group_id is not None:
-        return document_service.get_docs(
-            group,
-            group_id,
-            lang=from_lang,
-            to_lang=to_lang,
-        )
+        return document_service.get_docs(group, group_id, lang=from_lang)
 
-    public_docs = document_service.get_docs(
-        "public",
-        None,
-        lang=from_lang,
-        to_lang=to_lang,
-    )
+    groups = get_cognito_groups_from_request(request.scope)
+    groups = [("public", None)] + [("orgs", org_id) for org_id in groups]
+
+    group_docs = [
+        document_service.get_docs(group, group_id, lang=from_lang) or []
+        for group, group_id in groups
+    ]
+    group_docs = list(chain.from_iterable([d for d in (group_docs or []) if d]))
 
     user_id = get_cognito_sub_from_request(request.scope)
     if user_id is None:
-        return public_docs
+        return group_docs
 
-    # Get both public and user documents
+    # Get both org and user documents
     try:
-        user_docs = document_service.get_docs(
-            "users",
-            user_id,
-            lang=from_lang,
-            to_lang=to_lang,
-        )
+        user_docs = document_service.get_docs("users", user_id, lang=from_lang)
 
         return [
             *(user_docs or []),
-            *(public_docs or []),
+            *group_docs,
         ]
 
     except Exception:
-        return public_docs
+        return group_docs
 
 
 class DocumentResponse(BaseModel):
@@ -226,6 +227,18 @@ async def get_definitions(
     return [
         d.dict(by_alias=True, by_by_alias=True) for d in definitions if d is not None
     ]
+
+
+@app.get("/users/orgs")
+async def get_user_orgs(request: Request):
+    return org_service.get_orgs_by_username(
+        get_cognito_username_from_request(request.scope)
+    )
+
+
+@app.get("/orgs/{org_id}")
+async def get_org(org_id: str):
+    return org_service.get_org_by_id(org_id)
 
 
 @app.get("/users/sessions/latest")

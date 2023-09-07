@@ -2,7 +2,10 @@ from typing import Optional
 
 from fastapi import Request
 
-from aws.lambda_requests import get_cognito_sub_from_request
+from aws.lambda_requests import (
+    get_cognito_sub_from_request,
+    get_cognito_groups_from_request,
+)
 from documents.document import get_group_and_group_id_from_document_id
 
 
@@ -25,5 +28,13 @@ class RequestAuthorizer:
         if (group is None or group_id is None) and document_id:
             group, group_id, *_ = _parse_document_id(document_id)
 
-        if group and group == "user" and group_id != user_id:
+        if not group or group in ["public"]:
+            return
+
+        if group == "user" and group_id != user_id:
+            raise Exception("Unauthorized")
+
+        if group == "orgs" and group_id not in get_cognito_groups_from_request(
+            request.scope
+        ):
             raise Exception("Unauthorized")

@@ -20,6 +20,7 @@ import { useLatestSession } from './hooks/useSession'
 import useAuth from './hooks/useAuth'
 import * as serviceWorkerRegistration from './serviceWorkerRegistration'
 import './index.css'
+import OrgPage from './pages/orgs/:orgId/OrgPage'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,7 +28,8 @@ const queryClient = new QueryClient({
       staleTime: Infinity,
       refetchOnMount: false,
       refetchOnWindowFocus: false,
-      retry: false,
+      retry: 2,
+      // retry: false,
     },
   },
 })
@@ -82,6 +84,7 @@ const App = () => {
           }
         />
       )}
+      <Route path="/orgs/:orgId" element={<OrgPage />} />
       <Route
         path="*"
         element={<Navigate to={'/explore'} />}

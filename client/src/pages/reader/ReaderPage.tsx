@@ -5,7 +5,10 @@ import React, {
 } from 'react'
 import useSwipe from '../../hooks/useSwipe'
 import useDoc, { Word } from '../../hooks/useDoc'
-import useVocab, { Vocab } from '../../hooks/useVocab'
+import useVocab, {
+  Vocab,
+  defineWord,
+} from '../../hooks/useVocab'
 import useSession, { Session } from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
@@ -13,6 +16,7 @@ import VocabTooltip from '../../components/VocabTooltip'
 import Page from '../../components/Page'
 import useAuth from 'src/hooks/useAuth'
 import { LanguageCode } from 'src/models/language'
+import Spinner from 'src/components/Spinner'
 
 const PageTurner: React.FC<
   JSX.IntrinsicElements['button']
@@ -248,10 +252,29 @@ const ReaderPage = () => {
   const { isLoggedIn } = useAuth()
   const { session, save } = useSession()
 
+  // Warm up definitions Lambda
+  useEffect(() => {
+    if (!session?.fromLang || !session?.toLang) return
+
+    defineWord({
+      fromLang: session?.fromLang,
+      toLang: session?.toLang,
+      word: {
+        token: 'lahilo',
+        clean: 'lahilo',
+      },
+    })
+  }, [session?.fromLang, session?.toLang])
+
   return (
     <SimpleLayout>
       {!session && !isLoggedIn && <DemoReader />}
       {session && <Reader session={session} save={save} />}
+      {!session && isLoggedIn && (
+        <div className="mx-auto w-full">
+          <Spinner />
+        </div>
+      )}
     </SimpleLayout>
   )
 }

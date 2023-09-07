@@ -1,11 +1,13 @@
 from aws_cdk import (
     Duration,
+    Stack,
     aws_apigateway as apigateway,
     aws_lambda as lambda_,
     aws_cognito as cognito,
     aws_s3 as s3,
     aws_ecr as ecr,
     aws_dynamodb as dynamodb,
+    aws_iam as iam,
 )
 from constructs import Construct
 from core.constants import (
@@ -46,14 +48,28 @@ class Api(Construct):
             for http_method in http_methods
         ]
 
-    def _add_private_methods(self, api, lambda_integration, **kwargs):
-        # /user/sessions
+    def _add_private_methods(
+        self,
+        api,
+        session_lambda_integration,
+        **kwargs,
+    ):
         users_resource = api.root.add_resource("users")
+
+        # /user/orgs
+        self._add_methods(
+            users_resource.add_resource("orgs"),
+            session_lambda_integration,
+            ["GET"],
+            **kwargs,
+        )
+
+        # /user/sessions
         sessions_resource = users_resource.add_resource("sessions")
 
         self._add_methods(
             sessions_resource,
-            lambda_integration,
+            session_lambda_integration,
             ["PUT"],
             **kwargs,
         )
@@ -61,7 +77,7 @@ class Api(Construct):
         # /user/sessions/latest
         self._add_methods(
             sessions_resource.add_resource("latest"),
-            lambda_integration,
+            session_lambda_integration,
             ["GET"],
             **kwargs,
         )
@@ -69,15 +85,25 @@ class Api(Construct):
         # /user/sessions/documents/{document_id}
         self._add_methods(
             sessions_resource.add_resource("documents").add_resource("{document_id}"),
-            lambda_integration,
+            session_lambda_integration,
             ["GET", "POST", "PUT"],
+            **kwargs,
+        )
+
+        # /orgs/{org_id}
+        orgs_resource = api.root.add_resource("orgs")
+        self._add_methods(
+            orgs_resource.add_resource("{org_id}"),
+            session_lambda_integration,
+            ["GET"],
             **kwargs,
         )
 
     def _add_public_methods(
         self,
         api,
-        lambda_integration,
+        docs_lambda_integration,
+        definition_lambda_integration,
         **kwargs,
     ):
         docs_resource = api.root.add_resource("docs")
@@ -87,20 +113,20 @@ class Api(Construct):
         # /docs/{document_id}/overview
         self._add_methods(
             docs_resource,
-            lambda_integration,
+            docs_lambda_integration,
             ["GET", "POST"],
             **kwargs,
         )
         self._add_methods(
             doc_resource.add_resource("overview"),
-            lambda_integration,
+            docs_lambda_integration,
             ["GET"],
             **kwargs,
         )
         # /docs/{document_id}/chapters/{chapter_num}
         self._add_methods(
             doc_resource.add_resource("chapters").add_resource("{chapter_num}"),
-            lambda_integration,
+            docs_lambda_integration,
             ["GET"],
             **kwargs,
         )
@@ -110,7 +136,7 @@ class Api(Construct):
         # /healthz
         self._add_methods(
             health_resource,
-            lambda_integration,
+            docs_lambda_integration,
             ["GET"],
             **kwargs,
         )
@@ -120,10 +146,40 @@ class Api(Construct):
         # /definitions/{word}
         self._add_methods(
             definitions_resource.add_resource("{word}"),
-            lambda_integration,
+            definition_lambda_integration,
             ["GET"],
             **kwargs,
         )
+
+    def _create_lambda_function(
+        self,
+        id: str,
+        data_bucket: s3.Bucket,
+        table: dynamodb.Table,
+        repository: ecr.Repository,
+        environment: dict = None,
+        **kwargs,
+    ) -> lambda_.Function:
+        lambda_function = lambda_.DockerImageFunction(
+            self,
+            id,
+            code=lambda_.DockerImageCode.from_ecr(
+                repository=repository, cmd=["app.handler"]
+            ),
+            timeout=Duration.seconds(60),
+            environment={
+                "DOCUMENT_BUCKET": data_bucket.bucket_name,
+                "SESSION_TABLE": table.table_name,
+                **(environment or {}),
+            },
+            **kwargs,
+        )
+        # alias = lambda_function.add_alias("live")
+
+        data_bucket.grant_read_write(lambda_function)
+        table.grant_read_write_data(lambda_function)
+
+        return lambda_function
 
     def __init__(
         self,
@@ -139,33 +195,56 @@ class Api(Construct):
     ):
         super().__init__(scope, id, **kwargs)
 
+        stack = Stack.of(self)
+
         self.authorizer = apigateway.CognitoUserPoolsAuthorizer(
             self,
             "Authorizer",
             cognito_user_pools=[cognito_user_pool],
         )
 
-        lambda_function = lambda_.DockerImageFunction(
+        repository = ecr.Repository.from_repository_name(
             self,
-            "ApiLambda",
-            code=lambda_.DockerImageCode.from_ecr(
-                repository=ecr.Repository.from_repository_name(
-                    self,
-                    "ApiRepository",
-                    repository_name=f"{project_id}-{environment}/app",
-                ),
-                cmd=["app.handler"],
-            ),
-            memory_size=2048,
-            timeout=Duration.seconds(60),
-            environment={
-                "DOCUMENT_BUCKET": data_bucket.bucket_name,
-                "SESSION_TABLE": table.table_name,
-            },
+            "ApiRepository",
+            repository_name=f"{project_id}-{environment}/app",
         )
 
-        data_bucket.grant_read_write(lambda_function)
-        table.grant_read_write_data(lambda_function)
+        # Separate Lambda function for each set of API endpoints
+        docs_lambda_function = self._create_lambda_function(
+            "DocsLambda",
+            data_bucket,
+            table,
+            repository=repository,
+            memory_size=2048,
+        )
+        definition_lambda_function = self._create_lambda_function(
+            "DefinitionLambda",
+            data_bucket,
+            table,
+            repository=repository,
+            reserved_concurrent_executions=1,
+            memory_size=2048,
+        )
+
+        session_lambda_function = self._create_lambda_function(
+            "SessionLambda",
+            data_bucket,
+            table,
+            repository=repository,
+            environment={"USER_POOL_ID": cognito_user_pool.user_pool_id},
+        )
+        session_lambda_function.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "cognito-idp:AdminListGroupsForUser",
+                    "cognito-idp:GetGroup",
+                ],
+                resources=[
+                    f"arn:aws:cognito-idp:{stack.region}:{stack.account}"
+                    f":userpool/{cognito_user_pool.user_pool_id}"
+                ],
+            )
+        )
 
         """
         # Python Lambda
@@ -198,25 +277,38 @@ class Api(Construct):
             layers=[lxml_lambda_layer, lambda_layer],
         )
         """
-        lambda_integration = apigateway.LambdaIntegration(
-            lambda_function,
+        docs_lambda_integration = apigateway.LambdaIntegration(
+            docs_lambda_function,
+            proxy=True,
+        )
+        definition_lambda_integration = apigateway.LambdaIntegration(
+            definition_lambda_function,
+            proxy=True,
+        )
+        session_lambda_integration = apigateway.LambdaIntegration(
+            session_lambda_function,
             proxy=True,
         )
 
         self._add_public_methods(
             api,
-            lambda_integration,
+            docs_lambda_integration=docs_lambda_integration,
+            definition_lambda_integration=definition_lambda_integration,
             authorizer=self.authorizer,
             authorization_type=apigateway.AuthorizationType.COGNITO,
         )
         self._add_private_methods(
             api,
-            lambda_integration,
+            session_lambda_integration=session_lambda_integration,
             authorizer=self.authorizer,
             authorization_type=apigateway.AuthorizationType.COGNITO,
         )
 
-        self._add_public_methods(public_api, lambda_integration)
+        self._add_public_methods(
+            public_api,
+            docs_lambda_integration=docs_lambda_integration,
+            definition_lambda_integration=definition_lambda_integration,
+        )
 
         # Basic rate throttling
         api.add_usage_plan(

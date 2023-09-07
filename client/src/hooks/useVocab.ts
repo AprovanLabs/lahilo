@@ -9,6 +9,29 @@ export type Vocab = {
   definitions?: Definition[]
 }
 
+export const defineWord = async ({
+  word,
+  fromLang,
+  toLang,
+}: {
+  fromLang: string
+  toLang: string
+  word: Word
+}): Promise<Vocab | undefined> => {
+  const definitions = (await get(
+    `definitions/${word.clean}`,
+    { params: { _: '_', fromLang, toLang } },
+  )) as Definition[]
+
+  if (!definitions?.length) return
+
+  return {
+    word,
+    lang: fromLang,
+    definitions,
+  } as Vocab
+}
+
 const useVocab = ({
   vocab,
   setVocab,
@@ -18,19 +41,27 @@ const useVocab = ({
   fromLang: string
   toLang: string
   vocab?: Vocab[]
-  setVocab: ((
-    callback: (v: Vocab[] | undefined) => Vocab[] | undefined
-  ) => void)
+  setVocab: (
+    callback: (
+      v: Vocab[] | undefined,
+    ) => Vocab[] | undefined,
+  ) => void
 }) => {
-  const [vocabWord, setVocabWord] = useState<Vocab | undefined>();
-  const [isLoading, setLoading] = useState(false);
+  const [vocabWord, setVocabWord] = useState<
+    Vocab | undefined
+  >()
+  const [isLoading, setLoading] = useState(false)
 
   const add = useCallback(
     (v: Vocab | undefined) => {
       if (!v) return
 
       setVocab((list) => {
-        if ((list ?? []).find(({ word }) => word?.token === v.word?.token))
+        if (
+          (list ?? []).find(
+            ({ word }) => word?.token === v.word?.token,
+          )
+        )
           return list
         return [...(list ?? []), v]
       })
@@ -51,29 +82,18 @@ const useVocab = ({
 
   const define = useCallback(
     (word: Word) => {
-      const query = async () => {
-        setLoading(true)
-        const definitions = (await get(
-          `definitions/${word.clean}`,
-          { params: { '_': '_', fromLang, toLang } }
-        )) as Definition[]
-        setLoading(false)
-
-        if (!definitions?.length) return
-
-        setVocabWord({
-          word,
-          lang: fromLang,
-          definitions,
-        })
-      }
-
       if (!word) return
 
-      query().catch(() => {
-        setLoading(false)
-        setVocabWord(undefined)
-      })
+      setLoading(true)
+      defineWord({ fromLang, toLang, word })
+        .then((vw) => {
+          setLoading(false)
+          setVocabWord(vw)
+        })
+        .catch(() => {
+          setLoading(false)
+          setVocabWord(undefined)
+        })
     },
     [fromLang, toLang],
   )

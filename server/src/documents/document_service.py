@@ -60,9 +60,10 @@ class DocumentService:
         to_lang: str,
         chapter_num: int,
     ) -> Tuple[str, str]:
-        document = self._document_reader.get(
+        chapter = self._document_reader.get_chapter(
             document_id=document_id,
             lang=from_lang,
+            chapter_num=chapter_num,
         )
 
         try:
@@ -73,17 +74,18 @@ class DocumentService:
                 chapter_num=chapter_num,
             )
 
-            translated_document = self._document_reader.get(
+            translated_chapter = self._document_reader.get_chapter(
                 document_id=document_id,
                 lang=to_lang,
+                chapter_num=translated_chapter_num,
             )
 
             return (
-                document.chapters.get(chapter_num),
-                translated_document.chapters.get(translated_chapter_num),
+                chapter,
+                translated_chapter,
             )
         except Exception:
-            return (document.chapters.get(chapter_num), "")
+            return (chapter, "")
 
     @lru_cache(maxsize=None)
     def _get_chapter_mapping(

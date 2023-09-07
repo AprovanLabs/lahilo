@@ -178,15 +178,9 @@ const Page = ({
                   )}
                   {!matchingVocab && (
                     <Token
-                      onClick={(event) => {
-                        debugger
-                        console.log(
-                          'w',
-                          word,
-                          clean(word.token),
-                        )
+                      onClick={(event) =>
                         onWordClick(event, word)
-                      }}
+                      }
                       key={`${word.token}-${index}`}
                     >
                       {word.token}

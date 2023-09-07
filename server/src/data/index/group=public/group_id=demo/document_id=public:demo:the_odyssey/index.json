@@ -7,7 +7,13 @@
         "url": "https://www.gutenberg.org/ebooks/1727.epub3.images",
         "format": "application/epub+zip",
         "group": "public",
-        "group_id": "demo"
+        "group_id": "demo",
+        "difficulty": 1,
+        "subjects": [
+            "Epic poetry",
+            "Greek",
+            "Mythology"
+        ]
     },
     {
         "id": "public:demo:the_odyssey",
@@ -17,7 +23,13 @@
         "url": "https://www.gutenberg.org/ebooks/58221.epub3.images",
         "format": "application/epub+zip",
         "group": "public",
-        "group_id": "demo"
+        "group_id": "demo",
+        "difficulty": 1,
+        "subjects": [
+            "Epic poetry",
+            "Greek",
+            "Mythology"
+        ]
     },
     {
         "id": "public:demo:the_odyssey",
@@ -27,6 +39,12 @@
         "url": "https://www.gutenberg.org/ebooks/52927.epub3.images",
         "format": "application/epub+zip",
         "group": "public",
-        "group_id": "demo"
+        "group_id": "demo",
+        "difficulty": 1,
+        "subjects": [
+            "Epic poetry",
+            "Greek",
+            "Mythology"
+        ]
     }
 ]

@@ -20,6 +20,8 @@ class DocumentIndex(BaseModel, allow_population_by_field_name=True):
     url: str
     format: Union[Literal["application/epub+zip"], Literal["text/html"]]
     file_name: str = "document.epub"
+    subjects: List[str] = Field(default_factory=list)
+    difficulty: Optional[Union[Literal[0], Literal[1], Literal[2]]]
 
 
 class DocumentIndexFile(PartitionedFile):

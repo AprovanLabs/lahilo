@@ -9,6 +9,8 @@
         "url": "https://www.ebooksread.com/dl2.php?action=output_file&id=14636&ext=epub_gut&f=gut14636&a_id=1728",
         "format": "application/epub+zip",
         "file_name": "document.epub",
+        "subjects": [],
+        "difficulty": 2,
         "to_langs": [
             "es-es"
         ]

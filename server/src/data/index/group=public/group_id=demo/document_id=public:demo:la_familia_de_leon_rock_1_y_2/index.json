@@ -7,7 +7,9 @@
         "url": "https://www.gutenberg.org/ebooks/48752.epub3.images",
         "format": "application/epub+zip",
         "group": "public",
-        "group_id": "demo"
+        "group_id": "demo",
+        "difficulty": 2,
+        "subjects": []
     },
     {
         "id": "public:demo:la_familia_de_leon_rock_1_y_2",
@@ -17,6 +19,8 @@
         "url": "https://www.gutenberg.org/ebooks/48093.epub3.images",
         "format": "application/epub+zip",
         "group": "public",
-        "group_id": "demo"
+        "group_id": "demo",
+        "difficulty": 2,
+        "subjects": []
     }
 ]

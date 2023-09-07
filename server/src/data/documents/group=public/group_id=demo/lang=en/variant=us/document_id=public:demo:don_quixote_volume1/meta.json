@@ -10,6 +10,11 @@
         "group": "public",
         "group_id": "demo",
         "file_name": "document.epub",
-        "format": "application/epub+zip"
+        "format": "application/epub+zip",
+        "difficulty": 2,
+        "subjects": [
+            "Spanish",
+            "Literature"
+        ]
     }
 ]

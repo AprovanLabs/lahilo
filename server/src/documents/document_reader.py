@@ -6,6 +6,7 @@ from typing import ClassVar, Optional
 import json
 import logging
 import urllib.request
+import io
 
 from .document import (
     DocumentParser,
@@ -27,6 +28,18 @@ class DocumentFile(PartitionedFile):
     lang: Optional[str]
     variant: Optional[str]
     document_id: Optional[str]
+
+
+class DocumentExcerptFile(PartitionedFile):
+    file_name: ClassVar[str] = "excerpt.txt"
+
+    group: Optional[str]
+    group_id: Optional[str]
+    lang: Optional[str]
+    variant: Optional[str]
+    document_id: Optional[str]
+    section_type: Optional[str] = "chapter"
+    section_id: Optional[int]
 
 
 class DocumentMetadataFile(PartitionedFile):
@@ -205,7 +218,9 @@ class AwsDocumentReader(DocumentReader):
             local_file_path = f"{root_dir}/document.epub"
 
             lang_, variant = get_lang_and_variant_from_lang(lang)
-            group, group_id = get_group_and_group_id_from_document_id(document_id)
+            group, group_id = get_group_and_group_id_from_document_id(
+                document_id,
+            )
 
             s3_path = (
                 self.s3_prefix
@@ -224,6 +239,36 @@ class AwsDocumentReader(DocumentReader):
                 local_file_path,
                 lang=lang,
             )
+
+    def get_chapter(
+        self,
+        *,
+        document_id: str,
+        lang: str,
+        chapter_num: int,
+    ) -> Optional[str]:
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
+
+        s3_key = (
+            self.s3_prefix
+            + DocumentExcerptFile(
+                lang=lang_,
+                variant=variant,
+                group=group,
+                group_id=group_id,
+                document_id=document_id,
+                section_id=str(chapter_num),
+            ).path()
+        )
+
+        try:
+            buf = io.BytesIO()
+            self.bucket.download_fileobj(Key=s3_key, Fileobj=buf)
+            return buf.getvalue().decode("utf-8")
+        except Exception as e:
+            raise Exception(f"{s3_key}: {e}")
+            return None
 
     def get_meta(
         self,
@@ -302,15 +347,22 @@ class AwsDocumentReader(DocumentReader):
             ).path()
         )
 
-        docs = (
-            wr.s3.read_json(s3_path).replace([np.nan], [None]).to_dict(orient="records")
-        )
+        try:
+            docs = (
+                wr.s3.read_json(s3_path)
+                .replace([np.nan], [None])
+                .to_dict(orient="records")
+            )
 
-        if docs is None:
-            return docs
+            if docs is None:
+                return docs
 
-        return [
-            doc
-            for doc in docs
-            if doc.get("lang") == lang and to_lang in doc.get("to_langs", [])
-        ]
+            return [
+                doc
+                for doc in docs
+                if doc.get("lang") == lang
+                and (to_lang is None or to_lang in doc.get("to_langs", []))
+            ]
+        except Exception as e:
+            logging.error(f"Error reading {s3_path}: {e}")
+            return []

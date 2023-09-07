@@ -9,6 +9,7 @@ from .document_import_reader import DocumentIndex
 from .document_reader import (
     DocumentReader,
     DocumentFile,
+    DocumentExcerptFile,
     DocumentMetadataFile,
     MappingFile,
 )
@@ -63,6 +64,31 @@ class DocumentImportService:
             to_lang,
             dictionary=dictionary,
         ).match(doc1, doc2)
+
+    def _write_sections(
+        self,
+        document_id: str,
+        document: Document,
+        doc_index: DocumentIndex,
+    ):
+        lang_, variant = get_lang_and_variant_from_lang(document.lang)
+
+        for chapter_num, chapter in document.chapters.items():
+            path = (
+                self.documents_dir
+                + DocumentExcerptFile(
+                    group=doc_index.group,
+                    group_id=doc_index.group_id,
+                    lang=lang_,
+                    variant=variant,
+                    document_id=document_id,
+                    section_id=str(chapter_num),
+                ).path()
+            )
+
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w") as f:
+                f.write(chapter)
 
     def _write_meta(
         self,
@@ -153,7 +179,9 @@ class DocumentImportService:
             di
             for di in document_indices
             if self.document_reader.download(
-                di.url, document_id=document_id, lang=di.lang
+                di.url,
+                document_id=document_id,
+                lang=di.lang,
             )
         ]
 
@@ -162,6 +190,9 @@ class DocumentImportService:
 
         documents = self._read_all(document_id, document_indices)
         languages = set([doc_index.lang for _, doc_index in documents])
+
+        for document, doc_index in documents:
+            self._write_sections(document_id, document, doc_index)
 
         for (doc1, doc1_index), (doc2, doc2_index) in itertools.combinations(
             documents,

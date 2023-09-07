@@ -23,6 +23,8 @@ lang=<lang_id>
     └── document_id=<document_id>
         ├── document.epub
         ├── meta.json
+        ├── section_type=chapter
+        │   └── section_id=<section_id>
         └── to_lang=<lang_id>
             └── to_variant=<variant_id>
                 └── to_lang_meta.json

@@ -10,7 +10,7 @@ const Tag: React.FC<
 }: React.PropsWithChildren<any>) => (
   <span
     className={cn(
-      'font-bold" mx-auto w-fit select-none whitespace-nowrap rounded-full bg-slate-500 px-2 text-center text-[10px]',
+      'relative mx-auto w-fit select-none whitespace-nowrap rounded-full bg-slate-500 px-2 text-center text-[10px]',
       className,
     )}
     {...props}
