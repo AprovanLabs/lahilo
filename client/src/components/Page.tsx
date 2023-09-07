@@ -3,7 +3,6 @@ import { Document, Word } from '../hooks/useDoc'
 import Controls from './Controls'
 import Token from './Token'
 import { Vocab } from 'src/hooks/useVocab'
-import { clean } from 'src/utils/string'
 
 type PageProps = {
   document?: Document

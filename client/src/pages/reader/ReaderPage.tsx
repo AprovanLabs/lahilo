@@ -9,7 +9,10 @@ import useVocab, {
   Vocab,
   defineWord,
 } from '../../hooks/useVocab'
-import useSession, { Session } from '../../hooks/useSession'
+import useSession, {
+  Session,
+  useLatestSession,
+} from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
 import VocabTooltip from '../../components/VocabTooltip'
@@ -17,16 +20,8 @@ import Page from '../../components/Page'
 import useAuth from 'src/hooks/useAuth'
 import { LanguageCode } from 'src/models/language'
 import Spinner from 'src/components/Spinner'
-
-const PageTurner: React.FC<
-  JSX.IntrinsicElements['button']
-> = ({ children, ...props }) => (
-  <button type="submit" {...props}>
-    <span className="select-none text-3xl text-black">
-      {children}
-    </span>
-  </button>
-)
+import PageTurner from 'src/components/PageTurner'
+import { useNavigate } from 'react-router-dom'
 
 const Reader = ({
   session,
@@ -267,11 +262,11 @@ const ReaderPage = () => {
   }, [session?.fromLang, session?.toLang])
 
   return (
-    <SimpleLayout>
+    <SimpleLayout simple>
       {!session && !isLoggedIn && <DemoReader />}
       {session && <Reader session={session} save={save} />}
       {!session && isLoggedIn && (
-        <div className="mx-auto w-full">
+        <div className="mx-auto block flex w-full max-w-sm justify-center">
           <Spinner />
         </div>
       )}

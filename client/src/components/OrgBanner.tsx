@@ -23,7 +23,7 @@ const OrgBanner = ({
       <img
         alt={name}
         src={imageUrl}
-        className="mb-4 h-16 w-16 rounded-sm"
+        className="mb-8 h-16 w-16 rounded-sm"
         style={{
           backgroundColor: secondaryColor ?? 'black',
         }}

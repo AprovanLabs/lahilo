@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { LanguageCode } from 'src/models/language'
 import { cn } from 'src/utils'
 import type { DocumentMetadata } from 'src/hooks/useDocs'
@@ -8,13 +8,18 @@ const Docs: React.FC<{
   docs: DocumentMetadata[]
   fromLang: LanguageCode
   toLang: LanguageCode
-}> = ({ docs, fromLang, toLang }) => {
+  onNavigate?: (path: string) => void
+}> = ({ docs, fromLang, toLang, onNavigate }) => {
+  const navigate = useNavigate()
+
   // Move documents with both languages to top
   const sortedDocs = docs?.sort(
     ({ toLangs: tl1 }, { toLangs: tl2 }) =>
       +(tl2 ?? []).includes(toLang) -
       +(tl1 ?? []).includes(toLang),
   )
+
+  const handleNavigate = onNavigate ?? navigate
 
   return (
     <>
@@ -36,9 +41,13 @@ const Docs: React.FC<{
             toLangs?.includes(toLang)
 
           return (
-            <Link
+            <div
               key={`${id}-${lang}-${index}`}
-              to={`/reader/${id}?fromLang=${fromLang}&toLang=${toLang}&documentId=${id}`}
+              onClick={() =>
+                handleNavigate(
+                  `/reader/${id}?fromLang=${fromLang}&toLang=${toLang}&documentId=${id}`,
+                )
+              }
             >
               <div className="relative mb-4 block rounded border-b-2 bg-slate-50 px-4 pb-4 pt-4 transition-all ease-in-out hover:bg-slate-200">
                 <h3>{title}</h3>
@@ -63,7 +72,7 @@ const Docs: React.FC<{
                   </Tag>
                 </div>
               </div>
-            </Link>
+            </div>
           )
         },
       )}

@@ -92,10 +92,19 @@ class Api(Construct):
 
         # /orgs/{org_id}
         orgs_resource = api.root.add_resource("orgs")
+        org_resource = orgs_resource.add_resource("{org_id}")
         self._add_methods(
-            orgs_resource.add_resource("{org_id}"),
+            org_resource,
             session_lambda_integration,
             ["GET"],
+            **kwargs,
+        )
+
+        # /orgs/{org_id}/sign-up
+        self._add_methods(
+            org_resource.add_resource("sign-up"),
+            session_lambda_integration,
+            ["POST"],
             **kwargs,
         )
 

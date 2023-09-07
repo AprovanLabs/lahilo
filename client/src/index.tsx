@@ -21,6 +21,9 @@ import useAuth from './hooks/useAuth'
 import * as serviceWorkerRegistration from './serviceWorkerRegistration'
 import './index.css'
 import OrgPage from './pages/orgs/:orgId/OrgPage'
+import OrgSignUpPage from './pages/orgs/:orgId/signUp'
+import ReaderTutorial from './pages/tutorials/reader/ReaderTutorial'
+import InstallAppTutorial from './pages/tutorials/installApp/InstallAppTutorial'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -73,7 +76,9 @@ const App = () => {
         path="/reader/:documentId"
         element={<ReaderPage />}
       />
+
       <Route path="/explore" element={<ExplorePage />} />
+
       {latestSession?.documentId && (
         <Route
           path="*"
@@ -84,7 +89,22 @@ const App = () => {
           }
         />
       )}
-      <Route path="/orgs/:orgId" element={<OrgPage />} />
+
+      <Route path="/orgs/:orgId">
+        <Route index element={<OrgPage />} />
+        <Route
+          path="sign-up/:code"
+          element={<OrgSignUpPage />}
+        />
+      </Route>
+
+      <Route path="/tutorials">
+        <Route path="reader" element={<ReaderTutorial />} />
+        <Route
+          path="install-app"
+          element={<InstallAppTutorial />}
+        />
+      </Route>
       <Route
         path="*"
         element={<Navigate to={'/explore'} />}

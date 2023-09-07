@@ -27,18 +27,18 @@ export type Session = {
 export const useLatestSession = ({
   fromLang,
   toLang,
-}: { fromLang?: string, toLang?: string } | undefined = {}) => {
-  const {
-    data: latestSession,
-    isLoading,
-  } = useQuery<Session>(['session', 'latest'], () =>
-    get(`users/sessions/latest`, {
-      params: {
-        fromLang,
-        toLang
-      },
-    }),
-  )
+}:
+  | { fromLang?: string; toLang?: string }
+  | undefined = {}) => {
+  const { data: latestSession, isLoading } =
+    useQuery<Session>(['session', 'latest'], () =>
+      get(`users/sessions/latest`, {
+        params: {
+          fromLang,
+          toLang,
+        },
+      }),
+    )
 
   return {
     latestSession,
@@ -98,7 +98,7 @@ const useSession = () => {
           },
         },
       ).then((r) => {
-        if (r) return r;
+        if (r) return r
         return {
           documentId: searchParamSession?.documentId,
           fromLang,
@@ -114,11 +114,13 @@ const useSession = () => {
         !!toLang,
     },
   )
-  const [session, setSession] = useState<Session | undefined>();
+  const [session, setSession] = useState<
+    Session | undefined
+  >()
 
   useEffect(() => {
-    if (isLoading) return;
-    setSession(savedDocumentSession);
+    if (isLoading) return
+    setSession(savedDocumentSession)
   }, [isLoading, setSession, savedDocumentSession])
 
   const { mutate: updateSession } = useMutation(
@@ -136,7 +138,7 @@ const useSession = () => {
               word.token,
               word.clean,
               characterNum,
-            ])
+            ]),
         },
         {
           params: {
@@ -149,18 +151,17 @@ const useSession = () => {
 
   const save = useCallback(
     (s: Partial<Session>) => {
-      if (isLoading || isDemo)
-        return
+      if (isLoading || isDemo) return
 
       setSession((currSession: Session | undefined) => {
         const newSession = {
           ...(currSession ?? {}),
           ...(s ?? {}),
-        } as unknown as Session;
+        } as unknown as Session
 
         updateSession(newSession)
 
-        return newSession;
+        return newSession
       })
     },
     [isDemo, isLoading, updateSession],

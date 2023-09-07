@@ -61,10 +61,6 @@ class DocumentImportService:
 
     def write_all_sections(self):
         for document_id, document_indices in self.document_import_reader.get_all():
-            print(document_id)
-            if document_id != "public:demo:don_quixote_volume1":
-                continue
-
             documents = self._read_all(document_id, document_indices)
             for document, doc_index in documents:
                 self._write_sections(document_id, document, doc_index)

@@ -8,6 +8,7 @@ export type Org = {
   primaryColor?: string
   secondaryColor?: string
   logoUrl?: string
+  code?: string
 }
 
 const useOrg = (

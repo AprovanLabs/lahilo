@@ -10,7 +10,7 @@ import LanguageSelectBar from 'src/components/LanguageSelectBar'
 import useOrgs from 'src/hooks/useOrgs'
 import OrgBanner from 'src/components/OrgBanner'
 import { Org } from 'src/hooks/useOrg'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 const DemoDisclaimer = () => (
   <section className="align-center relative m-4 flex justify-center gap-4 rounded-sm bg-yellow-200 p-4">
@@ -40,9 +40,13 @@ const DemoDisclaimer = () => (
 )
 
 const ExplorePage = () => {
-  const { latestSession } = useLatestSession()
+  const {
+    latestSession,
+    isLoading: isLatestSessionLoading,
+  } = useLatestSession()
+  const navigate = useNavigate()
   const { isLoggedIn } = useAuth()
-  const { orgs } = useOrgs()
+  const { orgs, isLoading: isOrgsLoading } = useOrgs()
 
   const [fromLang, setFromLang] = useState<LanguageCode>(
     LanguageCode.SpanishSpain,
@@ -63,15 +67,19 @@ const ExplorePage = () => {
     ...(!isLoggedIn ? { groupId: 'demo' } : {}),
   })
 
+  const hasLatestSession = isLatestSessionLoading
+    ? true
+    : !!latestSession
+
   return (
     <SimpleLayout className="justify-start">
-      {isLoading && (
-        <div className="min-h-4 mx-auto block">
+      {(isLoading || isOrgsLoading) && (
+        <div className="min-h-4 mx-auto mb-4 block">
           <Spinner />
         </div>
       )}
 
-      {orgs && (
+      {!isLoading && orgs && (
         <div className="mb-4 flex w-full max-w-sm flex-col gap-2">
           {orgs.map((org: Org) => (
             <Link
@@ -103,6 +111,15 @@ const ExplorePage = () => {
               docs={docs}
               fromLang={fromLang}
               toLang={toLang}
+              onNavigate={(p: string) =>
+                isLoggedIn && !hasLatestSession
+                  ? navigate(
+                      `/tutorials/reader?returnTo=${encodeURIComponent(
+                        p,
+                      )}`,
+                    )
+                  : navigate(p)
+              }
             />
           )}
           {!isLoading && !isLoggedIn && <DemoDisclaimer />}

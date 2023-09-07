@@ -241,6 +241,15 @@ async def get_org(org_id: str):
     return org_service.get_org_by_id(org_id)
 
 
+@app.post("/orgs/{org_id}/sign-up")
+async def sign_up_user_for_org(request: Request):
+    return org_service.sign_up_user(
+        request.path_params.get("org_id"),
+        sub=get_cognito_sub_from_request(request.scope),
+        code=request.query_params.get("code"),
+    )
+
+
 @app.get("/users/sessions/latest")
 async def get_latest_session(request: Request):
     session = session_service.get_latest_session(

@@ -1,14 +1,45 @@
 import { useLatestSession } from 'src/hooks/useSession'
 import SimpleLayout from '../../../layouts/SimpleLayout'
 import Docs from 'src/components/Docs'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { LanguageCode } from 'src/models/language'
 import useDocs from 'src/hooks/useDocs'
 import Spinner from 'src/components/Spinner'
 import LanguageSelectBar from 'src/components/LanguageSelectBar'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import useOrg from 'src/hooks/useOrg'
 import OrgBanner from 'src/components/OrgBanner'
+import { Clipboard, ClipboardCheck } from 'lucide-react'
+
+const Copyable = ({
+  text,
+  value,
+}: {
+  text: string
+  value: string
+}) => {
+  const [isCopied, setIsCopied] = useState<boolean>(false)
+
+  const copy = useCallback(() => {
+    navigator.clipboard.writeText(value)
+    setIsCopied(true)
+
+    setTimeout(() => {
+      setIsCopied(false)
+    }, 1000)
+  }, [value])
+
+  return (
+    <div
+      className="hover:cursor flex select-none items-center gap-2 overflow-hidden rounded-sm p-2 text-sm transition-all ease-in-out hover:cursor-pointer hover:bg-slate-200"
+      onClick={copy}
+    >
+      <p className="flex items-center">{text}</p>
+      {isCopied && <ClipboardCheck fontSize={0.5} />}
+      {!isCopied && <Clipboard fontSize={0.5} />}
+    </div>
+  )
+}
 
 const OrgPage = () => {
   let { orgId } = useParams()
@@ -37,24 +68,28 @@ const OrgPage = () => {
   })
 
   return (
-    <SimpleLayout className="justify-start">
-      {isLoading && (
-        <div className="min-h-4 mx-auto block">
+    <SimpleLayout
+      className="justify-start"
+      footer={
+        !isLoading &&
+        org?.code && (
+          <Copyable
+            text="Sign Up Link"
+            value={`${window.location.origin}/orgs/${org.id}/sign-up/${org.code}`}
+          />
+        )
+      }
+    >
+      {(isLoading || isOrgLoading) && (
+        <div className="min-h-4 mx-auto mb-4 block">
           <Spinner />
         </div>
       )}
 
-      {!isLoading && (
-        <section className="w-full max-w-sm">
-          {!isOrgLoading && org && <OrgBanner {...org} />}
-          {docs && (
-            <Docs
-              docs={docs}
-              fromLang={fromLang}
-              toLang={toLang}
-            />
-          )}
-        </section>
+      {!isLoading && !isOrgLoading && org && (
+        <div className="mb-4 w-full max-w-sm">
+          <OrgBanner {...org} />
+        </div>
       )}
 
       {!isLoading && (
@@ -66,6 +101,18 @@ const OrgPage = () => {
             setToLang={setToLang}
           />
         </div>
+      )}
+
+      {!isLoading && (
+        <section className="w-full max-w-sm">
+          {docs && (
+            <Docs
+              docs={docs}
+              fromLang={fromLang}
+              toLang={toLang}
+            />
+          )}
+        </section>
       )}
     </SimpleLayout>
   )
