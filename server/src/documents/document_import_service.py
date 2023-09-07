@@ -48,6 +48,27 @@ class DocumentImportService:
                 document_indices=document_indices,
             )
 
+    def import_doc(self, document_id: str, **kwargs):
+        document_indices = self.document_import_reader.get_index(
+            document_id=document_id
+        )
+
+        self._import_document(
+            document_id,
+            document_indices=document_indices,
+            **kwargs,
+        )
+
+    def write_all_sections(self):
+        for document_id, document_indices in self.document_import_reader.get_all():
+            print(document_id)
+            if document_id != "public:demo:don_quixote_volume1":
+                continue
+
+            documents = self._read_all(document_id, document_indices)
+            for document, doc_index in documents:
+                self._write_sections(document_id, document, doc_index)
+
     def get_mapping(
         self,
         doc1: Document,
@@ -174,14 +195,19 @@ class DocumentImportService:
         self,
         document_id: str,
         document_indices: List[DocumentIndex],
+        download: bool = True,
     ):
         document_indices = [
             di
             for di in document_indices
-            if self.document_reader.download(
-                di.url,
-                document_id=document_id,
-                lang=di.lang,
+            if not download
+            or (
+                di.url is not None
+                and self.document_reader.download(
+                    di.url,
+                    document_id=document_id,
+                    lang=di.lang,
+                )
             )
         ]
 

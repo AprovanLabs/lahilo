@@ -113,32 +113,35 @@ class LocalDocumentReader(DocumentReader):
 
     def download(self, url: str, *, document_id: str, lang: str) -> bool:
         """Download document from url and save to local file system"""
-        lang_, variant = get_lang_and_variant_from_lang(lang)
-        group, group_id = get_group_and_group_id_from_document_id(document_id)
+        try:
+            lang_, variant = get_lang_and_variant_from_lang(lang)
+            group, group_id = get_group_and_group_id_from_document_id(document_id)
 
-        local_path = (
-            self.document_dir
-            / DocumentFile(
-                lang=lang_,
-                variant=variant,
-                group=group,
-                group_id=group_id,
-                document_id=document_id,
-            ).path()
-        )
+            local_path = (
+                self.document_dir
+                / DocumentFile(
+                    lang=lang_,
+                    variant=variant,
+                    group=group,
+                    group_id=group_id,
+                    document_id=document_id,
+                ).path()
+            )
 
-        if local_path.exists():
-            logging.debug("Document already exists at %s", local_path)
+            if local_path.exists():
+                logging.debug("Document already exists at %s", local_path)
+                return False
+
+            logging.info("Downloading document from %s to %s", url, local_path)
+
+            os.makedirs(local_path.parent, exist_ok=True)
+            with urllib.request.urlopen(url) as u, open(local_path, "wb") as f:
+                s = u.read()
+                f.write(s)
+
+                return True
+        except Exception:
             return False
-
-        logging.info("Downloading document from %s to %s", url, local_path)
-
-        os.makedirs(local_path.parent, exist_ok=True)
-        with urllib.request.urlopen(url) as u, open(local_path, "wb") as f:
-            s = u.read()
-            f.write(s)
-
-            return True
 
     @lru_cache(maxsize=20)
     def read(self, *, document_id: str, lang: str) -> str:

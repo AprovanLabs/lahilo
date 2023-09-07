@@ -15,3 +15,4 @@ if __name__ == "__main__":
     )
 
     document_import_service.import_all()
+    # document_import_service.write_all_sections()
