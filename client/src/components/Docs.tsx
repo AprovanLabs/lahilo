@@ -55,23 +55,21 @@ const Docs: React.FC<{
                 <div className="absolute right-2 mt-2 flex gap-2">
                   <Tag className="black bg-slate-300">
                     {group}{' '}
-                    {group === 'users'
+                    {group === 'users' || group === 'orgs'
                       ? ''
                       : ' / ' + groupId}
                   </Tag>
-                  {group !== 'orgs' && (
-                    <Tag
-                      className={cn(
-                        'text-black',
-                        !isToLangAvailable
-                          ? 'bg-slate-200 text-slate-400'
-                          : 'bg-[#8fe78a]',
-                      )}
-                    >
-                      {toLangId}{' '}
-                      {toVariant.toLocaleUpperCase()}
-                    </Tag>
-                  )}
+                  <Tag
+                    className={cn(
+                      'text-black',
+                      !isToLangAvailable
+                        ? 'bg-slate-200 text-slate-400'
+                        : 'bg-[#8fe78a]',
+                    )}
+                  >
+                    {toLangId}{' '}
+                    {toVariant.toLocaleUpperCase()}
+                  </Tag>
                 </div>
               </div>
             </div>

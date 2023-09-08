@@ -94,7 +94,7 @@ const ExplorePage = () => {
       )}
 
       {!isLoading && (
-        <div className="mb-4 flex w-full max-w-sm justify-center">
+        <div className="mb-12 flex w-full max-w-sm justify-center">
           <LanguageSelectBar
             fromLang={fromLang}
             toLang={toLang}

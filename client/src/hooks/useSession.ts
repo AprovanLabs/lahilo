@@ -41,9 +41,9 @@ export const useLatestSession = ({
             toLang,
           },
         }),
-      {
-        enabled: !isAuthLoading && isLoggedIn,
-      },
+      // {
+      //   enabled: !isAuthLoading && isLoggedIn,
+      // },
     )
 
   return {

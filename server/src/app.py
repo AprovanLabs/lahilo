@@ -280,6 +280,7 @@ async def get_session(
         return session
 
     ds = dictionary_factory.get(from_lang, to_lang)
+
     vocab = [
         v
         if not isinstance(v, tuple)

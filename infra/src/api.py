@@ -240,6 +240,7 @@ class Api(Construct):
             data_bucket,
             table,
             repository=repository,
+            memory_size=2048,
             environment={"USER_POOL_ID": cognito_user_pool.user_pool_id},
         )
         session_lambda_function.add_to_role_policy(
