@@ -30,14 +30,20 @@ export const useLatestSession = ({
 }:
   | { fromLang?: string; toLang?: string }
   | undefined = {}) => {
+  const { isLoggedIn, isLoading: isAuthLoading } = useAuth()
   const { data: latestSession, isLoading } =
-    useQuery<Session>(['session', 'latest'], () =>
-      get(`users/sessions/latest`, {
-        params: {
-          fromLang,
-          toLang,
-        },
-      }),
+    useQuery<Session>(
+      ['session', 'latest'],
+      () =>
+        get(`users/sessions/latest`, {
+          params: {
+            fromLang,
+            toLang,
+          },
+        }),
+      {
+        enabled: !isAuthLoading && isLoggedIn,
+      },
     )
 
   return {

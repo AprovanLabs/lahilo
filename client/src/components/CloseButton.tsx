@@ -7,7 +7,7 @@ const CloseButton: React.FC<
   ...props
 }) => (
   <div
-    className={`flex h-8 cursor-pointer select-none items-center justify-center gap-2 rounded-md text-sm transition ease-in-out hover:translate-y-1 hover:bg-slate-300 ${
+    className={`flex h-8 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm transition ease-in-out hover:translate-y-1 hover:bg-slate-300 ${
       disabled && 'pointer-events-none opacity-50'
     } ${children ? 'px-2' : 'w-8'} ${className}`}
     {...props}

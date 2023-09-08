@@ -59,17 +59,19 @@ const Docs: React.FC<{
                       ? ''
                       : ' / ' + groupId}
                   </Tag>
-                  <Tag
-                    className={cn(
-                      'text-black',
-                      !isToLangAvailable
-                        ? 'bg-slate-200 text-slate-400'
-                        : 'bg-[#8fe78a]',
-                    )}
-                  >
-                    {toLangId}{' '}
-                    {toVariant.toLocaleUpperCase()}
-                  </Tag>
+                  {group !== 'orgs' && (
+                    <Tag
+                      className={cn(
+                        'text-black',
+                        !isToLangAvailable
+                          ? 'bg-slate-200 text-slate-400'
+                          : 'bg-[#8fe78a]',
+                      )}
+                    >
+                      {toLangId}{' '}
+                      {toVariant.toLocaleUpperCase()}
+                    </Tag>
+                  )}
                 </div>
               </div>
             </div>

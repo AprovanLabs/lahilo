@@ -70,7 +70,7 @@ const SimpleLayout: React.FC<
                 window.location.pathname,
               )}`}
             >
-              Install as App
+              Install as an App
             </Link>
           </div>
 

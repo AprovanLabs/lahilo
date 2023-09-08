@@ -247,6 +247,7 @@ class Api(Construct):
                 actions=[
                     "cognito-idp:AdminListGroupsForUser",
                     "cognito-idp:GetGroup",
+                    "cognito-idp:AdminAddUserToGroup",
                 ],
                 resources=[
                     f"arn:aws:cognito-idp:{stack.region}:{stack.account}"

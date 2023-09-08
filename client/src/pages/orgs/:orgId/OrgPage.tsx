@@ -74,7 +74,7 @@ const OrgPage = () => {
         !isLoading &&
         org?.code && (
           <Copyable
-            text="Sign Up Link"
+            text="Sign-up Link"
             value={`${window.location.origin}/orgs/${org.id}/sign-up/${org.code}`}
           />
         )
