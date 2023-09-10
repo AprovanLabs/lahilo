@@ -24,7 +24,7 @@ type PageProps = {
     vocab?: Vocab[],
   ) => any
   onFlip: () => any
-  onReview: () => any
+  onOptions: () => any
   onVocab: () => any
 }
 
@@ -42,7 +42,7 @@ const Page = ({
   onPageNumChange,
   onWordClick,
   onFlip,
-  onReview,
+  onOptions,
   onVocabCheck,
   onVocab,
   isLoading,
@@ -209,8 +209,9 @@ const Page = ({
         fromLang={fromLang}
         toLang={toLang}
         onFlip={onFlip}
-        onReview={onReview}
+        onOptions={onOptions}
         onVocab={onVocab}
+        flipDisabled={!translation}
       />
     </div>
   )

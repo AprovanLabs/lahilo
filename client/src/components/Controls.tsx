@@ -1,19 +1,30 @@
 import React from 'react'
 
 import Tag from './Tag'
+import { MenuIcon, Undo2Icon } from 'lucide-react'
+import { cn } from 'src/utils'
 
 export type ControlProps = {
   tag?: React.ReactNode
   onClick?: () => any
+  disabled?: boolean
 }
 
 export const Control = ({
   tag,
   children,
+  className,
   onClick = () => {},
-}: React.PropsWithChildren<ControlProps>) => (
+  disabled = false,
+}: React.PropsWithChildren<ControlProps> &
+  JSX.IntrinsicElements['div']) => (
   <div
-    className="relative flex h-24 w-20 cursor-pointer flex-col justify-center rounded-md bg-white px-2 py-4 transition ease-in-out hover:bg-slate-300 hover:opacity-80"
+    className={cn(
+      `relative flex h-24 w-20 cursor-pointer flex-col justify-center rounded-md bg-white px-2 py-4 transition ease-in-out hover:bg-slate-300 hover:opacity-80`,
+      disabled &&
+        'pointer-events-none cursor-not-allowed opacity-50',
+      className,
+    )}
     onClick={onClick}
   >
     <div className="flex h-full select-none justify-center text-3xl">
@@ -29,8 +40,9 @@ export type ControlsProps = {
   fromLang: string
   toLang: string
   onFlip: () => any
-  onReview: () => any
+  onOptions: () => any
   onVocab: () => any
+  flipDisabled?: boolean
 }
 
 const Controls = ({
@@ -39,8 +51,9 @@ const Controls = ({
   fromLang,
   toLang,
   onFlip,
-  onReview,
+  onOptions,
   onVocab,
+  flipDisabled = false,
 }: ControlsProps) => {
   const [fromLangId, fromVariant] = fromLang.split('-')
   const [toLangId, toVariant] = toLang.split('-')
@@ -62,11 +75,15 @@ const Controls = ({
       >
         Aa
       </Control>
-      <div></div>
       {/* Additional settings? Review page? Progress? */}
-      {/* <Control onClick={onReview}>✓</Control> */}
+      <Control onClick={onOptions}>
+        <div className="mb-8 flex items-center">
+          <MenuIcon />
+        </div>
+      </Control>
       <Control
         onClick={onFlip}
+        disabled={flipDisabled}
         tag={
           <div>
             <Tag
@@ -102,7 +119,7 @@ const Controls = ({
           </div>
         }
       >
-        ↩
+        <Undo2Icon />
       </Control>
     </div>
   )

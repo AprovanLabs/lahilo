@@ -9,17 +9,17 @@ const useOrgs = (): {
 } => {
   const { isLoggedIn, isLoading: isAuthLoading } = useAuth()
 
-  const { data: orgs, isLoading } = useQuery<Org[]>(
+  const { data: orgs, isFetching } = useQuery<Org[]>(
     ['users/orgs'],
     () => get(`users/orgs`),
-    // {
-    //   enabled: !isAuthLoading && isLoggedIn,
-    // },
+    {
+      enabled: !isAuthLoading && isLoggedIn,
+    },
   )
 
   return {
     orgs,
-    isLoading,
+    isLoading: isFetching,
   }
 }
 

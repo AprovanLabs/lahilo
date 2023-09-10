@@ -1,18 +1,11 @@
-import React, {
-  useCallback,
-  useEffect,
-  useState,
-} from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import useSwipe from '../../hooks/useSwipe'
-import useDoc, { Word } from '../../hooks/useDoc'
+import useDoc, { Document, Word } from '../../hooks/useDoc'
 import useVocab, {
   Vocab,
   defineWord,
 } from '../../hooks/useVocab'
-import useSession, {
-  Session,
-  useLatestSession,
-} from '../../hooks/useSession'
+import useSession, { Session } from '../../hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import VocabSheet from '../../components/VocabSheet'
 import VocabTooltip from '../../components/VocabTooltip'
@@ -21,7 +14,62 @@ import useAuth from 'src/hooks/useAuth'
 import { LanguageCode } from 'src/models/language'
 import Spinner from 'src/components/Spinner'
 import PageTurner from 'src/components/PageTurner'
-import { useNavigate } from 'react-router-dom'
+import Modal from 'src/components/Modal'
+import useOrg, {
+  getGroupAndGroupIdFromDocumentId,
+} from 'src/hooks/useOrg'
+import OrgBanner from 'src/components/OrgBanner'
+import { Tabs, TabsContent } from 'src/components/ui/Tabs'
+
+const Options = ({
+  doc,
+  onChapterNumChange,
+}: {
+  doc: Document
+  onChapterNumChange: (chapterNum: number) => void
+}) => {
+  const [group, groupId] = doc.id
+    ? getGroupAndGroupIdFromDocumentId(doc.id)
+    : [undefined, undefined]
+  const { org } = useOrg(
+    group === 'orgs' ? groupId : undefined,
+  )
+
+  return (
+    <div>
+      {org && (
+        <div className="-mb-2 -translate-y-8">
+          <OrgBanner {...org} />
+          <div className="absolute top-0 right-0 h-8 w-8 rounded-bl-md bg-white" />
+        </div>
+      )}
+      <Tabs defaultValue="chapters">
+        {/* <TabsList>
+          <TabsTrigger value="chapters">
+            Chapters
+          </TabsTrigger>
+        </TabsList> */}
+        <TabsContent value="chapters">
+          <div className="flex flex-col space-y-4">
+            {doc.index.map(({ title, chapterNum }) => (
+              <button
+                // className="text-left"
+                key={chapterNum}
+                onClick={() =>
+                  onChapterNumChange(chapterNum)
+                }
+              >
+                <span className="border-b border-b-transparent py-2 text-left transition-all ease-in-out hover:border-b-black">
+                  {title ?? `Chapter ${chapterNum}`}
+                </span>
+              </button>
+            ))}
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  )
+}
 
 const Reader = ({
   session,
@@ -43,11 +91,14 @@ const Reader = ({
   >()
   const [isVocabSheetVisible, setIsVocabSheetVisible] =
     useState(false)
+  const [isOptionsVisible, setIsOptionsVisible] =
+    useState(false)
 
   const {
     doc,
     pageNum,
     onPageNumChange,
+    onChapterNumChange,
     words,
     translation,
     isLoading: isDocLoading,
@@ -97,15 +148,29 @@ const Reader = ({
     [handleDefineVocab],
   )
 
+  const handleChapterNumChange = useCallback(
+    (chapterNum: number) => {
+      onChapterNumChange(chapterNum)
+      setIsOptionsVisible(false)
+      setIsVocabSheetVisible(false)
+    },
+    [onChapterNumChange],
+  )
+
   const handleFlip = useCallback(() => {
     if (lang === session.fromLang) {
       setLang(session.toLang)
+      closeVocab()
       return
     }
     setLang(session.fromLang)
-  }, [setLang, lang, session.fromLang, session.toLang])
-
-  const handleReview = useCallback(() => {}, [])
+  }, [
+    setLang,
+    closeVocab,
+    lang,
+    session.fromLang,
+    session.toLang,
+  ])
 
   const handlePageNumChange = useCallback(
     (delta: number) => {
@@ -186,8 +251,11 @@ const Reader = ({
           onWordClick={handleDefine}
           onVocabCheck={handleVocabCheck}
           onFlip={handleFlip}
-          onReview={() => handleReview()}
-          onVocab={() => setIsVocabSheetVisible(true)}
+          onOptions={() => setIsOptionsVisible(true)}
+          onVocab={() => {
+            setIsVocabSheetVisible(true)
+            closeVocab()
+          }}
         />
       </main>
 
@@ -208,6 +276,20 @@ const Reader = ({
           )
         }
       />
+
+      {isOptionsVisible && (
+        <Modal
+          visible={isOptionsVisible}
+          onClose={() => setIsOptionsVisible(false)}
+        >
+          {doc && (
+            <Options
+              doc={doc}
+              onChapterNumChange={handleChapterNumChange}
+            />
+          )}
+        </Modal>
+      )}
 
       {vocab && (
         <VocabSheet
@@ -266,7 +348,7 @@ const ReaderPage = () => {
       {!session && !isLoggedIn && <DemoReader />}
       {session && <Reader session={session} save={save} />}
       {!session && isLoggedIn && (
-        <div className="mx-auto block flex w-full max-w-sm justify-center">
+        <div className="mx-auto flex w-full max-w-sm justify-center">
           <Spinner />
         </div>
       )}

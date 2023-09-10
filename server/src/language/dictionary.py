@@ -10,6 +10,13 @@ from .definition import Definition, WiktionaryDefinition
 from util import clean
 
 
+SUPPORTED_LANGUAGE_PAIRS = {
+    "en-us": ["es-es"],
+    "es-es": ["en-us"],
+    "fr-fr": ["en-us"],
+}
+
+
 def ascii_sort_key(s: str):
     ascii_value = 0
     for i, c in enumerate(s):
@@ -149,4 +156,9 @@ class DictionaryFactory:
 
     @lru_cache(maxsize=None)
     def get(self, from_lang: str, to_lang: str):
+        if to_lang not in SUPPORTED_LANGUAGE_PAIRS.get(from_lang, []):
+            raise Exception(
+                f"Language pair {from_lang} -> {to_lang} not supported",
+            )
+
         return Dictionary(from_lang=from_lang, to_lang=to_lang)

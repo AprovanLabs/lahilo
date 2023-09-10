@@ -100,7 +100,7 @@ client-lahilo:
 
 	aws cloudfront create-invalidation \
 		--distribution-id ${CLOUDFRONT_ID} \
-		--paths "/index.html"
+		--paths "/index.html" &> /dev/null
 
 .PHONY: client
 client: client-lahilo

@@ -1,14 +1,14 @@
-from .dictionary import LangDict, Dictionary, DictionaryFactory
+from .dictionary import (
+    LangDict,
+    Dictionary,
+    DictionaryFactory,
+    SUPPORTED_LANGUAGE_PAIRS,
+)
 from .definition import Definition
 from .glossary_comparator import GlossaryComparator
 from .lemmatizer import Lemmatizer
 from .vocab import Vocab, Word
 
-SUPPORTED_LANGUAGE_PAIRS = {
-    "en-us": ["es-es"],
-    "es-es": ["en-us"],
-    "fr-fr": ["en-us"],
-}
 SPACY_LANGUAGE_PACKS = [
     "es_core_news_sm",
     "en_core_web_sm",

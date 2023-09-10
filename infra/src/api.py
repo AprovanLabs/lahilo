@@ -52,6 +52,7 @@ class Api(Construct):
         self,
         api,
         session_lambda_integration,
+        docs_lambda_integration,
         **kwargs,
     ):
         users_resource = api.root.add_resource("users")
@@ -83,10 +84,20 @@ class Api(Construct):
         )
 
         # /user/sessions/documents/{document_id}
+        sessions_docs_resource = sessions_resource.add_resource(
+            "documents"
+        ).add_resource("{document_id}")
+
         self._add_methods(
-            sessions_resource.add_resource("documents").add_resource("{document_id}"),
+            sessions_docs_resource,
             session_lambda_integration,
-            ["GET", "POST", "PUT"],
+            ["POST", "PUT"],
+            **kwargs,
+        )
+        self._add_methods(
+            sessions_docs_resource,
+            docs_lambda_integration,
+            ["GET"],
             **kwargs,
         )
 
@@ -240,7 +251,6 @@ class Api(Construct):
             data_bucket,
             table,
             repository=repository,
-            memory_size=2048,
             environment={"USER_POOL_ID": cognito_user_pool.user_pool_id},
         )
         session_lambda_function.add_to_role_policy(
@@ -311,6 +321,7 @@ class Api(Construct):
         self._add_private_methods(
             api,
             session_lambda_integration=session_lambda_integration,
+            docs_lambda_integration=docs_lambda_integration,
             authorizer=self.authorizer,
             authorization_type=apigateway.AuthorizationType.COGNITO,
         )

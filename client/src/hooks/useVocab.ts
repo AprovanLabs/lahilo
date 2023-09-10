@@ -63,7 +63,7 @@ const useVocab = ({
           )
         )
           return list
-        return [...(list ?? []), v]
+        return [v, ...(list ?? [])]
       })
     },
     [setVocab],

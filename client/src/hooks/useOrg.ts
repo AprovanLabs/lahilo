@@ -11,12 +11,27 @@ export type Org = {
   code?: string
 }
 
+export const getGroupAndGroupIdFromDocumentId = (
+  documentId: string,
+) => {
+  const [group] = documentId.split(':')
+  const groupId = documentId
+    .split(':')
+    .slice(1, -1)
+    .join(':')
+
+  return [group, groupId]
+}
+
 const useOrg = (
-  orgId: string,
+  orgId?: string,
 ): { org?: Org; isLoading: boolean } => {
   const { data: org, isLoading } = useQuery<Org>(
     ['org', orgId],
     () => get(`orgs/${orgId}`),
+    {
+      enabled: !!orgId,
+    },
   )
 
   return {

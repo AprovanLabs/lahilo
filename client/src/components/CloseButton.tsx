@@ -1,3 +1,5 @@
+import { XIcon } from 'lucide-react'
+
 const CloseButton: React.FC<
   JSX.IntrinsicElements['div'] & { disabled?: boolean }
 > = ({
@@ -12,7 +14,9 @@ const CloseButton: React.FC<
     } ${children ? 'px-2' : 'w-8'} ${className}`}
     {...props}
   >
-    <span>✖</span>
+    <span>
+      <XIcon />
+    </span>
     {children}
   </div>
 )

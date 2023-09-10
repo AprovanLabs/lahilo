@@ -269,32 +269,40 @@ async def get_session(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> Session:
+    logging.info("Here!")
     session = session_service.get_session(
         get_cognito_sub_from_request(request.scope),
         document_id,
         from_lang=from_lang,
         to_lang=to_lang,
     )
+    logging.info("Here 2!")
 
     if session is None:
         return session
+    logging.info(f"Here 4! {from_lang} -> {to_lang}")
 
-    ds = dictionary_factory.get(from_lang, to_lang)
+    vocab = []
+    try:
+        ds = dictionary_factory.get(from_lang, to_lang)
+        logging.info("Here 5!")
 
-    vocab = [
-        v
-        if not isinstance(v, tuple)
-        else Vocab(
-            lang=to_lang,
-            word=Word(
-                token=v[0],
-                clean=v[1],
-            ),
-            character_num=v[2],
-            definitions=ds.translate(v[1]) or [],
-        )
-        for v in session.vocab
-    ]
+        vocab = [
+            v
+            if not isinstance(v, tuple)
+            else Vocab(
+                lang=to_lang,
+                word=Word(
+                    token=v[0],
+                    clean=v[1],
+                ),
+                character_num=v[2],
+                definitions=ds.translate(v[1]) or [],
+            )
+            for v in session.vocab
+        ]
+    except Exception:
+        pass
 
     return {
         **session.dict(by_alias=True, exclude={"vocab"}),
