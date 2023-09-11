@@ -80,7 +80,7 @@ const ExplorePage = () => {
       )}
 
       {!isLoading && orgs && (
-        <div className="mb-4 flex w-full max-w-sm flex-col gap-2">
+        <div className="mb-8 flex w-full max-w-sm flex-col gap-2">
           {orgs.map((org: Org) => (
             <Link
               key={org.id}

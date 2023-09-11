@@ -152,7 +152,7 @@ const Page = ({
           <p
             className={`absolute top-20 left-0 flex h-[calc(100%-4rem)] w-full flex-col gap-4 overflow-y-auto leading-[2rem] ${
               isTranslation
-                ? 'opacity-[0.6]'
+                ? 'select-none opacity-[0.6]'
                 : 'pointer-events-none opacity-0'
             }`}
           >

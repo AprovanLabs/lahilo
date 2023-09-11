@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Vocab } from '../hooks/useVocab'
 import DefinitionText from './DefinitionText'
 import CloseButton from 'src/components/CloseButton'
+import { PlusIcon } from 'lucide-react'
 
 type VocabTooltipProps = {
   track?: HTMLElement | undefined
@@ -82,7 +83,7 @@ const VocabTooltip = ({
             'pointer-events-none opacity-50'
           }`}
         >
-          +
+          <PlusIcon />
         </div>
       </div>
 

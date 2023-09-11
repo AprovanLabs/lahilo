@@ -81,7 +81,7 @@ const Controls = ({
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          stroke-width="1.5"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
@@ -140,7 +140,7 @@ const Controls = ({
               transform:
                 toLang === lang
                   ? 'translate(-50%, 25%) scale(100%)'
-                  : 'translate(-30%, 125%) scale(80%)',
+                  : 'translate(-20%, 125%) scale(80%)',
               transition: 'all 0.2s ease-in-out',
             }}
           >
@@ -155,7 +155,7 @@ const Controls = ({
               transform:
                 fromLang === lang
                   ? 'translate(-50%, 25%) scale(100%)'
-                  : 'translate(-30%, 125%) scale(80%)',
+                  : 'translate(-20%, 125%) scale(80%)',
               transition: 'all 0.2s ease-in-out',
             }}
           >

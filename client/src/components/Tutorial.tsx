@@ -13,6 +13,7 @@ import CloseButton from './CloseButton'
 import useSwipe from 'src/hooks/useSwipe'
 import Button from './Button'
 import { cn } from 'src/utils'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 const Tutorial = ({
   tutorialId,
@@ -80,13 +81,13 @@ const Tutorial = ({
       <div className="absolute top-16 left-1/2 z-[1000] mt-2 flex -translate-x-1/2 items-center gap-4 overflow-hidden rounded-full bg-white py-2 px-5 shadow-md">
         <div
           className={cn(
-            `display-block sm:display-none z-50 -translate-y-[0.5px] scale-75 text-sm transition ease-in-out hover:-translate-x-2 sm:z-0`,
+            `display-block sm:display-none z-50 translate-y-[0.175rem] text-sm transition ease-in-out hover:-translate-x-2 sm:z-0`,
             pageNum === 1 &&
               'pointer-events-none opacity-50',
           )}
         >
           <PageTurner onClick={() => onPageNumChange(-1)}>
-            ←
+            <ArrowLeft />
           </PageTurner>
         </div>
 
@@ -104,20 +105,20 @@ const Tutorial = ({
 
         <div
           className={cn(
-            `display-block sm:display-none z-50 -translate-y-[0.5px] scale-75 text-sm transition ease-in-out hover:translate-x-2 sm:z-0`,
+            `display-block sm:display-none z-50 translate-y-[0.175rem] text-sm transition ease-in-out hover:translate-x-2 sm:z-0`,
             pageNum === numPages &&
               'pointer-events-none opacity-50',
           )}
         >
           <PageTurner onClick={() => onPageNumChange(1)}>
-            →
+            <ArrowRight />
           </PageTurner>
         </div>
       </div>
 
       <main className="relative max-h-full w-full max-w-full flex-grow  rounded-xl sm:max-w-sm">
         <div className="relative mx-auto mt-24 flex h-full max-h-[70vh] w-full max-w-xs  flex-col justify-between overflow-hidden rounded-[3rem] border-8 border-black bg-white pt-8">
-          <div className="absolute left-1/2 top-0 h-6 w-1/3 -translate-x-1/2 rounded-b-xl bg-black">
+          <div className="absolute left-1/2 top-0 z-[100] h-6 w-1/3 -translate-x-1/2 rounded-b-xl bg-black">
             <div className="absolute right-4 bottom-2 h-3 w-3  rounded-full bg-white" />
           </div>
 
