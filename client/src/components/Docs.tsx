@@ -53,12 +53,12 @@ const Docs: React.FC<{
                 <h3>{title}</h3>
                 <p className="text-slate-500">{author}</p>
                 <div className="absolute right-2 mt-2 flex gap-2">
-                  <Tag className="black bg-slate-300">
-                    {group}{' '}
-                    {group === 'users' || group === 'orgs'
-                      ? ''
-                      : ' / ' + groupId}
-                  </Tag>
+                  {group !== 'orgs' &&
+                    group !== 'users' && (
+                      <Tag className="black bg-slate-300">
+                        {group + ' / ' + groupId}
+                      </Tag>
+                    )}
                   <Tag
                     className={cn(
                       'text-black',
