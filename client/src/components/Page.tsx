@@ -3,6 +3,7 @@ import { Document, Word } from '../hooks/useDoc'
 import Controls from './Controls'
 import Token from './Token'
 import { Vocab } from 'src/hooks/useVocab'
+import Tag from './Tag'
 
 type PageProps = {
   document?: Document
@@ -130,13 +131,29 @@ const Page = ({
           </div>
         )}
         {translation && (
-          <div className="absolute top-20 z-30 h-4 w-full bg-gradient-to-b from-white to-transparent"></div>
+          <div className="absolute top-20 z-30 h-4 w-full bg-gradient-to-b from-white to-transparent">
+            {isTranslation && (
+              <Tag
+                style={{
+                  color: 'black',
+                  position: 'absolute',
+                  backgroundColor: 'rgb(143, 231, 138)',
+                  transition: 'all 0.2s ease-in-out',
+                  left: '50%',
+                  transform: 'translate(-50%, -1.5rem)',
+                }}
+              >
+                <p>Translation View</p>
+              </Tag>
+            )}
+          </div>
         )}
         {translation && (
           <p
             className={`absolute top-20 left-0 flex h-[calc(100%-4rem)] w-full flex-col gap-4 overflow-y-auto leading-[2rem] ${
-              !isTranslation &&
-              'pointer-events-none opacity-0'
+              isTranslation
+                ? 'opacity-[0.6]'
+                : 'pointer-events-none opacity-0'
             }`}
           >
             {translation

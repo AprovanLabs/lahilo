@@ -2,13 +2,13 @@ import Tutorial from 'src/components/Tutorial'
 import SimpleLayout from 'src/layouts/SimpleLayout'
 
 const DESCRIPTIONS = [
-  'The reading view shows the current page of the book in the target language. Swipe left or right to change the page. Tap the page number to jump to a specific page.',
-  'The bottom right button switches between translations',
-  'The original langauge view is a scrollable section that shows the current chanpter in your native language',
-  'Tap on a word in the target language view to see its definition',
+  'The reading view shows the current page of the book in the target language. To change the page, swipe left or right. Tap the page number to jump to a specific page.',
+  'To switch between translations, use the bottom right button.',
+  'The original langauge view is a scrollable section that shows the current chapter in your native language.\nUse this view to help you understand the target language view.',
+  'To see the definition of a word, tap on a word while in the original language view',
   "If the word's definition is found, you can add it to your vocab bank by clicking the +",
   'Words in your vocab bank are highlighted.\nTry to remember the definition when you next see the word in text! Use context clues or your native language view to help',
-  'At any time, click the vocab button in the bottom left to see all the words you have added',
+  'At any time, view all the words you have added by clicking the vocab button in the bottom left',
   'You can clear out any words you have added by clicking the x',
 ]
 

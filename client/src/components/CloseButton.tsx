@@ -1,4 +1,5 @@
 import { XIcon } from 'lucide-react'
+import Button from './Button'
 
 const CloseButton: React.FC<
   JSX.IntrinsicElements['div'] & { disabled?: boolean }
@@ -8,16 +9,15 @@ const CloseButton: React.FC<
   className = '',
   ...props
 }) => (
-  <div
-    className={`flex h-8 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm transition ease-in-out hover:translate-y-1 hover:bg-slate-300 ${
-      disabled && 'pointer-events-none opacity-50'
-    } ${children ? 'px-2' : 'w-8'} ${className}`}
+  <Button
+    className={className}
+    disabled={disabled}
     {...props}
   >
     <span>
       <XIcon />
     </span>
     {children}
-  </div>
+  </Button>
 )
 export default CloseButton

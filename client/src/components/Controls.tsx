@@ -1,7 +1,7 @@
 import React from 'react'
 
 import Tag from './Tag'
-import { MenuIcon, Undo2Icon } from 'lucide-react'
+import { MenuIcon } from 'lucide-react'
 import { cn } from 'src/utils'
 
 export type ControlProps = {
@@ -73,53 +73,96 @@ const Controls = ({
           </Tag>
         }
       >
-        Aa
+        <svg
+          className="mt-[0.6rem] scale-[1.3]"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4" />
+          <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+          <path d="M15 8h-5" />
+          <path d="M15 12h-5" />
+        </svg>
       </Control>
       {/* Additional settings? Review page? Progress? */}
       <Control onClick={onOptions}>
-        <div className="mb-8 flex items-center">
+        <div className="scale[1.2] mb-6 flex items-center">
           <MenuIcon />
         </div>
       </Control>
-      <Control
-        onClick={onFlip}
-        disabled={flipDisabled}
-        tag={
-          <div>
-            <Tag
-              style={{
-                color: 'white',
-                position: 'absolute',
-                backgroundColor:
-                  toLang === lang ? '#bd99fe' : 'gray',
-                transform:
-                  toLang === lang
-                    ? 'translate(30%, -100%) scale(100%)'
-                    : 'translate(50%, 0%) scale(80%)',
-                transition: 'all 0.2s ease-in-out',
-              }}
-            >
-              {toLangId} {toVariant.toLocaleUpperCase()}
-            </Tag>
-            <Tag
-              style={{
-                color: 'white',
-                position: 'absolute',
-                backgroundColor:
-                  fromLang === lang ? '#bd99fe' : 'gray',
-                transform:
-                  fromLang === lang
-                    ? 'translate(30%, -100%) scale(100%)'
-                    : 'translate(50%, 0%) scale(80%)',
-                transition: 'all 0.2s ease-in-out',
-              }}
-            >
-              {fromLangId} {fromVariant.toLocaleUpperCase()}
-            </Tag>
-          </div>
-        }
-      >
-        <Undo2Icon />
+      <Control onClick={onFlip} disabled={flipDisabled}>
+        <div className="text-sm">
+          <svg
+            className="absolute right-[-6%] top-[24%] scale-[0.6]"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="10 15 15 20 20 15" />
+            <path d="M4 4h7a4 4 0 0 1 4 4v12" />
+          </svg>{' '}
+          <svg
+            className="absolute left-[11%] bottom-[36%] scale-[0.6]"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 10 20 15 15 20" />
+            <path d="M4 4v7a4 4 0 0 0 4 4h12" />
+          </svg>
+          <Tag
+            style={{
+              color: toLang === lang ? 'black' : 'white',
+              position: 'absolute',
+              backgroundColor:
+                toLang === lang
+                  ? 'rgb(143, 231, 138)'
+                  : 'gray',
+              transform:
+                toLang === lang
+                  ? 'translate(-50%, 25%) scale(100%)'
+                  : 'translate(-30%, 125%) scale(80%)',
+              transition: 'all 0.2s ease-in-out',
+            }}
+          >
+            {toLangId} {toVariant.toLocaleUpperCase()}
+          </Tag>
+          <Tag
+            style={{
+              color: 'white',
+              position: 'absolute',
+              backgroundColor:
+                fromLang === lang ? '#bd99fe' : 'gray',
+              transform:
+                fromLang === lang
+                  ? 'translate(-50%, 25%) scale(100%)'
+                  : 'translate(-30%, 125%) scale(80%)',
+              transition: 'all 0.2s ease-in-out',
+            }}
+          >
+            {fromLangId} {fromVariant.toLocaleUpperCase()}
+          </Tag>
+        </div>
+        {/* <WrapTextIcon /> */}
       </Control>
     </div>
   )
