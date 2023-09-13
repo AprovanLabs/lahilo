@@ -5,7 +5,7 @@ import logging
 from pydantic import BaseModel, Field
 
 from .lemmatizer import Lemmatizer
-from util import clean, is_basic
+from lahilo.util import clean, is_basic
 
 
 class Definition(BaseModel, allow_population_by_field_name=True):

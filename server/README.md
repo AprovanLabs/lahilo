@@ -12,7 +12,7 @@ poetry install
 ```
 
 ```sh
-(cd src && uvicorn app:app --reload)
+(cd lahilo && uvicorn app:app --reload)
 ```
 
 https://dumps.wikimedia.org/enwiktionary/20220920/

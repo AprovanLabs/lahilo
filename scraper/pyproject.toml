@@ -9,3 +9,4 @@ packages = [{include = "src"}]
 
 [tool.poetry.dependencies]
 python = ">=3.7.2"
+requests = "^2.22.0"

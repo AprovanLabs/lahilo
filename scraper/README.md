@@ -74,6 +74,12 @@ curl 'https://gutendex.com/books/28281/'
 ]
 ```
 
+### Internet Archive API
+
+```sh
+python src/internet_archive_scraper.py
+```
+
 ## Others
 
 https://gutendex.com/
@@ -87,3 +93,25 @@ https://www.gutenberg.org/ebooks/67092
 https://www.elejandria.com/libro/descargar/don-quijote-de-la-mancha/cervantes-miguel/77/1135
 
 https://www.ebooksread.com/dl2.shtml?id=14636&ext=epub_gut&f=gut14636
+
+https://onlinebooks.library.upenn.edu/webbin/book/search?author=&amode=words&title=Do%C3%B1a+Perfecta&tmode=words&c=x
+
+https://archive.org/advancedsearch.php?q=collection%3A%22texts%22
+
+```md
+year:[1000 TO 1900] AND language:Spanish AND licenseurl:["http://creativecommons.org/a" TO "http://creativecommons.org/z"]
+```
+
+```
+curl 'https://archive.org/advancedsearch.php?q=date%3A%5B1000+TO+1900%5D+AND+language%3ASpanish&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=external-identifier&fl%5B%5D=format&fl%5B%5D=identifier&fl%5B%5D=language&fl%5B%5D=licenseurl&fl%5B%5D=mediatype&fl%5B%5D=name&fl%5B%5D=rights&fl%5B%5D=source&fl%5B%5D=subject&fl%5B%5D=title&fl%5B%5D=year&sort%5B%5D=downloads+desc&sort%5B%5D=&sort%5B%5D=&rows=19&page=1&output=json'
+```
+
+https://en.wikibooks.org/wiki/Main_Page
+
+https://pypi.org/project/Gutenberg/
+
+https://opendata.stackexchange.com/questions/1457/a-dataset-for-google-books
+
+https://bluesyemre.com/2019/01/06/25-sites-with-free-public-domain-books-to-download-freeebooks/
+
+https://www.europeana.eu/en/collections/topic/6-book?page=1&qf=TYPE%3A%22TEXT%22&qf=LANGUAGE%3A%22es%22&reusability=open

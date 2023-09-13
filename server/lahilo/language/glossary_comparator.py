@@ -1,7 +1,8 @@
 import re
 from functools import lru_cache
 
-from util.string import clean
+from lahilo.util.string import clean
+
 from .similarity import context_diff_similarity
 from .dictionary import Dictionary
 

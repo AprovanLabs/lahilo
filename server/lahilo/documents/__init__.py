@@ -5,6 +5,7 @@ from .document_reader import (
     LocalDocumentReader,
     AwsDocumentReader,
 )
+from .document_import_reader import DocumentIndex
 
 __all__ = [
     "Document",
@@ -14,4 +15,5 @@ __all__ = [
     "DocumentReader",
     "LocalDocumentReader",
     "AwsDocumentReader",
+    "DocumentIndex",
 ]

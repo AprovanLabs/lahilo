@@ -5,9 +5,10 @@ from pathlib import Path
 import pickle
 from functools import lru_cache
 
+from lahilo.util import clean
+
 from .lemmatizer import Lemmatizer
 from .definition import Definition, WiktionaryDefinition
-from util import clean
 
 
 SUPPORTED_LANGUAGE_PAIRS = {

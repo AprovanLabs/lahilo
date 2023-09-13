@@ -9,7 +9,7 @@ COPY server/poetry.lock ${LAMBDA_TASK_ROOT}/poetry.lock
 RUN poetry config virtualenvs.create false
 RUN cd ${LAMBDA_TASK_ROOT} && poetry install
 
-COPY server/src ${LAMBDA_TASK_ROOT}
+COPY server/lahilo ${LAMBDA_TASK_ROOT}
 
 # Setup language packs
 RUN python3 ${LAMBDA_TASK_ROOT}/prepare.py --skip-dictionaries

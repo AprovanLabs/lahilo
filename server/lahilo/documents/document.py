@@ -11,8 +11,9 @@ import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field, Extra
-from language import Dictionary, Lemmatizer, GlossaryComparator
-from language.similarity import map_consecutive_similarity
+
+from lahilo.language import Dictionary, Lemmatizer, GlossaryComparator
+from lahilo.language.similarity import map_consecutive_similarity
 
 
 Language = Union[

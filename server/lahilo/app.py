@@ -201,12 +201,16 @@ async def get_definition(
     word: str,
     request: Request,
 ) -> str:
-    dictionary = dictionary_factory.get(
-        from_lang=request.query_params.get("fromLang"),
-        to_lang=request.query_params.get("toLang"),
-    )
+    try:
+        dictionary = dictionary_factory.get(
+            from_lang=request.query_params.get("fromLang"),
+            to_lang=request.query_params.get("toLang"),
+        )
 
-    return dictionary.translate(word)
+        return dictionary.translate(word)
+    except Exception as e:
+        logging.error(e)
+        raise e
 
 
 GetDefinitionsRequest = List[str]
@@ -269,23 +273,19 @@ async def get_session(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> Session:
-    logging.info("Here!")
     session = session_service.get_session(
         get_cognito_sub_from_request(request.scope),
         document_id,
         from_lang=from_lang,
         to_lang=to_lang,
     )
-    logging.info("Here 2!")
 
     if session is None:
         return session
-    logging.info(f"Here 4! {from_lang} -> {to_lang}")
 
     vocab = []
     try:
         ds = dictionary_factory.get(from_lang, to_lang)
-        logging.info("Here 5!")
 
         vocab = [
             v

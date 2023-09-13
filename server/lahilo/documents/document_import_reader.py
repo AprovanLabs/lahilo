@@ -17,9 +17,10 @@ class DocumentIndex(BaseModel, allow_population_by_field_name=True):
     author: str
     group: str
     group_id: str = Field(alias="groupId")
+    description: Optional[str] = None
     url: Optional[str]
     format: Union[Literal["application/epub+zip"], Literal["text/html"]]
-    file_name: str = "document.epub"
+    file_name: str = Field(alias="fileName", default="document.epub")
     subjects: List[str] = Field(default_factory=list)
     difficulty: Optional[Union[Literal[0], Literal[1], Literal[2]]]
 

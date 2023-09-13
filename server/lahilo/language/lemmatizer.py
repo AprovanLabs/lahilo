@@ -1,7 +1,6 @@
 from functools import lru_cache
-import spacy
 
-from util import clean
+from lahilo.util import clean
 
 
 LANG_CORPUS_MAP = {
@@ -26,5 +25,7 @@ class Lemmatizer:
 
     @classmethod
     def nlp(cls, base_lang: str):
+        import spacy
+
         lang_model = LANG_CORPUS_MAP.get(base_lang, base_lang)
         return spacy.load(lang_model, disable=["parser", "ner"])
