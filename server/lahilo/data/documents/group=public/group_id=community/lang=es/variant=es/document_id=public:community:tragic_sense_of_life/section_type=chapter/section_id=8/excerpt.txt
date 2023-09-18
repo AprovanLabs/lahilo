@@ -1,8 +1,12 @@
 EN EL FONDO DEL ABISMO
 Parce unicae spes
     totius orbis.
+Parce unicae spes
+    totius orbis.
 Tertullianus,
     Adversus Mercionem, 5.
+Tertullianus
+Adversus Mercionem
 Ni, pues, el anhelo vital de inmortalidad humana halla confirmación
 racional, ni tampoco la razón nos da aliciente y consuelo de vida y
 verdadera finalidad a ésta. Mas he aquí que en el fondo del abismo se
@@ -35,6 +39,9 @@ Initium sapientiae timor Domini, se
 dijo, queriendo acaso decir timor mortis,
 o tal vez timor vitae, que es lo mismo.
 Siempre resulta que el principio de la sabiduría es un temor.
+Initium sapientiae timor Domini
+timor mortis
+timor vitae
 Y este escepticismo salvador de que ahora voy a hablaros, ¿puede
 decirse que sea la duda? Es la duda, sí, pero es mucho más que la duda.
 La duda es con frecuencia una cosa muy fría, muy poco vitalizadora,
@@ -65,6 +72,9 @@ que se hubiese instruído desde su infancia, gobernándose en todo según
 las opiniones más moderadas. Vamos, sí, una religión provisional, y
 hasta un Dios provisional. Y escogía las opiniones más moderadas, por
 ser «las más cómodas para la práctica». Pero más vale no seguir.
+brouillones
+une morale de
+provision
 Esta duda cartesiana, metódica o teórica, esta duda filosófica de
 estufa, no es la duda, no es el escepticismo, no es la incertidumbre
 de que aquí os hablo, ¡no! Esta otra duda es una duda de pasión, es
@@ -125,6 +135,8 @@ que el pensar y el ser son una misma cosa, se piensa, pensando en su
 vida, que ese ser que es idéntico al pensar, no es precisamente ser
 hombre.» (Afsluttende uvidenskabelig
 Efterskrift, cap. 3.)
+Afsluttende uvidenskabelig
+Efterskrift
 ¡Qué intensa pasión, es decir, qué verdad encierra esta amarga
 invectiva contra Hegel, prototipo del racionalista, que nos quita la
 fiebre quitándonos la vida, y nos promete, en vez de una inmortalidad
@@ -135,6 +147,7 @@ después que me muera no me atormentará ya esta hambre de no morir, y
 que el miedo a la muerte, o mejor dicho, a la nada, es un miedo irracional, pero...
 Sí, pero... Eppur si muove! Y seguirá
 moviéndose. ¡Como que es la fuente de todo movimiento!
+Eppur si muove!
 Mas no creo esté del todo en lo cierto el hermano Kierkegaard,
 porque el mismo pensador abstracto, o pensador de abstracciones,
 piensa para existir, para no dejar de existir, o tal vez
@@ -143,6 +156,7 @@ de la pasión del pensamiento abstracto. Y acaso Hegel se interesaba
 tan infinitamente como Kierkegaard en su propia, concreta y singular
 existencia, aunque para mantener el decoro profesional de filósofo del
 Estado lo ocultase. Exigencias del cargo.
+para
 La fe en la inmortalidad es irracional. Y, sin embargo, fe, vida
 y razón se necesitan mutuamente. Ese anhelo vital no es propiamente
 problema, no puede tomar estado lógico, no puede formularse en
@@ -164,6 +178,7 @@ en la de los pueblos. La guerra ha sido siempre el más completo factor
 de progreso, más
 aún que el comercio. Por la guerra es como aprenden a conocerse y, como
 consecuencia de ello, a quererse vencedores y vencidos.
+the struggle for life
 Al cristianismo, a la locura de la cruz, a la fe irracional
 en que el Cristo había resucitado para resucitarnos, le salvó la
 cultura helénica racionalista, y a ésta el cristianismo. Sin éste,
@@ -182,7 +197,7 @@ les volvió a los clásicos. «El cristianismo es lo que ha llegado a
 ser —se dice— sólo por su alianza con la antigüedad, mientras entre
 los coptos y etíopes no es sino una bufonada. El Islam se desenvolvió
 bajo el influjo de cultura persa y griega, y bajo el de los turcos
-se ha convertido en destructora incultura.»[15]
+se ha convertido en destructora incultura.»
 Salimos de la Edad Media y de su fe tan ardiente como en el fondo
 desesperada, y no sin íntimas y hondas incertidumbres, y entramos en
 la edad del racionalismo, no tampoco sin sus incertidumbres. La fe en
@@ -194,7 +209,17 @@ de fe diversificada por la duda».
 All we have gained then by our unbelief
 Is a life of doubt diversified by faith,
 For one of faith diversified by doubt.
+All we have gained then by our unbelief
+Is a life of doubt diversified by faith,
+For one of faith diversified by doubt.
+All we have gained then by our unbelief
+All we have gained then by our unbelief
+Is a life of doubt diversified by faith,
+Is a life of doubt diversified by faith,
+For one of faith diversified by doubt.
+For one of faith diversified by doubt.
 (Bishop Blougram’s Apology.)
+Bishop Blougram’s Apology.
 Y es que, como digo, si la fe, la vida, no se puede
 sostener sino sobre razón que la haga trasmisible —y ante todo
 trasmisible de mí a mí mismo, es decir, refleja y consciente—, la razón
@@ -212,6 +237,9 @@ Pensamientos de Pascal—, necesita del corazón. Sin el
 deseo de ver, no se ve; en una gran materialización de la vida y del
 pensamiento, no se cree en las cosas del espíritu.» Ya veremos que
 creer es en primera instancia querer creer.
+nihil volitum quin praecognitum
+nihil cognitum quin praevolitum
+Pensamientos
 La voluntad y la inteligencia buscan cosas opuestas: aquélla
 absorber al mundo en nosotros, apropiárnoslo; y ésta, que seamos
 absorbidos en el mundo. ¿Opuestas? ¿No son más bien una misma cosa? No,
@@ -241,6 +269,8 @@ Kant los límites de la razón después de haberla en cierto modo disuelto
 en escepticismo. El sistema de antítesis, contradicciones y antinomias
 sobre que construyó Hegel su idealismo absoluto, tiene su raíz y germen
 en Kant mismo, y esa raíz es una raíz irracional.
+Rechtfertigung und
+Versöhnung
 Ya veremos más adelante, al tratar de la fe, cómo ésta no es en su
 esencia sino cosa de voluntad, no de razón, como creer es querer creer,
 y creer en Dios ante todo y sobre todo es querer que le haya. Y así,
@@ -257,6 +287,16 @@ existencia, que también los caminos de la ciencia llevan a la boca,
 y que no es todavía sino un ideal en nuestras actuales condiciones
 sociales el puro instinto de conocer, der
 reine Erkenntnisstrieb. Y así será siempre. Primum vivere, deinde philosophari, o mejor acaso primum supervivere o superesse.
+El análisis de
+las sensaciones y la relación de lo físico a lo psíquico
+Die Analyse der Empfindungen und
+das Verhältniss des Physischen zum Psychischen
+der Forscher
+der
+reine Erkenntnisstrieb
+Primum vivere, deinde philosophari
+primum supervivere
+superesse
 Toda posición de acuerdo y armonía persistentes entre la razón y la
 vida, entre la filosofía y la religión, se hace imposible. Y la trágica
 historia del pensamiento humano no es sino la de una lucha entre la
@@ -275,12 +315,14 @@ materialistas, aunque a una y otra clase de formas de creer se las
 disfrace con otros nombres. Ni la razón ni la vida se dan por vencidas
 nunca. Mas sobre esto volveremos en el próximo capítulo.
 La consecuencia vital del racionalismo sería el suicidio. Lo
-dice muy bien Kierkegaard: «El suicidio es la consecuencia de existencia[16] del
+dice muy bien Kierkegaard: «El suicidio es la consecuencia de existencia del
 pensamiento puro... No elogiamos el suicidio, pero sí la pasión.
 El pensador, por el contrario, es un curioso animal, que es muy
 inteligente a ciertos ratos del día, pero que, por lo demás, nada tiene
 de común con el hombre». (Afsluttende
 uvidenskabelig Efterskrift, cap. 3, § 1).
+Afsluttende
+uvidenskabelig Efterskrift
 Como el pensador no deja, a pesar de todo, de ser hombre, pone la
 razón al servicio de la vida, sépalo o no. La vida engaña a la razón;
 y ésta a aquélla. La filosofía escolástico-aristotélica, al servicio
@@ -334,6 +376,9 @@ crea, porque tiene que obrar, porque tiene que conservarse. Su razón, si no esc
 que a ella, enseñándole a dudar de todo y de sí misma, le reduciría a
 un estado de inacción absoluta; perecería aun antes de haberse podido
 probar a sí mismo que existe.»
+Essai sur l’indifférence en
+matière de religion
+e
 No es, en rigor, que la razón nos lleve al escepticismo absoluto,
 ¡no! La razón no me lleva ni puede llevarme a dudar de que exista;
 adonde la razón me lleva es al escepticismo vital; mejor aún, a la
@@ -391,6 +436,8 @@ posible» (v. 23). Y entonces el padre del epiléptico o endemoniado
 contestó con estas preñadas y eternas palabras: «¡Creo, Señor; ayuda mi
 incredulidad!» Πιστεύω, κύριε, βοήθει
 τῇ ἀπιστίᾳ μου (v. 23).
+Πιστεύω, κύριε, βοήθει
+τῇ ἀπιστίᾳ μου
 ¡Creo, Señor; socorre a mi incredulidad! Esto podrá parecer una
 contradicción, pues si cree, si confía, ¿cómo es que pide al Señor
 que venga en socorro de su falta de confianza? Y, sin embargo, esa
@@ -413,13 +460,21 @@ todo hombre cuya alma es un campo de batalla entre la razón y el deseo
 inmortal, Nuestro Señor Don Quijote es el ejemplar del vitalista cuya
 fe se basa en incertidumbre, y Sancho lo es del racionalista que duda
 de su razón.
+Vida de Don Quijote y Sancho
 Atormentado Augusto Hermann Francke por torturadoras dudas,
 decidió invocar a Dios, a un Dios en que no creía ya, o en quien
 más bien creía no creer, para que tuviese piedad de él, del pobre
 pietista
-Francke, si es que existía.[17] Y un estado análogo de ánimo es el que
+Francke, si es que existía. Y un estado análogo de ánimo es el que
 me inspiró aquel soneto titulado «La oración del ateo», que en mi
 Rosario de sonetos líricos figura y termina así:
+Rosario de sonetos líricos
+Sufro yo a tu costa,
+Dios no existente, pues si tú existieras
+existiría yo también de veras.
+Sufro yo a tu costa,
+Dios no existente, pues si tú existieras
+existiría yo también de veras.
 Sufro yo a tu costa,
 Dios no existente, pues si tú existieras
 existiría yo también de veras.
@@ -438,11 +493,14 @@ fe de estúpidos carboneros, se une a la incredulidad absurda, a la
 incredulidad sin sombra de incertidumbre, a la incredulidad de los
 intelectuales atacados de estupidez afectiva, para no pensar en
 ello.
+servum arbitrium
 ¿Y qué sino la incertidumbre, la duda, la voz de la razón era el
 abismo, el gouffre terrible ante el que
 temblaba Pascal? Y ello fué lo que le llevó a formular su terrible
 sentencia: il faut s’abêtir, ¡hay que
 entontecerse!
+gouffre
+il faut s’abêtir
 Todo el jansenismo, adaptación católica del calvinismo, lleva este
 mismo sello. Aquel Port Royal que se debía a un vasco, el abate de
 Saint-Cyran, vasco
@@ -509,6 +567,8 @@ aquello del homogéneo primitivo, del cual no se sabe cómo pudo brotar
 heterogeneidad alguna. Pues bien; esto de la entropía es una especie
 de homogéneo último, de estado de perfecto equilibrio. Para un alma
 ansiosa de vida, lo más parecido a la nada que puede darse.
+Cántico del gallo salvaje
+entropía
 He traído hasta aquí al lector que ha tenido la paciencia de leerme
 al través de una serie de dolorosas reflexiones, y procurando siempre
 dar a la razón su parte y dar también su parte al sentimiento. No
@@ -528,6 +588,7 @@ después que en su diálogo Fedón discutió la inmortalidad
 del alma —una inmortalidad ideal, es decir, mentirosa—, lanzóse a
 exponer los mitos sobre la otra vida, diciendo que se debe también
 mitologizar. Vamos, pues, a mitologizar.
+Fedón
 El que busque
 razones, lo que estrictamente llamamos tales, argumentos científicos,
 consideraciones técnicamente lógicas, puede renunciar a seguirme. En
@@ -554,7 +615,14 @@ como Walt Whitman, el enorme poeta yanqui, os encargo que no se funde
 escuela o teoría sobre mí.
 I charge that there be no theory
 or school founded out of me.
+I charge that there be no theory
+or school founded out of me.
+I charge that there be no theory
+or school founded out of me.
+I charge that there be no theory
+or school founded out of me.
 (Myself and Mine.)
+Myself and Mine.
 Ni son las fantasías que han de seguir mías, ¡no! Son
 también de otros hombres, no precisamente de otros pensadores, que me
 han precedido en este valle de lágrimas y han sacado fuera su vida y la
@@ -593,6 +661,7 @@ nunca muere. El que, haciéndose propio el vanidad de vanidades del
 Eclesiastés, o las quejas de Job, las repite, aun al pie de la letra,
 cumple una obra de advertencia. Hay que estar repitiendo de continuo el
 memento mori.
+memento mori
 ¿Para qué? —diréis—. Aunque sólo sea para que se irriten algunos y
 vean que eso no ha muerto, que eso, mientras haya hombres, no puede
 morir; para que se convenzan de que subsisten hoy, en el siglo XX,
@@ -613,6 +682,7 @@ A lo que alguien acaso añada que no sé lo que me digo, y yo le
 responderé que acaso tenga razón —¡y tener razón es tan poco!—, pero
 que siento lo que digo y sé lo que siento, y me basta. Y que es mejor
 que le falte a uno razón que no el que le sobre.
+infandum
 Y el que me siga leyendo verá también cómo de este abismo de
 desesperación puede surgir esperanza, y cómo puede ser fuente de
 acción y de labor humana, hondamente humana, y de solidaridad y
@@ -645,6 +715,7 @@ sentido contrario. Y es que nuestras doctrinas no suelen ser sino la
 justificación a posteriori de nuestra
 conducta, o el modo como tratamos de explicárnosla para nosotros
 mismos.
+a posteriori
 El hombre, en efecto, no se aviene a ignorar los móviles de
 su conducta propia, y así como uno a quien habiéndosele hipnotizado y sugerido tal
 o cual acto, inventa luego razones que lo justifiquen y hagan lógico
@@ -694,6 +765,7 @@ la corriente central del pensamiento europeo contemporáneo;
 pero no puedo hacerme a la idea de que estos sujetos no cierran
 voluntariamente los ojos al gran problema y viven, en el fondo de una
 mentira, tratando de ahogar el sentimiento trágico de la vida.
+corriente central del pensamiento europeo contemporáneo
 Y hechas estas consideraciones, que son a modo de resumen práctico
 de la crítica desarrollada en los seis primeros capítulos de este
 tratado, una manera de dejar asentada la posición práctica a que la

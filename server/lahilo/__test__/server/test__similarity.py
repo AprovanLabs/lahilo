@@ -1,5 +1,5 @@
-from language.similarity import context_diff_similarity
-from language.similarity import map_consecutive_similarity
+from lahilo.language.similarity import context_diff_similarity
+from lahilo.language.similarity import map_consecutive_similarity
 
 LONG_SIMILARITY_MAP = {
     "1": {

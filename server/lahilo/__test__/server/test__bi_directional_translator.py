@@ -1,4 +1,4 @@
-from translation.bi_directional_translator import (
+from lahilo.translation.bi_directional_translator import (
     BiDirectionalTranslatorBuilder,
 )
 

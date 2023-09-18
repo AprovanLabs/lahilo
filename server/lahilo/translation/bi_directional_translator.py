@@ -1,6 +1,6 @@
 from collections import defaultdict
-from language.lemmatizer import Lemmatizer
-from language import LangDict
+from lahilo.language.lemmatizer import Lemmatizer
+from lahilo.language import LangDict
 
 from typing import Optional
 

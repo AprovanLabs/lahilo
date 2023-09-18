@@ -32,15 +32,7 @@ const useDocs = ({
         ...(group ? { group } : {}),
         ...(groupId ? { groupId } : {}),
       },
-    }).then((res) =>
-      res
-        ? res.map((dm: any) => ({
-            ...dm,
-            toLangs: dm.to_langs,
-            groupId: dm.group_id,
-          }))
-        : res,
-    ),
+    }),
   )
 
   return {

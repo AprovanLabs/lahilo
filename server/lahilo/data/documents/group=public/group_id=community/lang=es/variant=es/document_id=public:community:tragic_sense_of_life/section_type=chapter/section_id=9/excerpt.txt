@@ -8,12 +8,31 @@ Cain.
 How?
 Lucifer.
 By suffering.
+Cain.
+Cain.
+Let me, or happy or unhappy, learn
+To anticipate my inmortality.
+Lucifer.
+Lucifer.
+Thou didst before I came upon thee.
+Cain.
+Cain.
+How?
+Lucifer.
+Lucifer.
+By suffering.
 (Lord Byron:
     Cain, act. II, scene 1.)
+Lord Byron
+Cain
 Es el amor, lectores y hermanos míos, lo más trágico que en el mundo
 y en la vida hay; es el amor hijo del engaño y padre del desengaño; es
 el amor el consuelo en el desconsuelo, es la única medicina contra la
 muerte, siendo como es de ella hermana.
+Fratelli, a un
+tempo stesso, Amore e Morte Ingenerò la sorte,
+Fratelli, a un
+tempo stesso, Amore e Morte Ingenerò la sorte,
 Fratelli, a un
 tempo stesso, Amore e Morte
 Ingenerò la sorte,
@@ -157,6 +176,10 @@ praecognitum, os dije que nihil cognitum
 quin praevolitum, que no se conoce nada que de un modo o de otro no se
 haya antes querido, y hasta cabe añadir que no se puede conocer bien
 nada que no se ame, que no se compadezca.
+nihil volitum quin
+praecognitum
+nihil cognitum
+quin praevolitum
 Creciendo el amor, esta ansia ardorosa de más allá y más adentro,
 va extendiéndose a todo cuanto ve, lo va compadeciendo todo. Según
 te adentras en ti mismo y en ti mismo ahondas, vas descubriendo tu
@@ -207,6 +230,7 @@ por no ser más que estrella, y por tener que dejarlo de ser un día.
 Pues toda conciencia lo es de muerte y de dolor.
 Conciencia, conscientia, es conocimiento
 participado, es con-sentimiento, y con-sentir es com-padecer.
+conscientia
 El amor personaliza cuanto ama. Sólo cabe enamorarse de una idea
 personalizándola. Y cuando el amor es tan grande y tan vivo, y tan
 fuerte y desbordante que lo ama todo, entonces lo personaliza todo y
@@ -239,6 +263,15 @@ dolor.
 Nessun maggior dolore
 che ricordarsi del tempo felice
 nella miseria
+Nessun maggior dolore
+che ricordarsi del tempo felice
+nella miseria
+Nessun maggior dolore
+Nessun maggior dolore
+che ricordarsi del tempo felice
+che ricordarsi del tempo felice
+nella miseria
+nella miseria
 hace decir el Dante a Francesca de Rimini (Inferno
 V, 121-123); pero si no hay dolor más grande que el de acordarse del
 tiempo feliz en la desgracia, no hay placer, en cambio, en acordarse de
@@ -251,6 +284,8 @@ todo o casi todo con el conocimiento y el deseo, nada o casi nada
 con la voluntad. Y no es la felicidad contemplación, ¡no!, si esa
 contemplación significa impotencia. Y de este choque entre nuestro
 conocer y nuestro poder surge la compasión.
+πολλὰ φρονέοντα
+μηδενὸς κρατέειν
 Compadecemos a lo semejante a nosotros, y tanto más lo compadecemos
 cuanto más y mejor sentimos su semejanza con nosotros. Y si esta
 semejanza podemos
@@ -301,6 +336,10 @@ naciente género humano, creaban de sus ideas las cosas... De esta
 naturaleza de cosas humanas quedó la eterna propiedad, explicada con
 noble expresión por Tácito al decir no vanamente que los hombres
 aterrados fingunt simul creduntque.»
+istinto
+d’animazione
+Scienza Nuova
+fingunt simul creduntque
 Y luego Vico pasa a mostrarnos la era de la razón, no ya la de
 la fantasía, esta edad nuestra en que nuestra mente está demasiado
 retirada de los sentidos, hasta en el vulgo, «con tantas abstracciones
@@ -337,6 +376,9 @@ X), y sólo permitía la investigación astronómica hasta que no se
 blasfemara contra esos dioses. Y Aristóteles en su Física, nos dice que
 llueve Zeus, no para que el trigo crezca, sino por necesidad, ἐξ ἀνάγκης. Intentaron mecanizar o
 racionalizar a Dios, pero Dios se les rebelaba.
+φύσις
+κόσμος
+ἐξ ἀνάγκης
 Y el concepto de Dios, siempre redivivo, pues brota del eterno
 sentimiento de Dios en el hombre, ¿qué es sino la eterna protesta
 de la vida contra la razón, el nunca vencido instinto de personalización? ¿Y qué es
@@ -370,6 +412,8 @@ verdad; mientras avanzamos, nos damos cuenta de sus dificultades, y con
 ello del límite de
 nuestras fuerzas. ¿Y el fin?... ¡Con tal de que lleguemos a ver claro
 en nosotros mismos!»
+Crítica de la experiencia pura
+Kritik der reinen Erfahrung
 ¡Ver claro!... ¡ver claro! Sólo vería claro un puro pensador, que en
 vez de lenguaje usara álgebra, y que pudiese libertarse de su propia
 humanidad, es decir, un ser insustancial, meramente objetivo, un no
@@ -391,6 +435,7 @@ de los sentidos, sino sobre el complejo de ideas, imágenes, nociones,
 percepciones, etc., incorporadas en el lenguaje, y que nuestros
 antepasados nos trasmitieron con él. Lo que llamamos el mundo, el mundo
 objetivo, es una tradición social. Nos lo dan hecho.
+Las Nubes
 El hombre no se resigna a estar, como conciencia, solo en el
 Universo, ni a ser un fenómeno objetivo más. Quiere salvar su
 subjetividad vital o pasional haciendo vivo, personal, animado al
@@ -414,6 +459,7 @@ que añadir: y hacer que otro perciba al que es. Y así el viejo adagio
 de que operari sequitur esse, el obrar se
 sigue al ser, hay que modificarlo diciendo que ser es obrar y sólo
 existe lo que obra, lo activo, y en cuanto obra.
+operari sequitur esse
 Y por lo que a Schopenhauer hace, no es menester esforzarse en
 mostrar cómo la voluntad que pone como esencia de las cosas, procede
 de la conciencia. Y basta leer su libro sobre la voluntad en la
@@ -450,6 +496,9 @@ sentimos como sentimiento de voluntad, el impulso a serlo todo, a ser
 también los demás sin dejar de ser lo que somos. Y esa fuerza cabe
 decir que es lo divino en nosotros, que es Dios mismo, que en nosotros
 obra porque en nosotros sufre.
+Times
+platter
+Empirismus
 Y esa fuerza, esa aspiración a la conciencia, la simpatía nos
 la hace descubrir en todo. Mueve y agita a los más menudos seres
 vivientes, mueve y agita acaso a las células mismas de nuestro propio
@@ -507,6 +556,7 @@ conciencia, sentimos a Dios conciencia, es decir, persona, y porque
 anhelamos que nuestra conciencia pueda vivir y ser independientemente
 del cuerpo, creemos que la persona divina vive y es independientemente
 del universo, que es su estado de conciencia ad extra.
+ad extra
 Claro es que vendrán los lógicos, y nos pondrán todas las evidentes
 dificultades racionales que de esto nacen; pero ya dijimos que,
 aunque bajo formas racionales, el contenido de todo esto no es, en
@@ -572,6 +622,8 @@ espíritu y conciencia de la sociedad y del Universo todo, en cuanto
 Dios no es sentido sino en cuanto es vivido, y no sólo
 de pan vive el hombre, sino de toda palabra que sale de la
 boca de Él. (Mat. IV, 4; Deut. VIII, 3.)
+Mat.
+Deut.
 Y esta personalización del todo, del Universo, a que nos lleva el
 amor, la compasión, es la de una persona que abarca y encierra en sí a
 las demás personas que la componen.
@@ -582,6 +634,8 @@ necesidad vital de dar finalidad a la existencia, de hacer que responda
 a un propósito. No para comprender el por qué, sino para
 sentir y sustentar el para qué último, necesitamos a Dios,
 para dar sentido al Universo.
+por qué
+para qué
 Y tampoco debe extrañar que se diga que esa conciencia del Universo
 esté compuesta e integrada por las conciencias de los seres que el
 Universo forman, por las conciencias de los seres todos, y sea, sin
@@ -596,6 +650,7 @@ ser en forma angélica. De aquí que en la Palabra se le llama al Señor
 un ángel, y que así es llamada una sociedad entera. Miguel, Gabriel y
 Rafael no son sino
 sociedades angélicas así llamadas por las funciones que llenan».
+De Coelo et Inferno
 ¿No es que acaso vivimos y amamos, esto es, sufrimos y compadecemos
 en esa Gran Persona envolvente a todos, las personas todas que sufrimos
 y compadecemos y los seres todos que luchan por personalizarse, por
@@ -618,6 +673,9 @@ pensamiento, que por éste, por su Verbo, se hizo cuanto existe? ¿Y
 olvida Dios lo que una vez hubo pensado? ¿No subsisten acaso en la
 Suprema Conciencia los pensamientos todos que por ella pasan una vez?
 En Él, que es eterno, ¿no se eterniza toda existencia?
+Afsluttende uvidenskabelig
+Efterskrift
+Ai giovani d’Italia
 Es tal nuestro anhelo de salvar a la conciencia, de dar finalidad
 personal y humana al Universo y a la existencia, que hasta en un
 supremo, dolorosísimo y desgarrador sacrificio llegaríamos a oir que

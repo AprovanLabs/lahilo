@@ -5,8 +5,8 @@ description = "A scraper for public domain books in multiple languages"
 readme = "README.md"
 authors = ["Jacob Sampson <jacob.samps@gmail.com>"]
 license = "MIT"
-packages = [{include = "src"}]
 
 [tool.poetry.dependencies]
-python = ">=3.7.2"
+python = ">=3.8,<4.0"
 requests = "^2.22.0"
+lahilo = { path = "../server", develop = true }

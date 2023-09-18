@@ -7,6 +7,7 @@ derivan comúnmente de tópicos metafísicos, morales o físicos. Pero es
 en realidad el Evangelio, y sólo el Evangelio el que ha traído a luz la
 vida y la inmortalidad». Lo que equivale a negar la racionalidad de la
 creencia de que sea inmortal el alma de cada uno de nosotros.
+Sobre la inmortalidad del alma
 Kant, que partió de Hume para su crítica, trató de establecer la
 racionalidad de ese anhelo y de la creencia que éste importa, y tal
 es el verdadero origen, el origen íntimo, de su crítica de la razón
@@ -63,7 +64,7 @@ la escolástica, ese concepto que no resiste la crítica, es un concepto
 teológico enderezado a apoyar la fe en la inmortalidad del alma.
 W. James, en la tercera de las conferencias que dedicó al
 pragmatismo en el Lowell Institute de Boston, en Diciembre de
-1906 y Enero de 1907,[10] y que es lo más débil de toda la obra
+1906 y Enero de 1907, y que es lo más débil de toda la obra
 del insigne pensador norteamericano —algo excesivamente débil—,
 dice así: «El escolasticismo ha tomado la noción de sustancia
 del sentido común, haciéndola técnica y articulada. Pocas cosas
@@ -87,6 +88,7 @@ accidentes y cambiar estos últimos. Y es esta la única aplicación
 pragmática de la idea de sustancia de que tenga yo conocimiento, y
 es obvio que sólo puede ser tratada en serio por los que creen en la
 presencia real por fundamentos independientes.»
+presencia real
 Ahora bien; dejando de lado la cuestión de si en buena teología, y
 no digo en buena razón, porque todo esto cae fuera de ella, se puede
 confundir la sustancia del cuerpo —del cuerpo, no del alma— de Cristo
@@ -121,6 +123,7 @@ la inmortalidad, pues claro es que como la creó al infundirla en el
 cuerpo, según Santo Tomás, podía al separarlo de él aniquilarla. Y
 como se ha hecho cien veces la crítica de esas pruebas, no es cosa de
 repetirla aquí.
+Summa theologica
 ¿Qué razón desprevenida puede concluir el que nuestra alma sea una
 sustancia del hecho de que la conciencia de nuestra identidad —y esto
 dentro de muy estrechos y variables límites— persista a través de los
@@ -173,6 +176,8 @@ a que el sujeto pensante tiene que ser una parte que no sea todo,
 esto es, simple. El argumento se basa, como se ve, en la unidad de
 apercepción y de juicio. Y luego trata de refutar el supuesto de apelar
 a una comunicación de las partes entre sí.
+Curso de Filosofía Elemental
+una
 Balmes, y con él los espiritualistas a
 priori que tratan de racionalizar la fe en la inmortalidad del alma,
 dejan de lado la única explicación racional: la de que la apercepción
@@ -180,6 +185,8 @@ y el juicio son una resultante, la de que son las percepciones o las
 ideas mismas componentes las que se concuerdan. Empiezan por suponer
 algo fuera y distinto de los estados de conciencia que no es el cuerpo
 vivo que los soporta, algo que no soy yo, sino que está en mí.
+a
+priori
 El alma es simple, dicen otros, porque se vuelve sobre sí toda
 entera. No, el estado de conciencia A, en que pienso en mi anterior
 estado de conciencia B, no es este mismo. O si pienso en mi alma, pienso en una idea
@@ -220,6 +227,7 @@ fuerza, pues si siendo todo idea o todo espíritu este diamante es
 idea o espíritu, lo mismo que mi conciencia, no se ve porque no ha de
 persistir eternamente el diamante, si mi conciencia, por ser idea o
 espíritu, persiste siempre.
+esse est percipi
 Jorge Berkeley, obispo anglicano de Cloyne y hermano en espíritu del
 también obispo anglicano José Butler, quería salvar como éste la fe
 en la inmortalidad del alma. Desde las primeras palabras del Prefacio
@@ -237,6 +245,11 @@ al término noción da. Y es después de haber establecido casi como per saltum 
 ésta no es pasiva, como los cuerpos, cuando pasa en el capítulo CXLVII
 a decirnos que la existencia de Dios es más evidente que la del hombre.
 ¡Y decir que hay quien, a pesar de esto, duda de ella!
+Tratado referente a los principios del conocimiento
+humano
+A treatise concerning the
+Principles of human Knowledge
+per saltum
 Complicábase la cuestión porque se hacía de la conciencia una
 propiedad del alma, que era algo más que ella, es decir, una forma
 sustancial del cuerpo, originadora de las funciones orgánicas todas de éste.
@@ -252,6 +265,8 @@ del alma se restableció con Alejandro Afrodisiense, Pedro Pomponazzi y
 otros. Y en rigor, poco o nada puede agregarse a cuanto Pomponazzi dejó
 escrito en su Tractatus de inmortalitate
 animae. Esa es la razón, y es inútil darle vueltas.
+Tractatus de inmortalitate
+animae
 No ha faltado, sin embargo, quienes hayan tratado de apoyar
 empíricamente la fe en la inmortalidad del alma, y ahí está la obra de
 Frederic W. H. Myers sobre la personalidad humana y su sobrevivencia
@@ -269,6 +284,9 @@ más íntimos anhelos; pero por esto la decepción fué mayor. A pesar del
 aparato de crítica, todo eso en nada se diferencia de las milagrerías
 medievales. Hay en el
 fondo un error de método, de lógica.
+Human personality
+and its survival of bodily death
+Society for Psychical Research
 Y si la creencia en la inmortalidad del alma no ha podido hallar
 comprobación empírica racional, tampoco le satisface el panteísmo.
 Decir que todo es Dios, y que al morir volvemos a Dios, mejor dicho,
@@ -292,6 +310,8 @@ religiosa, del más refinado cant británico.
 Lo inconocible, si es algo más que lo meramente desconocido hasta hoy,
 no es sino un concepto puramente negativo, un concepto de límite. Y
 sobre eso no se edifica sentimiento ninguno.
+Primeros Principios
+cant
 La ciencia de la religión, por otra parte, de la religión como
 fenómeno psíquico individual y social sin entrar en la validez objetiva
 trascendente de las afirmaciones religiosas, es una ciencia que, al
@@ -327,6 +347,7 @@ y llegar a su conclusión trágica de que «el uno existe y no existe,
 y él y todo lo otro existen y no existen, aparecen y no aparecen en relación a
 sí mismos, y unos a otros». Todo lo vital es irracional, y todo lo
 racional es anti-vital, porque la razón es esencialmente escéptica.
+Parménides
 Lo racional, en efecto, no es sino lo relacional; la razón se
 limita a relacionar elementos irracionales. Las matemáticas son la
 única ciencia perfecta en cuanto suman, restan, multiplican y dividen
@@ -350,7 +371,7 @@ de ella misma, el examen de los fundamentos metalógicos.
 «La teología occidental —escribe Stanley— es esencialmente lógica
 en su forma y se basa en la ley; la oriental es retórica en la forma
 y se basa en la filosofía. El teólogo latino sucedió al abogado
-romano; el teólogo oriental al sofista griego».[11]
+romano; el teólogo oriental al sofista griego».
 Y todas las
 elucubraciones pretendidas racionales o lógicas en apoyo de nuestra
 hambre de inmortalidad, no son sino abogacía y sofistería.
@@ -362,6 +383,7 @@ importante es plantear bien el problema, y de aquí que el progreso
 consiste, no pocas veces, en deshacer lo hecho. La abogacía supone
 siempre una petición de principio, y sus argumentos todos son ad probandum. Y la teología supuesta racional
 no es sino abogacía.
+ad probandum
 La teología parte del dogma, y dogma, δόγμα, en su sentido primitivo y más directo,
 significa decreto, algo como el latín placitum, lo que ha parecido que debe ser ley a la autoridad
 legislativa. De este concepto jurídico parte la teología. Para el
@@ -381,6 +403,10 @@ la que enseña a desconfiar de la razón, y no la verdadera ciencia, la
 ciencia investigativa, escéptica en el sentido primitivo y directo de este término, que
 no camina a una solución ya prevista ni procede sino a ensayar una
 hipótesis.
+δόγμα
+placitum
+σκεπτικός
+placitum
 Tomad la Summa Theologica
 de Santo Tomás, el clásico monumento de la teología —esto es, de la
 abogacía— católica, y abridla por dondequiera. Lo primero la tesis: utrum... si tal cosa es así o de otro modo;
@@ -394,6 +420,14 @@ es así que tengo que comprenderlo, luego ésta tiene que ser su
 explicación. O me quedo sin comprenderlo. La verdadera ciencia enseña,
 ante todo, a dudar y a ignorar; la abogacía ni duda ni cree que ignora.
 Necesita de una solución.
+Summa Theologica
+utrum
+ad primum sic
+proceditur
+sed contra est
+respondeo
+dicendum
+more scholastico
 A este estado de ánimo en que se supone, más o menos a conciencia,
 que tenemos que conocer una solución, acompaña aquello de las funestas
 consecuencias. Coged cualquier libro apologético, es decir, de
@@ -408,7 +442,7 @@ la verdad y el bien no es más que un piadoso deseo. A. Vinet, en sus
 la de la felicidad no es sólo la más universalmente sentida y más
 constantemente experimentada, sino que es también la más imperiosa.
 Y esta necesidad no es sólo sensitiva; es intelectual. No sólo
-para el alma, sino también para el espíritu,[12] es una necesidad la
+para el alma, sino también para el espíritu, es una necesidad la
 dicha. La dicha forma parte de la verdad». Esta proposición última:
 le bonheur fait partie de la vérité, es
 una proposición profundamente abogadesca, pero no científica ni de
@@ -416,6 +450,14 @@ razón pura. Mejor sería decir que la verdad forma parte de la dicha
 en un sentido tertulianesco, de credo quia
 absurdum, que en rigor quiere decir: credo
 quia consolans, creo porque es cosa que me consuela.
+Études sur Blaise Pascal
+alma
+espíritu
+le bonheur fait partie de la vérité
+credo quia
+absurdum
+credo
+quia consolans
 No, para la razón, la verdad es lo que se puede demostrar que es,
 que existe, consuélenos o no. Y la razón no es ciertamente una facultad
 consoladora. Aquel terrible poeta latino Lucrecio, bajo cuya aparente
@@ -428,6 +470,11 @@ fué, como dice el Apóstol, un escándalo para los judíos y una locura
 para los intelectuales. Tácito llamó a la religión cristiana, a la de
 la inmortalidad del alma, perniciosa superstición, exitialis superstitio, afirmando que envolvía un odio al
 género humano, odium generis humani.
+pacata posse mente omnia tueri
+tantum religio potuit suadere
+malorum
+exitialis superstitio
+odium generis humani
 Hablando de la época de estos hombres, de la época más genuinamente
 racionalista, escribía Flaubert a madame Roger des Genettes estas
 preñadas palabras: «Tiene usted razón; hay que hablar con respeto
@@ -442,11 +489,14 @@ dioses, y no existiendo todavía Cristo, hubo, desde Cicerón a Marco
 Aurelio, un momento único en que el hombre estuvo solo. En ninguna
 parte encuentro esta grandeza; pero lo que hace a Lucrecio intolerable
 es su física, que da como positiva. Si es débil, es por no haber
-dudado bastante, ha querido explicar, ¡concluir!».[13]
+dudado bastante, ha querido explicar, ¡concluir!».
+agujero negro
 Sí, Lucrecio quiso concluir, solucionar y, lo que es peor,
 quiso hallar en la razón consuelo. Porque hay también una
 abogacía anti-teológica y un odium
 anti-theologicum.
+odium
+anti-theologicum
 Muchos, muchísimos hombres de ciencia, la mayoría de los que se
 llaman a sí mismos racionalistas, lo padecen.
 El racionalista se conduce racionalmente, esto es, está en su papel
@@ -459,6 +509,8 @@ de Soloviev: «Presiento la proximidad de tiempos en que los cristianos
 se reunan de nuevo en las catacumbas porque se persiga la fe, acaso de
 una manera menos brutal que en la época de Nerón, pero con un rigor no
 menos refinado, por la mentira, la burla y todas las hipocresías».
+odium
+anti-theologicum
 El odio anti-teológico, la rabia cientificista —no digo científica—
 contra la fe en otra vida, es evidente. Tomad no a los más serenos
 investigadores científicos, los que saben dudar, sino a los fanáticos
@@ -507,6 +559,7 @@ día», no es, en el fondo, distinta de la posición estoica con su
 «cumple con lo que la conciencia moral te dicte, y que sea después lo
 que fuere». Ambas posiciones tienen una base común, y lo mismo es el
 placer por el placer mismo que el deber por el mismo deber.
+carpe diem
 El más lógico y consecuente de los ateos, quiero decir de los que
 niegan la persistencia en tiempo futuro indefinido de la conciencia
 individual, y el más piadoso a la vez de ellos, Spinoza, dedicó la
@@ -538,12 +591,20 @@ todos! O dicho en plata: que de Dios salimos y a Dios volvemos; lo que,
 traducido a lenguaje vital, sentimental, concreto, quiere decir que mi
 conciencia personal brotó de la nada, de mi inconsciencia, y a la nada
 volverá.
+Ética
+beatitudo
+eterno
+sub aeternitatis specie
+beatitudo
+Ética
 Y esa voz tristísima y desoladora de Spinoza es la voz misma de
 la razón. Y la libertad de que nos habla es una libertad terrible.
 Y contra Spinoza y su doctrina de la felicidad no cabe sino un
 argumento incontrastable: el argumento ad
 hominem ¿Fué feliz él, Baruc Spinoza, mientras para acallar su íntima
 infelicidad disertaba sobre la felicidad misma? ¿Fué él libre?
+ad
+hominem
 En el escolio a la proposición 41 de esta misma última y más trágica
 parte de esa formidable tragedia de su Ética, nos habla
 el pobre judío desesperado de Ámsterdam, de la persuasión común del vulgo sobre la vida
@@ -566,6 +627,11 @@ o inmortal, prefiera ser sin alma (amens)
 y vivir sin razón; todo lo cual es tan absurdo que apenas merece ser
 refutado (quae adeo absurda sunt, ut vix
 recenseri mereantur)».
+Ética
+de la piedad
+amens
+quae adeo absurda sunt, ut vix
+recenseri mereantur
 Cuando se dice de algo que no merece siquiera refutación, tenedlo
 por seguro, o es una insigne necedad, y en este caso ni eso hay que
 decir de ella, o es algo formidable, es la clave misma del problema.
@@ -587,6 +653,7 @@ sabré estética!» Y así es; ni los eunucos sabrán nunca estética
 aplicada a la selección de mujeres hermosas, ni los puros racionalistas
 sabrán ética nunca, ni llegarán a definir la felicidad, que es una cosa
 que se vive y se siente, y no una cosa que se razona y se define.
+amens
 Y ahí tenemos otro racionalista, éste no ya resignado y triste,
 como Spinoza, sino rebelde, y fingiéndose hipócritamente alegre cuando
 era no menos desesperado que el otro; ahí tenéis a Nietzsche, que
@@ -613,6 +680,9 @@ decir, no menos trágica que la de Nietzsche, la del león que se ríe.
 ¿Y de qué se ríe el león? Yo creo que de rabia, porque no acaba de
 consolarle eso de que ha sido ya el mismo león antes y que volverá a
 serlo.
+matemáticamente
+a parte ante
+a parte post
 Pero es que tanto Spinoza como Nietzsche eran, sí, racionalistas,
 cada uno de ellos a su modo; pero no eran eunucos espirituales;
 tenían corazón, sentimiento y, sobre todo, hambre, un hambre loca de
@@ -633,3 +703,5 @@ abrigar la fe en la inmortalidad del alma, no puedo persuadirme a creer
 que se aquiete sin ella. Y en este respecto apenas cabe entre nosotros
 la ceguera de nacimiento, como no sea por una extraña aberración. Que aberración y no
 otra cosa es el hombre mera y exclusivamente racional.
+nihil volitum quin
+praecognitum

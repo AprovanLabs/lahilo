@@ -1,7 +1,7 @@
-LEON ROCH
-PART I.
 FROM THE SAME TO THE SAME.
 “Ugoibea, August 30th.
+Ugoibea
+August
 “Dear Leon: Think no more of my letter of yesterday;
 it must have crossed yours, which I have just
 received. Vexation, and a fit of petty jealousy, made
@@ -17,7 +17,7 @@ You see there is no end to my absurdities; this proves
 that after having been a fool, though only for a day,
 a woman cannot recover her natural balance of mind
 all at once.
-
+Dear Leon
 “But now I am recovering mine. An end to recrimination;
 I am firmly resolved never again to be irritable
 and suspicious and inquisitive—as you say I am.
@@ -208,6 +208,9 @@ variolite, amphibolite. They sound to me like the
 endearing names of fairies and cherubs who danced
 round you while you were studying the works of God
 down in the bowels of the earth.
+syenite
+variolite
+amphibolite
 “You see I have become poetical without intending
 it, a thing which is past endurance I admit, and yet this
 villainous letter will not get itself finished! But Mamma
@@ -244,3 +247,4 @@ you tell me, and I expect you on Monday. So till
 Monday, farewell. Beware of failing me. If you do,
 you will see what you will see!
 María.”
+María.

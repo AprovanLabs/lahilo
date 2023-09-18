@@ -1,5 +1,5 @@
-from language.definition import Definition, WiktionaryDefinition
-from language.lemmatizer import Lemmatizer
+from lahilo.language.definition import Definition, WiktionaryDefinition
+from lahilo.language.lemmatizer import Lemmatizer
 
 
 def test__from_line__es_to_en():

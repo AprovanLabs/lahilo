@@ -9,6 +9,7 @@ and unlighted; every footstep echoed and every
 shadow seemed exaggerated. A sleepy man-servant
 opened the door, following him, half-nodding, to his
 room.
+After
 “You can go,” said his master. “I shall not go to
 bed to-night. Is your mistress gone to her room?”
 “She was in the oratory till eleven—I will go and
@@ -53,7 +54,6 @@ fine hair hid itself as if ashamed under the folds of a
 cap of hideous dimensions.
 After looking at him for a minute or two María said
 in a hard voice: “well, are you afraid of me?”
-
 “Yes, I am afraid of you,” he replied, taking his
 eyes off his wife and looking at the ground.
 “What next!” said María, smiling with an expression
@@ -84,7 +84,6 @@ to harshness and scolding, are additional motives
 for my remaining within doors as little as possible.
 The house is full of gall and bitterness which weighs
 upon my soul as soon as I enter it.”
-
 “Oh! how can you say such abominable things?”
 cried María, casting up her eyes to Heaven and clasping
 her hands under her chin.

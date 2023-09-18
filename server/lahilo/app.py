@@ -43,6 +43,7 @@ if os.getenv("LANGUAGE_PAIRS"):
 logging.info("Loading dictionaries")
 dictionary_factory = DictionaryFactory(preload=language_pairs)
 
+logging.info("MODE: %s", os.getenv("MODE"))
 if os.getenv("MODE") == "LOCAL":
     document_reader = LocalDocumentReader()
 else:
@@ -118,28 +119,17 @@ async def get_doc(
     )
 
 
-@app.get("/docs")
-async def get_docs(
-    request: Request,
-    from_lang: Optional[str] = Query(alias="fromLang"),
-    to_lang: Optional[str] = Query(alias="toLang"),
-    group: Optional[str] = Query(alias="group", default="public"),
-) -> List[DocumentOverview]:
-    group_id = request.query_params.get("groupId")
-
-    if group == "public" and group_id == "demo":
-        return document_service.get_docs("public", "demo", lang=from_lang)
-
-    RequestAuthorizer.authorize_document_request(
-        request,
-        group=group,
-        group_id=group_id,
-    )
-
+def _get_docs(
+    user_id: str,
+    groups: List[str],
+    group: Optional[str] = None,
+    group_id: Optional[str] = None,
+    from_lang: Optional[str] = None,
+    to_lang: Optional[str] = None,
+):
     if group_id is not None:
         return document_service.get_docs(group, group_id, lang=from_lang)
 
-    groups = get_cognito_groups_from_request(request.scope)
     groups = [("public", None)] + [("orgs", org_id) for org_id in groups]
 
     group_docs = [
@@ -148,7 +138,6 @@ async def get_docs(
     ]
     group_docs = list(chain.from_iterable([d for d in (group_docs or []) if d]))
 
-    user_id = get_cognito_sub_from_request(request.scope)
     if user_id is None:
         return group_docs
 
@@ -163,6 +152,49 @@ async def get_docs(
 
     except Exception:
         return group_docs
+
+
+@app.get("/docs")
+async def get_docs(
+    request: Request,
+    from_lang: Optional[str] = Query(alias="fromLang"),
+    to_lang: Optional[str] = Query(alias="toLang"),
+    group: Optional[str] = Query(alias="group", default="public"),
+) -> List[DocumentOverview]:
+    group_id = request.query_params.get("groupId")
+
+    if group == "public" and group_id == "demo":
+        return [
+            d.dict(by_alias=True, exclude={"index", "license"})
+            for d in document_service.get_docs(
+                "public",
+                "demo",
+                lang=from_lang,
+            )
+        ]
+
+    RequestAuthorizer.authorize_document_request(
+        request,
+        group=group,
+        group_id=group_id,
+    )
+    groups = get_cognito_groups_from_request(request.scope)
+    user_id = get_cognito_sub_from_request(request.scope)
+
+    return [
+        d.dict(
+            by_alias=True,
+            exclude={"index", "license"},
+        )
+        for d in _get_docs(
+            user_id=user_id,
+            groups=groups,
+            group=group,
+            group_id=group_id,
+            from_lang=from_lang,
+            to_lang=to_lang,
+        )
+    ]
 
 
 class DocumentResponse(BaseModel):
@@ -228,9 +260,7 @@ async def get_definitions(
 
     definitions = [dictionary.translate(w) for w in body]
 
-    return [
-        d.dict(by_alias=True, by_by_alias=True) for d in definitions if d is not None
-    ]
+    return [d.dict(by_alias=True) for d in definitions if d is not None]
 
 
 @app.get("/users/orgs")

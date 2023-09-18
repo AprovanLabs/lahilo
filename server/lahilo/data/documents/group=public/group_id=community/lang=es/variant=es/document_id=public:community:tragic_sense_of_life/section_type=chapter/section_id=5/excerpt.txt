@@ -33,6 +33,8 @@ Véase en Mateo XXII, 29-32; en Marcos XII, 24-27; en Lucas XVI, 22-31;
 XX, 34-37; en Juan V, 24-29; VI, 40, 54, 58; VIII, 51; XI, 25, 56; XIV,
 2, 19. Y sobre todo, aquello de Mateo XXVII, 52, de que al resucitar el
 Cristo «muchos cuerpos santos que dormían resucitaron».
+quiliasmo
+subentendido
 Y no era esta una resurrección natural, no. La fe cristiana nació
 de la fe de que Jesús no permaneció muerto, sino que Dios le resucitó
 y que esta resurrección era un hecho; pero eso no suponía una mera
@@ -41,6 +43,7 @@ Para los primeros Padres de la Iglesia mismos, la inmortalidad del alma
 no era algo natural; bastaba para su demostración, como dice Nemesio,
 la enseñanza de las Divinas Escrituras, y era, según Lactancio, un don
 —y como tal, gratuito— de Dios. Pero sobre esto más adelante.
+Dogmengeschichte
 Brotó, decíamos, el cristianismo de una confluencia de los dos
 grandes procesos espirituales, judaico y helénico, cada uno de los
 cuales había llegado por su parte, si no a la definición precisa, al preciso anhelo
@@ -71,7 +74,7 @@ eleusinos, el culto de las almas y de los antepasados. «En cuanto cabe
 hablar de una teología délfica, hay que tomar en cuenta, entre los más
 importantes elementos de ella, la fe en la continuación de la vida de
 las almas después de la muerte en sus formas populares y en el culto a
-las almas de los difuntos», escribe Rohde.[2] Había lo titánico y lo dionisíaco, y el
+las almas de los difuntos», escribe Rohde. Había lo titánico y lo dionisíaco, y el
 hombre debía, según la doctrina órfica, libertarse de los lazos del
 cuerpo en que estaba el alma como prisionera en una cárcel. (Véase
 Rohde, Psyche,
@@ -87,7 +90,8 @@ entrando en la teología, asentando un dogma dionisíaco y órfico, no
 apolíneo. Pero «una inmortalidad del alma humana como tal, en virtud
 de su propia naturaleza y condición como imperecedera fuerza divina en
 el cuerpo mortal, no ha sido jamás objeto de la fe popular helénica».
-(Rohde, obra citada.)
+(Rohde, .)
+Psyche
 Recordad el Fedón platónico y las elucubraciones
 neoplatónicas. Allí se ve ya el ansia de inmortalidad personal,
 ansia que, no satisfecha del todo por la razón, produjo el pesimismo
@@ -102,6 +106,9 @@ alegre y luminoso se le apareció en un tiempo, cual morada de tinieblas
 y de errores, y la existencia terrena como un período de prueba
 que nunca se pasaba demasiado de prisa». El nirvana es una noción
 helénica.
+Fedón
+Religionsphilosophie auf geschichtlicher
+Grundlage
 Así, cada uno por su lado, judíos y griegos, llegaron al verdadero
 descubrimiento de la muerte, que es el que hace entrar a los pueblos,
 como a los hombres, en la pubertad espiritual, la del sentimiento
@@ -132,6 +139,11 @@ Porque si no hay resurrección de muertos, tampoco Cristo resucitó, y si
 Cristo no resucitó, vana es nuestra predicación y vuestra fe es vana...
 Entonces los que durmieron en Cristo se pierden. Si en esta vida sólo
 esperamos en Cristo, somos los más miserables de los hombres» (I Cor., XV, 12-19).
+Das apostolische Zeitalter der christlichen Kirche
+i.
+B.
+Cor.
+Cor.
 Y puede, a partir de esto, afirmarse que quien no crea en esa
 resurrección carnal de Cristo, podrá ser filocristo, pero no
 específicamente cristiano. Cierto que un Justino mártir pudo decir que
@@ -154,6 +166,9 @@ de nosotros. Y establecióse una cierta solidaridad entre Dios y su
 criatura. Decía Mallebranche que el primer hombre cayó para
 que Cristo nos redimiera, más bien que nos redimió porque
 aquél había caído.
+mí
+para
+porque
 Después de Pablo rodaron los años y las generaciones cristianas,
 trabajando en torno de aquel dogma central y sus consecuencias para asegurar la fe en la
 inmortalidad del alma individual, y vino el Niceno, y en él aquel
@@ -171,7 +186,7 @@ participado. «No, pues —decía—, siendo hombre se hizo después Dios,
 sino que siendo Dios se hizo después hombre para que mejor nos
 deificara (θεοποιήσῃ)» (Orat.
 I, 30). No era el Logos de los filósofos, el Logos cosmológico el
-que Atanasio conocía y adoraba.[3] Y así hizo se separasen naturaleza y
+que Atanasio conocía y adoraba. Y así hizo se separasen naturaleza y
 revelación. El Cristo atanasiano o niceno, que es el Cristo católico,
 no es el cosmológico ni siquiera en rigor el ético, es el eternizador,
 el deificador, el religioso. Dice Harnack de este Cristo, del Cristo de
@@ -180,6 +195,7 @@ aparencial, porque el proceso de la divinización del hombre en Cristo
 se hizo en interés escatológico; pero ¿cuál es el Cristo real? ¿acaso
 ese llamado Cristo histórico de la exégesis racionalista que se nos
 diluye o en un mito o en un átomo social?
+θεοποιήσῃ
 Este mismo Harnack, un racionalista protestante, nos dice que
 el arrianismo o unitarismo habría sido la muerte del cristianismo, reduciéndolo
 a cosmología y a moral, y que sólo sirvió de puente para llevar a los
@@ -213,6 +229,16 @@ resurrección de los
 muertos y la vida venidera. En el cementerio, hoy amortizado, de
 Mallona, en mi pueblo natal, Bilbao, hay grabada una cuarteta que
 dice:
+Quid ad aeternitatem?
+resurrectionem mortuorum et vitam venturi saeculi
+Aunque estamos en polvo convertidos,
+en ti, Señor, nuestra esperanza fía,
+que tornaremos a vivir vestidos
+con la carne y la piel que nos cubría;
+Aunque estamos en polvo convertidos,
+en ti, Señor, nuestra esperanza fía,
+que tornaremos a vivir vestidos
+con la carne y la piel que nos cubría;
 Aunque estamos en polvo convertidos,
 en ti, Señor, nuestra esperanza fía,
 que tornaremos a vivir vestidos
@@ -222,7 +248,7 @@ y almas que tuvieron. A punto tal, que es doctrina católica ortodoxa
 la de que la dicha de los bienaventurados no es del todo perfecta
 hasta que recobran sus cuerpos. Quéjanse en el cielo, y «aquel quejido
 les nace —dice nuestro Fray Pedro Malón de Chaide, de la Orden de
-San Agustín, español y vasco[4]— de que no están enteros en el cielo, pues
+San Agustín, español y vasco— de que no están enteros en el cielo, pues
 sólo está allá el alma, y aunque no pueden tener pena porque ven a
 Dios, en quien inefablemente se gozan, con todo eso parece que no están
 del todo contentos. Estarlo han cuando se vistieren de sus propios
@@ -255,6 +281,8 @@ definida y clara como para nosotros. Y este sacramento de la Eucaristía
 es el inmortalizador por excelencia y el eje, por lo tanto, de la
 piedad popular católica. Y si cabe decirlo, el más específicamente
 religioso.
+dinglich
+ex opere operato
 Porque lo específico religioso católico es la inmortalización y no
 la justificación al modo protestante. Esto es más bien ético. Y es en
 Kant, en quien el protestantismo, mal que pese a los ortodoxos de él,
@@ -308,6 +336,11 @@ la certeza de la vida eterna, es inaplicable teológicamente, mientras
 no se muestre en la experiencia presente posible esa relación de fin»
 (Rechtfertigung und Versöhnung,
 III, cap. VII, 52). Todo esto es muy racional, pero...
+Jenseitigkeit
+Diesseitigkeit
+Aufklärung
+Historia da civilasação iberica
+Rechtfertigung und Versöhnung
 En la primera edición de los Loci
 communes, de Melanchton, la de 1521, la primera obra teológica
 luterana, omite su autor las especulaciones trinitaria y cristológica,
@@ -317,7 +350,7 @@ comercio del cristiano con Dios (Der
 Verkehr des Christen mit Gott), libro cuyo primer capítulo trata
 de la oposición entre la mística y la religión cristiana, y que es, en
 sentir de Harnack, el más perfecto manual luterano, nos dice en otra
-parte,[5]
+parte,
 refiriéndose a esa especulación cristológica —o atanasiana—, que
 «el conocimiento efectivo de Dios y de Cristo en que vive la fe es
 algo enteramente distinto. No debe hallar lugar en la doctrina cristiana nada que no pueda
@@ -335,6 +368,13 @@ cristiano con Dios, todo se le vuelve hablarnos de confianza en Dios,
 de paz en la conciencia y de una seguridad en la salvación, que no es
 precisamente y en rigor la certeza de la vida perdurable, sino más bien
 de la remisión de los pecados.
+Loci
+communes
+Dr.
+Hermann
+Der
+Verkehr des Christen mit Gott
+doctrina sacra
 Y en un teólogo protestante, en Ernesto Troeltsch, he leído que lo
 más alto que el protestantismo ha producido en el orden conceptual
 es en el arte de la música, donde le ha dado Bach su más poderosa
@@ -368,6 +408,11 @@ otros estorba la propia perpetuación? La moral ascética es una moral
 negativa. Y, en rigor, lo importante es no morirse, péquese o no. Ni
 hay que tomar muy a la letra, sino como una efusión lírica y más bien
 retórica, aquello de nuestro célebre soneto
+Theologia deutsch
+No me mueve, mi Dios, para quererte
+el cielo que me tienes prometido,
+No me mueve, mi Dios, para quererte
+el cielo que me tienes prometido,
 No me mueve, mi Dios, para quererte
 el cielo que me tienes prometido,
 y lo que sigue.
@@ -410,6 +455,7 @@ nada que aprender de
 la ciencia moderna, natural o histórica, y que estuviese en disposición
 y en derecho de ejercer por sí misma una inspección directa y absoluta
 sobre todo el trabajo del espíritu humano». (Autour d’un petit livre, páginas 211-212.)
+Autour d’un petit livre
 Y así tiene que ser y así es en su lucha con el modernismo de que
 fué Loisy doctor y caudillo.
 La lucha reciente contra el modernismo kantiano y fideísta es una
@@ -427,6 +473,7 @@ milagro moral, y nosotros, como los judíos, queremos señales, algo
 que se pueda agarrar con todas las potencias del alma y con todos
 los sentidos del cuerpo. Y con las manos y los pies y la boca, si es
 posible.
+Dogme et Critique
 Pero ¡ay! que no lo conseguimos; la razón ataca, y la fe, que
 no se siente sin ella segura, tiene que pactar con ella. Y de aquí
 vienen las trágicas contradicciones y las desgarraduras de conciencia.
@@ -443,16 +490,27 @@ racionalistas. ¡Cuán lejos del il faut
 s’abêtir, de Pascal, y de aquel «la razón humana ama el absurdo»,
 de nuestro Donoso Cortés, que debió de aprenderlo del gran José de
 Maistre!
+motiva credibilitatis
+rationale obsequium
+fides praecedit
+rationem
+per fidem ad
+intellectum
+credo ut intelligam
+et sepultus resurrexit, certum est quia impossibile est!
+credo quia absurdum!
+il faut
+s’abêtir
 Y buscóse como primera piedra de cimiento la autoridad de la
 tradición y la revelación de la palabra de Dios, y se llegó hasta
 aquello del consentimiento unánime. Quod
 apud multos unum invenitur non est erratum, sed traditum, dijo
 Tertuliano, y Lamennais añadió, siglos más tarde, que «la certeza,
 principio de la vida y de inteligencia... es, si se me permite la
-expresión, un producto social».[6] Pero aquí, como en tantas otras cosas, dió la
+expresión, un producto social». Pero aquí, como en tantas otras cosas, dió la
 fórmula suprema aquel gran católico del catolicismo popular y vital,
 el conde José de Maistre, cuando escribió: «no creo que sea posible
-mostrar una sola opinión universalmente útil que no sea verdadera».[7] Esta
+mostrar una sola opinión universalmente útil que no sea verdadera». Esta
 es la fija católica: deducir la verdad de un principio de su bondad
 o utilidad suprema. ¿Y qué más útil, más soberanamente útil, que no
 morírsenos nunca el alma? «Como todo sea incierto, o hay que creer a
@@ -464,6 +522,8 @@ eterna Sabiduría una sola palabra de qué era el amor; y al contestarle:
 segura ni con el consentimiento de los demás, ni con la tradición, ni
 bajo la autoridad.
 Busca el apoyo de su enemiga la razón.
+Quod
+apud multos unum invenitur non est erratum, sed traditum
 Y así se fraguó la teología escolástica, y saliendo de ella
 su criada, la ancilla theologiae, la
 filosofía escolástica también, y esta criada salió respondona. La
@@ -481,6 +541,7 @@ se toma el cuerpo y sangre de Nuestro Señor Jesucristo; hay que pasar
 por todo eso de la transustanciación, y la sustancia separada de los
 accidentes, rompiendo con toda la concepción racional moderna de la
 sustancialidad.
+ancilla theologiae
 Pero para eso está la fe implícita, la fe del carbonero, la de
 los que, como Santa Teresa (Vida, capítulo XXV, 2), no
 quieren aprovecharse de teología. «Eso no me lo preguntéis a mí que
@@ -497,6 +558,9 @@ adquirir un conocimiento íntimo de la fe cristiana según la norma de
 la doctrina eclesiástica. Y arraigóse cada vez más la idea de que
 el cristianismo era la revelación de lo ininteligible». Y así es en
 verdad.
+Vida
+reservoir instead of river
+Dogmengeschichte
 Y ¿por qué fué esto? Porque la fe, esto es: la vida, no se sentía
 ya segura de sí misma. No le bastaba ni el tradicionalismo ni el
 positivismo teológico de Duns Escoto; quería racionalizarse. Y buscó
@@ -514,12 +578,12 @@ la ha demostrado irrefutablemente. Aunque aquí acaso quepa decir lo de
 Pohle: «Si la salvación eterna dependiera de los axiomas matemáticos,
 habría que contar con que la más odiosa sofistería humana habríase
 vuelto ya contra su validez universal con la misma fuerza con que ahora
-contra Dios, el alma y Cristo».[8]
+contra Dios, el alma y Cristo».
 Y es que el catolicismo oscila entre la mística, que es experiencia
 íntima del Dios vivo en Cristo, experiencia intrasmisible, y cuyo
 peligro es, por otra parte, absorber en Dios la propia personalidad, lo cual no salva
 nuestro anhelo vital, y entre el racionalismo a que combate (Véase
-Weizsäcker, obra citada); oscila entre ciencia
+Weizsäcker, ); oscila entre ciencia
 religionizada y religión cientificada. El entusiasmo apocalíptico fué
 cambiando poco a poco en misticismo neoplatónico, a que la teología
 hizo arredrar. Temíase los excesos de la fantasía, que suplantaba a la
@@ -530,7 +594,7 @@ católica un sistema de contradicciones, mejor o peor concordadas. La
 Trinidad fué un cierto pacto entre el monoteísmo y el politeísmo, y
 pactaron la humanidad y la divinidad en Cristo, la naturaleza y la
 gracia, ésta y el libre albedrío, éste con la presciencia divina, etc.
-Y es que acaso, como dice Hermann (loco citato), «en cuanto se desarrolla un pensamiento
+Y es que acaso, como dice Hermann (), «en cuanto se desarrolla un pensamiento
 religioso en sus consecuencias lógicas, entra en conflicto con otros
 que pertenecen igualmente a la vida de la religión». Que es lo que le
 da al catolicismo su profunda dialéctica vital. Pero ¿a qué costa?
@@ -538,7 +602,7 @@ A costa, preciso es decirlo, de oprimir las necesidades mentales de
 los creyentes en uso de razón adulta. Exígeseles que crean o todo o
 nada, que acepten la entera totalidad de la dogmática, o que se pierda
 todo mérito si se rechaza la mínima parte de ella. Y así resulta lo
-que el gran predicador unitariano Channing decía,[9] y es que tenemos en
+que el gran predicador unitariano Channing decía, y es que tenemos en
 Francia y España multitudes que han pasado de rechazar el papismo
 al absoluto ateísmo, porque «el hecho es que las doctrinas falsas y
 absurdas, cuando son expuestas, tienen natural tendencia a engendrar escepticismo en
@@ -547,6 +611,7 @@ creer demasiado poco que aquellos que empezaron por creer demasiado (believing t
 terrible peligro, en creer demasiado. ¡Aunque no!, el terrible peligro
 está en otra parte, y es en querer creer con la razón y no con la
 vida.
+believing too much
 La solución católica de nuestro problema, de nuestro único problema
 vital, del problema de la inmortalidad y salvación eterna del alma
 individual, satisface a la voluntad, y, por lo tanto, a la vida; pero

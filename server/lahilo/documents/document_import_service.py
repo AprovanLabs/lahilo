@@ -14,7 +14,7 @@ from .document_reader import (
     MappingFile,
 )
 from .document import DocumentParser, Document, get_lang_and_variant_from_lang
-from language import DictionaryFactory, SUPPORTED_LANGUAGE_PAIRS
+from lahilo.language import DictionaryFactory, SUPPORTED_LANGUAGE_PAIRS
 
 
 logging.getLogger().setLevel(logging.INFO)
@@ -39,14 +39,18 @@ class DocumentImportService:
         self.document_reader = document_reader
         self.dictionary_factory = dictionary_factory
 
-        self.documents_dir = documents_dir
+        self.documents_dir = str(documents_dir).removesuffix("/") + "/"
 
-    def import_all(self):
+    def import_all(self, disable_download: bool = False):
         for document_id, document_indices in self.document_import_reader.get_all():
-            self._import_document(
-                document_id,
-                document_indices=document_indices,
-            )
+            try:
+                self._import_document(
+                    document_id,
+                    document_indices=document_indices,
+                    download=not disable_download,
+                )
+            except Exception:
+                logging.exception("Failed to import '%s'", document_id)
 
     def import_doc(self, document_id: str, **kwargs):
         document_indices = self.document_import_reader.get_index(
@@ -59,11 +63,78 @@ class DocumentImportService:
             **kwargs,
         )
 
-    def write_all_sections(self):
+    def write_all_sections_from_index(self):
         for document_id, document_indices in self.document_import_reader.get_all():
             documents = self._read_all(document_id, document_indices)
             for document, doc_index in documents:
-                self._write_sections(document_id, document, doc_index)
+                try:
+                    self._write_sections(document_id, document, doc_index)
+                except Exception:
+                    pass
+
+    def write_all_sections(self):
+        for document_overview in self.document_reader.get_all():
+            try:
+                document = self.document_reader.read(
+                    document_id=document_overview.id,
+                    lang=document_overview.lang,
+                )
+                logging.info("Writing sections for '%s'", document.title)
+                doc_index = DocumentIndex(
+                    **{
+                        **document.dict(),
+                        **document_overview,
+                    }
+                )
+                self._write_sections(doc_index.id, document, doc_index)
+            except Exception:
+                pass
+
+    def update_all_mapping(self):
+        docs = dict()
+
+        for document_overview in self.document_reader.get_all():
+            document_id = document_overview.id
+            lang = document_overview.lang
+
+            try:
+                document = self.document_reader.read(document_id=document_id, lang=lang)
+                doc_index = DocumentIndex(
+                    **{**document.dict(), **document_overview},
+                )
+
+                if doc_index.id not in docs:
+                    docs[doc_index.id] = []
+
+                docs[doc_index.id].append((document, doc_index))
+            except Exception:
+                pass
+
+        for document_id, documents in docs.items():
+            self._update_mapping(document_id, documents)
+
+    def update_all_meta(self):
+        for document_meta in self.document_reader.get_all():
+            to_langs = document_meta.to_langs
+
+            document_index = DocumentIndex(**document_meta)
+            document = self.document_reader.read(
+                document_id=document_index.id,
+                lang=document_index.lang,
+            )
+
+            logging.info(
+                "Updating meta for '%s/%s'",
+                document_index.lang,
+                document_index.id,
+            )
+
+            self._write_meta(
+                document_index.id,
+                languages=set(to_langs),
+                doc=document,
+                doc_index=document_index,
+            )
 
     def get_mapping(
         self,
@@ -112,6 +183,7 @@ class DocumentImportService:
         document_id: str,
         *,
         languages: Set[str],
+        doc: Document,
         doc_index: DocumentIndex,
     ):
         lang_, variant = get_lang_and_variant_from_lang(doc_index.lang)
@@ -131,8 +203,12 @@ class DocumentImportService:
         with open(path, "w") as meta_f:
             meta = {
                 **doc_index.dict(),
+                **doc.dict(exclude={"chapters", "creator", "identifier"}),
                 "file_name": DocumentFile.file_name,
                 "to_langs": list(languages - set([doc_index.lang])),
+                "url": doc.url or doc_index.url,
+                "id": document_id,
+                "num_chapters": doc.num_chapters,
             }
             meta_f.write(json.dumps([meta]))
 
@@ -211,15 +287,42 @@ class DocumentImportService:
             return
 
         documents = self._read_all(document_id, document_indices)
-        languages = set([doc_index.lang for _, doc_index in documents])
 
         for document, doc_index in documents:
             self._write_sections(document_id, document, doc_index)
+
+        if len(documents) == 1:
+            (doc, doc_index) = documents[0]
+            self._write_meta(
+                document_id,
+                languages=set(),
+                doc=doc,
+                doc_index=doc_index,
+            )
+
+        self._update_mapping(document_id, documents)
+
+    def _update_mapping(
+        self,
+        document_id: str,
+        documents: List[
+            Tuple[
+                Document,
+                DocumentIndex,
+            ]
+        ],
+    ):
+        languages = set([doc_index.lang for _, doc_index in documents])
 
         for (doc1, doc1_index), (doc2, doc2_index) in itertools.combinations(
             documents,
             2,
         ):
+            # Prefer shorter number of chapters -> longer number of chapters
+            if doc2.num_chapters < doc1.num_chapters:
+                doc1, doc2 = doc2, doc1
+                doc1_index, doc2_index = doc2_index, doc1_index
+
             if doc2.lang not in SUPPORTED_LANGUAGE_PAIRS.get(doc1.lang):
                 doc1, doc2 = doc2, doc1
                 doc1_index, doc2_index = doc2_index, doc1_index
@@ -240,6 +343,7 @@ class DocumentImportService:
             self._write_meta(
                 document_id,
                 languages=languages,
+                doc=doc1,
                 doc_index=doc1_index,
             )
             self._write_mapping(
@@ -255,6 +359,7 @@ class DocumentImportService:
             self._write_meta(
                 document_id,
                 languages=languages,
+                doc=doc2,
                 doc_index=doc2_index,
             )
             self._write_mapping(

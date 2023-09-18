@@ -18,6 +18,7 @@ no los individuos aislados, porque si hay sentimiento y concepto
 colectivo, social, es el de Dios, aunque el individuo lo individualice
 luego. La filosofía puede tener, y de hecho tiene, un origen individual; la teología
 es necesariamente colectiva.
+timor fecit deos
 La doctrina de Schleiermacher que pone el origen, o más bien
 la esencia del sentimiento religioso, en el inmediato y sencillo
 sentimiento de dependencia, parece ser la explicación más profunda y
@@ -83,6 +84,10 @@ Testamento Iahwé Zebahât, el Jehová de los ejércitos de Israel. Era
 en el campo de batalla donde se sentía más claramente la presencia
 de Jehová; pero en las naciones primitivas, el caudillo de tiempo de
 guerra es también el juez natural en tiempo de paz.»
+The
+Prophets of Israel
+Dios pelea
+Iahwé Zebahât
 Dios, el Dios único, surgió, pues, del sentimiento de divinidad en
 el hombre como Dios guerrero, monárquico y social. Se reveló al pueblo,
 no a cada individuo. Fué el Dios de un pueblo y exigía celoso se le
@@ -110,6 +115,11 @@ no son, en el fondo, sino un intento vano de determinar su esencia;
 porque, como hacía muy bien notar Vinet, la existencia se saca de la
 esencia; y decir que Dios existe, sin decir qué es Dios y cómo es,
 equivale a no decir nada.
+ens summum
+primum movens
+viae
+negationis,
+eminentiae, causalitatis
 Y este Dios, por eminencia y negación o remoción de cualidades
 finitas, acaba por ser un Dios impensable, una pura idea, un Dios de
 quien, a causa de su excelencia misma ideal, podemos decir que no es
@@ -120,6 +130,8 @@ inaccesible en la que se dice habita Dios». El Dios antropomórfico y
 sentido, al ir purificándose de atributos humanos, y como tales finitos
 y relativos y temporales, se evapora en el Dios del deísmo o del
 panteísmo.
+Deus
+propter excellentiam non inmerito nihil vocatur
 Las supuestas pruebas clásicas de la existencia de Dios refiérense
 todas a este Dios-Idea, a este Dios lógico, al Dios por remoción, y
 de aquí que en rigor no prueben nada, es decir, no prueban más que la
@@ -167,6 +179,8 @@ que, echando al azar caracteres de imprenta, no puede salir compuesto
 el Quijote. Saldría compuesta cualquier otra cosa que
 llegaría a ser un Quijote para los que a ella tuviesen que atenerse y
 en ella se formasen y formaran parte de ella.
+Quijote
+Quijote
 Esa ya clásica supuesta prueba redúcese, en el fondo, a hipostatizar
 o sustantivar la explicación o razón de un fenómeno, a decir que la
 Mecánica hace el movimiento, la Biología la vida, la Filología el
@@ -231,6 +245,9 @@ llamarla racional en el caso de que creyésemos que la razón es el
 consentimiento, más o menos unánime, de los pueblos, el sufragio
 universal, en el caso de que hiciésemos razón a la vox populi que se dice ser vox
 Dei.
+vox populi
+vox
+Dei
 Así lo creía aquel trágico y ardiente Lamennais, el que dijo que
 la vida y la verdad no son sino una sola y misma cosa —¡ojalá!—,
 y que declaró a la razón una, universal, perpetua y santa. (Essai sur l’indifférence, IVe
@@ -245,6 +262,15 @@ neminem omnes fefellerunt.— ¡Ojalá! Y así se acaba en lo de Cicerón
 II, 5 y 6) de que hay que creer a nuestros mayores, aun sin que nos den
 razones maioribus autem nostris, etiam nulla
 ratione reddita credere.
+Essai sur l’indifférence
+e
+aut omnibus credendum est aut nemini
+in Paneg. Trajani
+nemo omnes,
+neminem omnes fefellerunt
+De natura deorum
+maioribus autem nostris, etiam nulla
+ratione reddita credere
 Sí, supongamos que es universal y constante esa opinión de los
 antiguos que nos dice que lo divino penetra a la Naturaleza toda, y
 que sea un dogma paternal, πάτριος
@@ -259,6 +285,13 @@ de la colección Die Kultur der
 Gegenwart, editada por P. Hinneberg), «que si hay un Dios, no
 se ha dejado sin indicársenos de algún modo, y quiere ser hallado por
 nosotros»?
+πάτριος
+δόξα
+Metaphysica
+Christliche systematische Dogmatik
+Systematische christliche Religion
+Die Kultur der
+Gegenwart
 Piadoso deseo, sin duda, pero no razón en su estricto sentido, como
 no le apliquemos la sentencia agustiniana, que tampoco es razón, de
 «pues que me buscas, es que me encontraste», creyendo que es Dios quien
@@ -277,6 +310,8 @@ al Dios paciente que sufre y anhela en nosotros y con nosotros, al
 Padre de Cristo, al que no se puede ir sino por el Hombre, por su
 Hijo (v. Juan, XIV, 6), y cuya revelación es histórica, o si se quiere
 anecdótica, pero no filosófica, no categórica.
+Crítica de la razón práctica
+ens summum
 El consentimiento
 unánime —¡supongámoslo así!— de los pueblos, o sea el universal anhelo
 de las almas todas humanas que llegaron a la conciencia de su humanidad
@@ -292,6 +327,9 @@ es sino la subjetividad objetivada o la personalidad universalizada—,
 que es más que mera idea, y antes que razón es voluntad. Dios es Amor,
 esto es, Voluntad. La razón, el Verbo, deriva de Él; pero Él, el Padre,
 es, ante todo, Voluntad.
+ens
+summum
+primum movens
 «No cabe duda alguna —escribe Ritschl (Rechtfertigung und Versöhnung, III, cap. V)—, que la
 personalidad espiritual de Dios se estimaba muy imperfectamente en la
 antigua teología al limitarla a las funciones de conocer y querer.
@@ -305,6 +343,8 @@ Dios lógico, obtenido via negationis, era
 un Dios que, en rigor, ni amaba ni odiaba, porque ni gozaba ni sufría,
 un Dios sin pena ni gloria, inhumano, y su justicia una justicia
 racional o matemática, esto es, una injusticia.
+Rechtfertigung und Versöhnung
+via negationis
 Los atributos del Dios vivo, del Padre de Cristo, hay que
 deducirlos de su revelación histórica en el Evangelio y en la conciencia de cada uno
 de los creyentes cristianos, y no de razonamientos metafísicos que sólo
@@ -371,11 +411,16 @@ su medida se hace Dios para él, hay un Dios colectivo, social, humano,
 resultante de las imaginaciones todas humanas que le imaginan. Porque
 Dios es y se revela en la colectividad. Y es Dios la más rica y más
 personal concepción humana.
+Deus ipse
+se fecit
+Divinarum
+institutionum
 Nos dijo el Maestro de divinidad que seamos perfectos
 como es perfecto nuestro Padre que está en los cielos (Mat., V, 48), y en el orden del sentir y el pensar
 nuestra perfección consiste en ahincarnos porque nuestra imaginación
 llegue a la total imaginación de la humanidad de que formamos, en Dios,
 parte.
+Mat.
 Conocida es la doctrina lógica de la contraposición entre la
 extensión y la comprensión de un concepto, y como a medida que la
 una crece, la otra mengua. El concepto más extenso y a la par menos
@@ -417,6 +462,7 @@ de la fe es personal; es persona, porque incluye tres personas, puesto
 que la personalidad no se siente aislada. Una persona aislada deja de
 serlo. ¿A quién, en efecto, amaría? Y si no ama, no es persona. Ni cabe
 amarse a sí mismo siendo simple y sin desdoblarse por el amor.
+ens summum
 Fué el sentir a Dios como a Padre lo que trajo consigo la fe en la
 Trinidad. Porque un Dios Padre no puede ser un Dios soltero, esto es,
 solitario. Un padre
@@ -430,6 +476,14 @@ que puede añadirse el niño, que es neutro. Y de aquí para completar con
 la imaginación la necesidad sentimental de un Dios hombre perfecto,
 esto es, familia, el culto al Dios Madre, a la Virgen María, y el culto
 al niño Jesús.
+ánthropos
+aner
+homo
+ἄνθρωπος
+vir
+ἀνήρ
+mulier
+γυνή
 El culto a la Virgen, en efecto, la mariolatría, que ha ido poco
 a poco elevando en dignidad lo divino de la Virgen, hasta casi
 deificarla, no responde sino a la necesidad sentimental de que Dios sea
@@ -440,6 +494,8 @@ su concepción sin mancha de pecado original, lo que la pone ya entre la
 Humanidad y la Divinidad y más cerca de ésta que de aquélla. Y alguien
 ha manifestado su sospecha de que, con el tiempo, acaso se llegue a
 hacer de ella algo así como una persona divina más.
+θεοτόκος
+deipara
 Y tal vez no por esto la Trinidad se convirtiese en Cuaternidad.
 Si πνεῦμα, espíritu en griego,
 en vez de ser neutro fuese femenino, ¿quién sabe si no se hubiese
@@ -451,6 +507,9 @@ Espíritu Santo vendrá sobre ti», πνεῦμα
 piedad que sabe siempre plegar a sus deseos la especulación teológica. Y habríase hecho
 un trabajo dogmático paralelo al de la divinización de Jesús, el Hijo,
 y su identificación con el Verbo.
+πνεῦμα
+πνεῦμα
+ἅγιον ἐπελεύσεται ἐπὶ σέ
 De todos modos, el culto a la Virgen, a lo eterno femenino, o más
 bien a lo divino femenino, a la maternidad divina, acude a completar la
 personalización de Dios haciéndole familia.
@@ -476,6 +535,8 @@ acudimos a darle un Dios femenino y junto al Dios Padre hemos puesto
 a la Diosa Madre, a la que perdona siempre, porque como mira con amor
 ciego, ve siempre el fondo de la culpa y en ese fondo la justicia única
 del perdón...»
+Vida de Don Quijote y Sancho
+Pater familias
 A lo que debo ahora añadir que no sólo no podemos concebir al Dios
 vivo y entero como solamente varón, sino que no le podemos concebir como solamente
 individuo, como proyección de un yo solitario, fuera de sociedad, de
@@ -507,10 +568,21 @@ una persona viva a que se pueda sentir y con la que pueda por el amor
 comunicarse el hombre. Ese Dios que no es sino un adjetivo sustantivado, es un dios
 constitucional que reina, pero no gobierna; la Ciencia es su carta
 constitucional.
+Jupiter
+τοῖς θεοῖς εὔχομαι πᾶσι καὶ πάσαις
+θεός
+el
+ὁ
+θεός
+el
+lo
 Y en el propio paganismo greco-latino, la tendencia al monoteísmo
 vivo se ve en concebir y sentir a Zeus como padre, Ζεὺς πατήρ que le llama Homero, Iu-piter o sea
 Iu-pater entre los latinos, y padre de toda una dilatada familia de
 dioses y diosas que con él constituyen la Divinidad.
+Ζεὺς πατήρ
+Iu-piter
+Iu-pater
 De la conjunción del politeísmo pagano con el monoteísmo judaico,
 que había tratado por otros medios de salvar la personalidad de Dios,
 resultó el sentimiento del Dios católico, que es sociedad, como era
@@ -559,6 +631,8 @@ serie de los fenómenos mecánicos, pero no prueban que esa razón sea
 consciente de sí. Es una necesidad lógica, pero la necesidad lógica no
 prueba la necesidad teleológica o finalista. Y donde no hay finalidad
 no hay personalidad tampoco, no hay conciencia.
+ens
+realissimum
 El Dios, pues, racional, es decir el Dios que no es sino Razón del
 Universo, se destruye a sí mismo en nuestra mente en cuanto tal Dios,
 y sólo renace en
@@ -597,6 +671,8 @@ la teología. El viejo Padre de luengas barbas y melenas blancas, que
 aparece entre nubes llevando la bola del mundo en la mano, es más vivo
 y más verdadero que el ens realissimum de
 la teodicea.
+Cor.
+ens realissimum
 La razón es una fuerza analítica, esto es, disolvente, cuando
 dejando de obrar sobre la forma de las intuiciones, ya sean del
 instinto individual de conservación, ya del instinto social de
@@ -618,6 +694,7 @@ nosotros, vivimos en Dios, que es todo, y vive Dios en nosotros que sin
 Él, somos nada. La razón repite: ¡vanidad de vanidades, y todo vanidad!
 Y la imaginación replica: ¡plenitud de plenitudes, y todo plenitud! Y
 así vivimos la vanidad de la plenitud, o la plenitud de la vanidad.
+entera
 Y tan de las
 entrañas del hombre arranca esta necesidad vital de vivir un mundo
 ilógico, irracional, personal o divino, que cuantos no creen en Dios
@@ -635,6 +712,7 @@ su nombre y que se haga su voluntad —su voluntad, no su razón—, así
 en la tierra como en el cielo; mas sintiendo que su voluntad no
 puede ser sino la esencia de nuestra voluntad, el deseo de persistir
 eternamente.
+pater noster
 Y tal es el Dios del amor, sin que sirva el que nos pregunten como
 sea, sino que cada cual consulte a su corazón y deje a su fantasía
 que se lo pinte en las lontananzas del Universo, mirándole por sus
@@ -656,7 +734,7 @@ del alba, con aquella fuerza divina, decía: ¡Dime, te lo ruego, tu
 nombre! (Gén., XXXII, 29). Y oid lo
 que aquel gran predicador cristiano, Federico Guillermo Robertson,
 predicaba en la capilla de la Trinidad, de Brighton, el 10 de
-Junio de 1849, diciendo:[18] «Y esta es nuestra lucha —la
+Junio de 1849, diciendo: «Y esta es nuestra lucha —la
 lucha—. Que baje un hombre veraz a las profundidades de su propio
 ser y nos responda: ¿cuál es el grito que le llega de la parte más
 real de su naturaleza? ¿Es pidiendo el pan de cada día? Jacob pidió
@@ -668,6 +746,9 @@ existencia, no pronunció una sílaba respecto a él. ¿O es acaso esto:
 aunque humilde humanidad, la petición que surja en las horas más
 terrenales de nuestra religión puede ser esta de: ¡Salva mi alma!; pero
 en los momentos menos terrenales es esta otra: ¡Dime tu nombre!
+Gén.
+la
+primera
 «Nos movemos por un mundo de misterio, y la más profunda cuestión es
 la de cuál es el ser que nos está cerca siempre, a las veces sentido,
 jamás visto —que es lo que nos ha obsesionado desde la niñez con un
@@ -685,6 +766,7 @@ el sonido de mis propios anhelos que resuenan por el vasto vacío de
 la nada? ¿O he de llamarlas Dios, Padre, Espíritu, Amor? ¿Un ser vivo
 dentro o fuera de mí? Dime tu nombre, tú ¡terrible misterio del amor!
 Tal es la lucha de toda mi vida seria.»
+It or He?
 Así Robertson. A lo que he de hacer notar que: ¡dime tu nombre!,
 no es en el fondo otra cosa que: ¡salva mi alma! Le pedimos su nombre
 para que salve nuestra alma, para que salve el alma humana, para que
@@ -694,6 +776,13 @@ o cualquier otro nombre metafísico, no nos conformamos, pues sabemos
 que todo nombre metafísico es equis, y seguimos pidiéndole su nombre.
 Y sólo hay un nombre que satisfaga a nuestro anhelo, y este nombre es
 Salvador, Jesús. Dios es el amor que salva:
+ens realissimum
+For the loving worm within its clod,
+Were diviner than a loveless God
+Amid his worlds, I will dare to say.
+For the loving worm within its clod,
+Were diviner than a loveless God
+Amid his worlds, I will dare to say.
 For the loving worm within its clod,
 Were diviner than a loveless God
 Amid his worlds, I will dare to say.
@@ -702,9 +791,19 @@ terrón sería más divino que un dios sin amor entre sus mundos»,
 dice Roberto Browning (Christmas-Eve
 and Easter-Day). Lo divino es el amor, la voluntad personalizadora y
 eternizadora, la que siente hambre de eternidad y de infinitud.
+Christmas-Eve
+and Easter-Day
 Es a nosotros mismos, es nuestra eternidad lo que buscamos en
 Dios, es que nos divinice. Fué ese mismo Browning el que dijo
 (Saul en Dramatic Lyrics):
+Saul
+Dramatic Lyrics
+’Tis the weakness in strength, that I cry for! my
+flesh, that I seek
+In the Godhead!
+’Tis the weakness in strength, that I cry for! my
+flesh, that I seek
+In the Godhead!
 ’Tis the weakness in strength, that I cry for! my
 flesh, that I seek
 In the Godhead!
@@ -724,6 +823,7 @@ lo hay. La materia del conocimiento nos viene de fuera. ¿Y cómo es esa
 materia? Imposible saberlo, porque conocer es informar la materia, y no
 cabe, por lo tanto, conocer lo informe como informe. Valdría tanto como
 tener ordenado el caos.
+ex-sistere
 Este problema de la existencia de Dios, problema racionalmente
 insoluble, no es en el fondo sino el problema de la conciencia, de
 la ex-sistencia y no de la in-sistencia de la
@@ -735,6 +835,9 @@ el Universo existe para el hombre. Para el hombre o para una
 conciencia en el orden de la humana, de su misma naturaleza, aunque
 sublimada, de una conciencia que nos conozca, y en cuyo seno viva
 nuestro recuerdo para siempre.
+ex-sistencia
+in-sistencia
+para
 Acaso en un supremo y desesperado esfuerzo de resignación llegáramos
 a hacer, ya lo he dicho, el sacrificio de nuestra personalidad si
 supiéramos que al morir iba a enriquecer una Personalidad, una

@@ -1,36 +1,21 @@
-AL PROFESSORE
-CAV. BIAGIO INGROIA,
-PREZIOSO ALLEATO
-L’AUTORE RICONOSCENTE.
-
-
-
-
+PREFACE TO FIRST EDITION
 This translation is intended to supplement a work entitled “The Authoress
 of the Odyssey”, which I published in 1897. I could not give the whole
 “Odyssey” in that book without making it unwieldy, I therefore
 epitomised my translation, which was already completed and which I now publish
 in full.
-
-
 I shall not here argue the two main points dealt with in the work just
 mentioned; I have nothing either to add to, or to withdraw from, what I have
 there written. The points in question are:
-
-
 (1) that the “Odyssey” was written entirely at, and drawn entirely
 from, the place now called Trapani on the West Coast of Sicily, alike as
 regards the Phaeacian and the Ithaca scenes; while the voyages of Ulysses, when
 once he is within easy reach of Sicily, solve themselves into a periplus of the
 island, practically from Trapani back to Trapani, via the Lipari islands, the
 Straits of Messina, and the island of Pantellaria.
-
-
 (2) That the poem was entirely written by a very young woman, who lived at the
 place now called Trapani, and introduced herself into her work under the name
 of Nausicaa.
-
-
 The main arguments on which I base the first of these somewhat startling
 contentions, have been prominently and repeatedly before the English and
 Italian public ever since they appeared (without rejoinder) in the
@@ -47,8 +32,6 @@ reply, and shall confine myself to translating the “Odyssey” for
 English readers, with such notes as I think will be found useful. Among these I
 would especially call attention to one on xxii. 465-473 which Lord Grimthorpe
 has kindly allowed me to make public.
-
-
 I have repeated several of the illustrations used in “The Authoress of
 the Odyssey”, and have added two which I hope may bring the outer court
 of Ulysses’ house more vividly before the reader. I should like to
@@ -57,8 +40,6 @@ and was not observed by me till I developed the negative. In an appendix I have
 also reprinted the paragraphs explanatory of the plan of Ulysses’ house,
 together with the plan itself. The reader is recommended to study this plan
 with some attention.
-
-
 In the preface to my translation of the “Iliad” I have given my
 views as to the main principles by which a translator should be guided, and
 need not repeat them here, beyond pointing out that the initial liberty of
@@ -69,8 +50,6 @@ considered in a prose translation. That the reader, however, may see how far I
 have departed from strict construe, I will print here Messrs. Butcher and
 Lang’s translation of the sixty lines or so of the “Odyssey.”
 Their translation runs:
-
-
 Tell me, Muse, of that man, so ready at need, who wandered far and wide, after
 he had sacked the sacred citadel of Troy, and many were the men whose towns he
 saw and whose mind he learnt, yea, and many the woes he suffered in his heart
@@ -121,8 +100,6 @@ smoke leap upwards from his own land, hath a desire to die. As for thee, thine
 heart regardeth it not at all, Olympian! What! Did not Odysseus by the ships of
 the Argives make thee free offering of sacrifice in the wide Trojan land?
 Wherefore wast thou then so wroth with him, O Zeus?’
-
-
 The “Odyssey” (as every one knows) abounds in passages borrowed
 from the “Iliad”; I had wished to print these in a slightly
 different type, with marginal references to the “Iliad,” and had
@@ -137,8 +114,6 @@ referred to in MS.; I have also given an “Iliad” marked with all
 the Odyssean passages, and their references; but copies of both the
 “Iliad” and “Odyssey” so marked ought to be within easy
 reach of all students.
-
-
 Any one who at the present day discusses the questions that have arisen round
 the “Iliad” since Wolf’s time, without keeping it well before
 his reader’s mind that the “Odyssey” was demonstrably written
@@ -159,8 +134,6 @@ considerable reputations. Furthermore, and this perhaps is an advantage better
 worth securing, he will find that many puzzles of the “Odyssey”
 cease to puzzle him on the discovery that they arise from over-saturation with
 the “Iliad.”
-
-
 Other difficulties will also disappear as soon as the development of the poem
 in the writer’s mind is understood. I have dealt with this at some length
 in pp. 251-261 of “The Authoress of the Odyssey”. Briefly, the
@@ -171,18 +144,12 @@ Ulysses’ adventures as told by himself in Books ix.-xii. It consists of
 lines 1-79 (roughly) of Book i., of line 28 of Book v., and thence without
 intermission to the middle of line 187 of Book xiii., at which point the
 original scheme was abandoned.
-
-
 (2) The story of Penelope and the suitors, with the episode of
 Telemachus’ voyage to Pylos. This poem begins with line 80 (roughly) of
 Book i., is continued to the end of Book iv., and not resumed till Ulysses
 wakes in the middle of line 187, Book xiii., from whence it continues to the
 end of Book xxiv.
-
-
 In “The Authoress of the Odyssey”, I wrote:
-
-
 the introduction of lines xi., 115-137 and of line ix., 535, with the writing a
 new council of the gods at the beginning of Book v., to take the place of the
 one that was removed to Book i., 1-79, were the only things that were done to
@@ -191,11 +158,7 @@ the fact that the Muse, after being asked to sing of one subject, spend
 two-thirds of her time in singing a very different one, with a climax for which
 no-one has asked her. For roughly the Return occupies eight Books, and Penelope
 and the Suitors sixteen.
-
-
 I believe this to be substantially correct.
-
-
 Lastly, to deal with a very unimportant point, I observe that the Leipsic
 Teubner edition of 894 makes Books ii. and iii. end with a comma. Stops are
 things of such far more recent date than the “Odyssey,” that there
@@ -208,9 +171,6 @@ xiii., and [Greek] at the beginning of Book xvii. have no initial capitals, I
 cannot determine. No other Books of the “Odyssey” have initial
 capitals except the three mentioned unless the first word of the Book is a
 proper name.
-
-
 S. BUTLER.
-
-
 July 25, 1900.
+July

@@ -57,7 +57,14 @@ class GlossaryComparator:
 
             combined_definitions = []
             for definition in definitions[k]:
-                combined_definitions.append(clean(definition.definition))
+                try:
+                    combined_definitions.append(clean(definition.definition))
+                except Exception:
+                    combined_definitions.append(
+                        clean(
+                            definition.get("definition"),
+                        )
+                    )
 
             translated += " ".join(combined_definitions)
             translated += "\n"
@@ -68,13 +75,13 @@ class GlossaryComparator:
         translated_possibilities = self.translate_possibilities(original)
         cleaned_translation = clean(translated)
 
+        original_len = len(clean(original).split())
+        translated_len = len(cleaned_translation.split())
+
         similarity = context_diff_similarity(
             translated_possibilities,
             cleaned_translation,
         )
-
-        original_len = len(clean(original).split())
-        translated_len = len(cleaned_translation.split())
 
         # Weight by length
         if translated_len > original_len:

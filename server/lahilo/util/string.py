@@ -2,11 +2,15 @@ import re
 
 
 def clean(word: str) -> str:
-    return re.sub(
-        r"[,<.>\/?\n¿`~\!¡@#$%\^&\*()_\+=\-\[\{\]\}\\|;:]*",
-        "",
-        word.replace("\n", " ").strip(" '\""),
-    ).lower()
+    return (
+        re.sub(
+            r"[,<.>\/?\n¿`~\!¡@#$%\^&\*()_\+=\-\[\{\]\}\\|;:]*",
+            "",
+            word.replace("\n", " ").strip(" '\""),
+        )
+        .lower()
+        .strip()
+    )
 
 
 def is_basic(word: str) -> bool:

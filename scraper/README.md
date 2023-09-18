@@ -2,6 +2,15 @@
 
 ## Scrapers
 
+```sh
+python src/main.py --num-pages 1
+
+# Run match for specific book
+python src/match.py --input-pattern "source=*/lang=es-es/group=public/group_id=public-domain/document_id=public:public-domain:pg67092/index.json"
+```
+
+## APIs
+
 ### Project Gutenberg Scraper
 
 [openzim/gutenberg](https://github.com/openzim/gutenberg)
@@ -72,12 +81,6 @@ curl 'https://gutendex.com/books/28281/'
     "group_id": "demo"
   }
 ]
-```
-
-### Internet Archive API
-
-```sh
-python src/internet_archive_scraper.py
 ```
 
 ## Others

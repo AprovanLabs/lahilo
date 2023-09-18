@@ -2,7 +2,12 @@ EL PROBLEMA PRÁCTICO
 L’homme est périssable.—Il se peut; mais périssons en résistant,
     et, si le néant nous est reservé, ne faisons pas que ce soit une
     justice.
+L’homme est périssable.—Il se peut; mais périssons en résistant,
+    et, si le néant nous est reservé, ne faisons pas que ce soit une
+    justice.
 Sénancour: Obermann, lettre XC.
+Sénancour
+Obermann
 Varias veces, en el errabundo curso de estos ensayos, he definido,
 a pesar de mi horror a las definiciones, mi propia posición frente al
 problema que vengo examinando; pero sé que no faltará nunca el lector
@@ -35,6 +40,7 @@ de obrar, y la forja. Los que creemos móviles de nuestra conducta no
 suelen ser sino pretextos. La misma razón que uno cree que le impulsa
 a cuidarse para prolongar su vida, es la que en la creencia de otro le
 lleva a éste a pegarse un tiro.
+a posteriori
 No puede, sin embargo, negarse que los razonamientos, las ideas, no
 influyan en los actos humanos, y aun a las veces los determinen por
 un proceso análogo al de la sugestión en un hipnotizado, y es por la
@@ -81,6 +87,7 @@ considerar infundada la religión cristiana mientras no haya hecho la
 prueba de cumplir con sus prescripciones y mandamientos (v. Ritschl,
 Geschichte des Pietismus, lib.
 VII, 43).
+Geschichte des Pietismus
 ¿Cuál es nuestra verdad cordial y antirracional? La inmortalidad
 del alma humana, la de la persistencia sin término alguno de nuestra
 conciencia, la de la finalidad humana del Universo. ¿Y cuál su
@@ -101,6 +108,7 @@ de su forma negativa en la positiva diciendo: «Y si es la nada lo que
 nos está reservado, hagamos que sea una injusticia esto», y tendréis
 la más firme base de acción para quien no pueda o no quiera ser un
 dogmático.
+Obermann
 Lo irreligioso, lo demoniaco, lo que incapacita para la acción o
 nos deja sin defensa ideal contra nuestras malas tendencias, es el
 pesimismo aquel que
@@ -113,6 +121,8 @@ ese temor. Mefistófeles afirma que todo lo que nace merece hundirse,
 aniquilarse, pero no que se hunda o se aniquile, y nosotros afirmamos
 que todo cuanto nace merece elevarse, eternizarse, aunque nada de ello
 lo consiga. La posición moral es la contraria.
+denn alles was
+entsteht ist wert dass es zugrunde geht
 Sí, merece eternizarse todo, absolutamente todo, hasta lo malo
 mismo, pues lo que llamamos malo, al eternizarse perdería su maleza,
 perdiendo su temporalidad. Que la esencia del mal está en su
@@ -144,6 +154,12 @@ y se defiende, no puede decirse que sea tal pesimismo. Y desde luego no
 lo es, en rigor, el que reconoce que nada debe hundirse aunque se hunda
 todo, y lo es el que declara que se debe hundir todo aunque no se hunda
 nada.
+The
+Nation
+Un
+infierno dramático
+A dramatic
+Inferno
 El pesimismo, además, adquiere varios valores. Hay un pesimismo
 eudemonístico o económico, y es el que niega la dicha; le hay ético, y
 es el que niega el triunfo del bien moral; y le hay religioso, que es
@@ -168,6 +184,8 @@ unas instituciones y unos sentimientos sociales que el cristianismo
 fraguó y la fe en la inmortalidad del alma es en sus almas como un
 río soterraño, al que ni se ve ni se oye, pero cuyas aguas riegan las
 raíces de las acciones y de los propósitos de esos hombres.
+Anticipations
+to disregard... altogether
 Hay que confesar que no hay, en rigor, fundamento más sólido para
 la moralidad que el fundamento de la moral católica. El fin del hombre
 es la felicidad eterna, que consiste en la visión y goce de Dios por
@@ -198,6 +216,13 @@ tan indiferente a nuestro deber como a nuestra dicha, se le da tan poco
 de nuestra moralidad como de nuestra felicidad. No sé que Júpiter,
 Urano o Sirio se dejen alterar en su curso, porque cumplamos o no con
 nuestro deber, más que por que seamos o no felices.
+Wir sind nicht auf der Welt,
+um glücklich zu sein, sondern um unsere Schuldigkeit zu tun.
+para
+um
+etwas
+para
+para
 Consideraciones éstas que habrán de parecer de una ridícula
 vulgaridad y superficialidad de dilettante, a los pedantes esos. (El
 mundo intelectual se divide en dos clases: dilettantes de un lado y
@@ -209,6 +234,9 @@ Sí, esos hombres culturales se resignan, pero quedamos unos cuantos
 pobrecitos salvajes que no nos podemos resignar. No nos resignamos a la
 idea de haber de desaparecer un día, y la crítica del gran Pedante no
 nos consuela.
+dilettante
+dilettantes
+Praeludien
 Lo sensato, a lo sumo, es aquello de Galileo Galilei, cuando decía:
 «Dirá alguien acaso que es acerbísimo el dolor de la pérdida de la
 vida, más yo diré que es menor que los otros; pues quien se despoja de
@@ -225,11 +253,27 @@ desesperación? Harta desgracia tiene con ella.
 Pero de
 todos modos, tomemos el lema calderoniano en su La vida es
 sueño:
+La vida es
+sueño
+que estoy soñando y que quiero
+obrar bien, pues no se pierde
+el hacer bien aun en sueños.
+que estoy soñando y que quiero
+obrar bien, pues no se pierde
+el hacer bien aun en sueños.
 que estoy soñando y que quiero
 obrar bien, pues no se pierde
 el hacer bien aun en sueños.
 ¿De veras no se pierde? ¿Lo sabía Calderón?
 Y añadía:
+Acudamos a lo eterno
+que es la fama vividora
+donde ni duermen las dichas
+ni las grandezas reposan.
+Acudamos a lo eterno
+que es la fama vividora
+donde ni duermen las dichas
+ni las grandezas reposan.
 Acudamos a lo eterno
 que es la fama vividora
 donde ni duermen las dichas
@@ -250,6 +294,8 @@ de hacer una verdad práctica el hecho teórico —si es que esto de hecho
 teórico no envuelve una contradicción in
 adiecto— de que es cada uno de nosotros único e irreemplazable, de que
 no pueda llenar otro el hueco que dejemos al morirnos.
+in
+adiecto
 Cada hombre es, en efecto, único e insustituíble; otro yo no puede
 darse; cada uno de nosotros —nuestra alma, no nuestra vida— vale por
 el Universo todo. Y digo el espíritu y no la vida, porque el valor,
@@ -282,6 +328,7 @@ Sin que se deba tratar acaso tanto de buscar aquella vocación que más
 crea uno que se le acomoda y cuadra, cuanto de hacer vocación del
 menester en que la suerte o la Providencia o nuestra voluntad nos han
 puesto.
+officium
 El más grande servicio acaso que Lutero ha rendido a la civilización
 cristiana, es el de haber establecido el valor religioso de la
 propia profesión civil, quebrantando la noción monástica y medieval
@@ -303,6 +350,7 @@ cada uno de nosotros, aun los ateos: ¡soy cristiano! Y ello
 exige civilizar el cristianismo, esto es, hacerlo civil
 deseclesiastizándolo, que fué la labor de Lutero, aunque luego él, por
 su parte, hiciese iglesia.
+civilizar
 The right man in the right place, dice
 una sentencia inglesa: el hombre que conviene en el puesto que le
 conviene. A lo que cabe replicar: ¡zapatero, a tus zapatos! ¿Quién sabe
@@ -311,6 +359,7 @@ sabe él mejor que los demás? ¿Lo saben los demás mejor que él? ¿Quién
 mide capacidades y aptitudes? Lo religioso es, sin duda, tratar de
 hacer que sea nuestra vocación el puesto en que nos encontramos, y, en
 último caso, cambiarlo por otro.
+The right man in the right place
 Este de la propia vocación, es acaso el más grave y más hondo
 problema social, el que está en la base de todos ellos. La llamada por
 antonomasia cuestión social, es acaso más que un problema de reparto
@@ -379,6 +428,7 @@ cumplen con su oficio sino para eso que se llama vulgarmente cumplir
 —para cumplir, frase terriblemente inmoral—, para salir del
 paso, para hacer que se hace, para dar pretexto y no justicia al
 emolumento, sea de dinero o de otra cosa.
+para cumplir
 Aquí tenéis un zapatero que vive de hacer zapatos, y que los hace
 con el esmero preciso para conservar su clientela y no perderla. Ese
 otro zapatero vive en un plano espiritual algo más elevado, pues que
@@ -395,6 +445,7 @@ calzado pensando en ahorrarles toda molestia y que no fuese el cuidado
 de los pies lo que les impidiera vagar a la contemplación de las más
 altas verdades; les hizo el calzado por amor a ellos y por amor a Dios
 en ellos, se lo hizo por religiosidad.
+les
 Adrede he escogido este ejemplo, que acaso os parezca pedestre. Y
 es porque el sentimiento, no ya ético, sino religioso, de nuestras
 respectivas zapaterías, anda muy bajo.
@@ -627,6 +678,7 @@ donde abraces y
 te alargues y muchos corazones a que quemes lloras!» El que ama al
 prójimo, le quema el corazón, y el corazón, como la leña fresca, cuando
 se quema, gime y destila lágrimas.
+Trabalhos de Jesus
 Y el hacer eso es generosidad, una de las dos virtudes madres que
 surgen cuando se vence a la inercia, a la pereza. Las más de nuestras
 miserias vienen de avaricia espiritual.
@@ -648,6 +700,7 @@ sí que es moral de esclavos, pues sólo el esclavo canta a la libertad
 anárquica. ¡Anarquismo, no!, sino panarquismo; no aquello de
 ni Dios ni amo, sino todos dioses y amos todos, todos esforzándose por
 divinizarse, por inmortalizarse. Y para ello dominando a los demás.
+panarquismo
 ¡Y hay tantos modos de dominar! A las veces, hasta pasivamente, al
 parecer al menos, se cumple con esta ley de vida. El acomodarse al
 ámbito, el imitar, el ponerse uno en lugar de otro, la simpatía, en fin, además de ser una
@@ -678,6 +731,7 @@ They also serve who only stand and wait.
 Sí, también le sirven los que sólo se están aguardándole, pero es
 cuando le aguardan apasionadamente, hambrientamente, llenos de anhelo
 de inmortalidad en Él.
+They also serve who only stand and wait.
 Y hay que imponerse, aunque sólo sea por la paciencia. «Mi vaso es
 pequeño, pero bebo en mi vaso» —decía un poeta egoísta y de un pueblo de avaros—. No, en mi
 vaso beben todos, quiero que todos beban de él; se lo doy, y mi vaso
@@ -716,6 +770,8 @@ cartujo solitario, a la del eremita, que huye del mundo —llevándolo
 acaso consigo— para vivir sólo y a solas con un Dios sólo también y
 solitario; no a la del dominico inquisidor, que recorre la Provenza a
 quemar corazones de albigenses.
+Diálogos de la conquista del
+reino de Dios
 «¡Que lo haga todo Dios!» —dirá alguien—; pero es que si el hombre
 se cruza de brazos, Dios se echa a dormir.
 Esa moral cartujana y la otra moral científica, la que sacan de
@@ -729,6 +785,8 @@ y todo lo que está fuera de esto es engaño de los sentidos, por
 lo cual el mayor criminal es, en el fondo, inocente y un hombre
 bondadoso, un santo.» Así Kierkegaard (Afsluttende, etc., II, II, cap IV,
 sect. II, A.)
+Afsluttende
+II
 ¿Y se comprende, por otra parte, que se quiera ganar la otra vida,
 la eterna, renunciando a ésta, a la temporal? Si algo es la otra vida,
 ha de ser continuación de ésta, y sólo como continuación, más o menos
@@ -750,6 +808,8 @@ misma fe, los ángeles, hasta los más encumbrados, adoran a la Virgen,
 símbolo supremo de la Humanidad terrena. No es, pues, el ideal angélico
 un ideal cristiano, y desde luego no lo es humano, ni puede serlo. Es,
 además, un ángel algo neutro, sin sexo y sin patria.
+Das Heilige
+Präludien
 No nos cabe sentir la otra vida, la vida eterna, lo he repetido ya
 varias veces, como una vida de contemplación angélica; ha de ser vida
 de acción. Decía Goethe que «el hombre debe creer en la inmortalidad;
@@ -767,6 +827,7 @@ justicia es divina y gratuita, no natural. Y agregaba Goethe: «No
 sabría empezar nada con una felicidad eterna; si no me ofreciera nuevas tareas y
 nuevas dificultades a que vencer». Y así es, la ociosidad contemplativa
 no es dicha.
+so ist die Natur verpflichtet
 Mas, ¿no tendrá alguna justificación la moral eremítica, cartujana,
 la de la Tebaida? ¿No se podrá, acaso, decir que es menester se
 conserven esos tipos de excepción para que sirvan de eterno modelo a
@@ -799,6 +860,7 @@ y elementos?» decía en su Vida Santa Teresa. Era el
 ansia pauliniana de libertad, de sacudirse de la ley externa, que era
 bien dura, y, como decía el Maestro Fray Luis de León, bien cabezuda
 entonces.
+Vida
 ¿Pero lograron libertad así? Es muy dudoso que la lograran, y hoy
 imposible. Porque la verdadera libertad no es esa de sacudirse de la
 ley externa; la libertad es la conciencia de la ley. Es libre no el que
@@ -888,6 +950,7 @@ dos cosas distintas. Puede ser ciencia la virtud, ciencia de saber
 conducirse bien, sin que por eso toda otra ciencia sea virtud. Ciencia
 es la de Maquiavelo; y no puede decirse que su virtú sea virtud moral siempre. Sabido es, además, que no
 son mejores ni los más inteligentes, ni los más instruidos.
+virtú
 No, no, no; ni la fisiología enseña a digerir, ni la lógica a
 discurrir, ni la estética a sentir la belleza o a expresarla, ni la
 ética a ser bueno. Y menos mal si no enseña a ser hipócrita; porque la
@@ -941,6 +1004,7 @@ específicamente católicas, y significa en gran parte la invasión, o
 más bien la persistencia del misticismo católico en el seno del racionalismo
 protestante. Y así se explica que se krausizaran aquí hasta no pocos
 pensadores católicos.
+Geschichte der Pietismus
 Y puesto que los españoles somos católicos, sepámoslo o no lo
 sepamos, queriéndolo o sin quererlo, y aunque alguno de nosotros
 presuma de racionalista o de ateo, acaso nuestra más honda labor de

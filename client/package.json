@@ -7,7 +7,7 @@
   },
   "version": "0.1.0",
   "dependencies": {
-    "@capacitor/android": "^4.8.0",
+    "@capacitor/android": "4.8.1",
     "@capacitor/core": "^4.8.0",
     "@radix-ui/react-select": "^1.2.1",
     "@radix-ui/react-tabs": "1.0.4",
@@ -43,6 +43,7 @@
   },
   "scripts": {
     "start": "REACT_APP_MODE=local PORT=4200 env-cmd -f .env.local react-scripts start",
+    "start:android": "npx cap run android",
     "build": "env-cmd -f .env react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",

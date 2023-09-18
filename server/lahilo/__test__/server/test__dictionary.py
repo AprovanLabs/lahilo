@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from language import Dictionary, GlossaryComparator
+from lahilo.language import Dictionary, GlossaryComparator
 
 RESOURCE_PATH = Path(__file__).parent.absolute() / "data"
 
@@ -44,7 +44,7 @@ def test__translate__en_to_es():
     assert translation is not None
 
 
-def test__translate_phrase__section_en_to_es():
+def test__compare__section_en_to_es():
     original_text = "Hello, where are you from Michael? Narnia"
     target_text = "hola de dónde eres miguel narnia"
     close_text = """

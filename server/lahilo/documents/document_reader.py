@@ -2,8 +2,9 @@ from pathlib import Path
 import os
 from functools import lru_cache
 from tempfile import TemporaryDirectory
-from typing import ClassVar, Optional
+from typing import ClassVar, List, Optional
 import json
+from glob import glob
 import logging
 import urllib.request
 import io
@@ -85,13 +86,26 @@ class DocumentReader:
     ):
         raise NotImplementedError()
 
+    # Read via raw file
+    # def get(
+    #     self,
+    #     document_id: str,
+    #     lang: str,
+    # ) -> Document:
+    #     document = self.read(document_id=document_id, lang=lang)
+    #     return Document(id=document_id, **document.dict(exclude={"id"}))
+
     def get(
         self,
         document_id: str,
         lang: str,
     ) -> Document:
-        document = self.read(document_id=document_id, lang=lang)
-        return Document(id=document_id, **document.dict(exclude={"id"}))
+        return Document(
+            **{
+                "id": document_id,
+                **self.get_meta(document_id, lang),
+            }
+        )
 
     def get_all(
         self,
@@ -108,7 +122,9 @@ class LocalDocumentReader(DocumentReader):
 
     def __init__(self, document_dir: str = None):
         self.document_dir = (
-            document_dir or Path(__file__).parent.absolute() / "../data/documents"
+            Path(f"{str(document_dir).removesuffix('/')}/")
+            if document_dir
+            else Path(__file__).parent.absolute() / "../data/documents"
         )
 
     def download(self, url: str, *, document_id: str, lang: str) -> bool:
@@ -143,12 +159,11 @@ class LocalDocumentReader(DocumentReader):
         except Exception:
             return False
 
-    @lru_cache(maxsize=20)
-    def read(self, *, document_id: str, lang: str) -> str:
+    def path(self, *, document_id: str, lang: str) -> Path:
         lang_, variant = get_lang_and_variant_from_lang(lang)
         group, group_id = get_group_and_group_id_from_document_id(document_id)
 
-        return DocumentParser.parse(
+        document_path = (
             self.document_dir
             / DocumentFile(
                 lang=lang_,
@@ -156,7 +171,29 @@ class LocalDocumentReader(DocumentReader):
                 group=group,
                 group_id=group_id,
                 document_id=document_id,
-            ).path(),
+            ).path()
+        )
+
+        return Path(document_path).parent.resolve()
+
+    @lru_cache(maxsize=20)
+    def read(self, *, document_id: str, lang: str) -> str:
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
+
+        document_path = (
+            self.document_dir
+            / DocumentFile(
+                lang=lang_,
+                variant=variant,
+                group=group,
+                group_id=group_id,
+                document_id=document_id,
+            ).path()
+        )
+
+        return DocumentParser.parse(
+            document_path,
             lang=lang,
         )
 
@@ -201,6 +238,82 @@ class LocalDocumentReader(DocumentReader):
             document_mapping = json.load(f)[0].get("mapping", {})
 
         return {**document_metadata, "mapping": document_mapping}
+
+    def delete(self, *, document_id: str, lang: str):
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
+
+        document_path = (
+            self.document_dir
+            / DocumentFile(
+                lang=lang_,
+                variant=variant,
+                group=group,
+                group_id=group_id,
+                document_id=document_id,
+            ).path()
+        ).parent.absolute()
+
+        os.system(f"rm -rf {document_path}")
+
+    def get_chapter(
+        self,
+        *,
+        document_id: str,
+        lang: str,
+        chapter_num: int,
+    ) -> Optional[str]:
+        lang_, variant = get_lang_and_variant_from_lang(lang)
+        group, group_id = get_group_and_group_id_from_document_id(document_id)
+
+        excerpt_path = (
+            self.document_dir
+            / DocumentExcerptFile(
+                lang=lang_,
+                variant=variant,
+                group=group,
+                group_id=group_id,
+                document_id=document_id,
+                section_id=str(chapter_num),
+            ).path()
+        )
+
+        try:
+            with open(excerpt_path, "r") as f:
+                return f.read()
+        except Exception as e:
+            raise Exception(f"{excerpt_path}: {e}")
+
+    def get_all(
+        self,
+        group: Optional[str] = None,
+        group_id: Optional[str] = None,
+        lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
+    ) -> List[Document]:
+        lang_, variant, *_ = [None, None] if lang is None else [*lang.split("-"), None]
+
+        document_glob = (
+            self.document_dir
+            / DocumentMetadataFile(
+                lang=lang_,
+                variant=variant,
+                group=group,
+                group_id=group_id,
+            ).path()
+        )
+
+        try:
+            docs = []
+
+            for path in glob(str(document_glob)):
+                with open(path, "r") as f:
+                    docs.append(Document(**json.load(f)[0]))
+
+            return docs
+        except Exception as e:
+            logging.error(f"Error reading {document_glob}: {e}")
+            return []
 
 
 class AwsDocumentReader(DocumentReader):
@@ -271,7 +384,6 @@ class AwsDocumentReader(DocumentReader):
             return buf.getvalue().decode("utf-8")
         except Exception as e:
             raise Exception(f"{s3_key}: {e}")
-            return None
 
     def get_meta(
         self,
@@ -337,7 +449,7 @@ class AwsDocumentReader(DocumentReader):
         group_id: Optional[str] = None,
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
-    ):
+    ) -> List[Document]:
         lang_, variant, *_ = [None, None] if lang is None else [*lang.split("-"), None]
 
         s3_path = (
@@ -361,8 +473,9 @@ class AwsDocumentReader(DocumentReader):
                 return docs
 
             return [
-                doc
+                Document(**doc)
                 for doc in docs
+                # TODO: Improve filtering to  just target books with the to_lang
                 if doc.get("lang") == lang
                 and (to_lang is None or to_lang in doc.get("to_langs", []))
             ]

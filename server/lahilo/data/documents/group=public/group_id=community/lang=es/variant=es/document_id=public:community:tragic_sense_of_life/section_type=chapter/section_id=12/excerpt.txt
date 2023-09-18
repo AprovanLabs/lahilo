@@ -2,7 +2,15 @@ RELIGIÓN, MITOLOGÍA DE ULTRATUMBA Y APOCATÁSTASIS
 καὶ γὰρ ἴσως καὶ μάλιστα πρέπει
     μέλλοντα ἐκεῖσε ἀποδημεῖν διασκοπεῖν τε καὶ μυθολογεῖν περὶ τῆς
     ἀποδημίας τῆς ἐκεῖ, ποίαν τινὰ αὐτὴν οἰόμεθα εἶναι.
+καὶ γὰρ ἴσως καὶ μάλιστα πρέπει
+    μέλλοντα ἐκεῖσε ἀποδημεῖν διασκοπεῖν τε καὶ μυθολογεῖν περὶ τῆς
+    ἀποδημίας τῆς ἐκεῖ, ποίαν τινὰ αὐτὴν οἰόμεθα εἶναι.
+καὶ γὰρ ἴσως καὶ μάλιστα πρέπει
+    μέλλοντα ἐκεῖσε ἀποδημεῖν διασκοπεῖν τε καὶ μυθολογεῖν περὶ τῆς
+    ἀποδημίας τῆς ἐκεῖ, ποίαν τινὰ αὐτὴν οἰόμεθα εἶναι.
 Platón. Fedón.
+Platón.
+Fedón.
 El sentimiento de divinidad y de Dios, y la fe, la esperanza y la
 caridad en él fundadas, fundan a su vez la religión. De la fe en Dios
 nace la fe en los hombres, de la esperanza en Él, la esperanza en
@@ -14,6 +22,9 @@ que la fe cristiana dice que Dios acabará siendo todo en todos. Santa
 Teresa dijo, y con más áspero y desesperado sentido lo repitió Miguel
 de Molinos, que el alma debe hacerse cuenta de que no hay sino ella y
 Dios.
+De natura deorum
+est enim pietas iustitia adversum
+deos
 Y a la relación con Dios, a la unión más o menos íntima con Él, es a
 lo que llamamos religión.
 ¿Qué es la religión? ¿En qué se diferencia de la religiosidad y qué
@@ -31,6 +42,15 @@ del judaísmo, lo repute una perniciosa superstición, existialis superstitio, d
 él. Pero ¿dónde acaba la religión y empieza la superstición, o tal
 vez dónde acaba ésta para empezar aquélla? ¿cual es el criterio para
 discernirlas?
+Hist.
+Hist.
+profana
+illic omnia quae apud nos sacra, rursum conversa apud illos quae nobis
+incesta
+gens superstitioni obnoxia, religionibus adversa
+existialis superstitio
+odium generis humani
+Ab excessu Aug.
 A poco nos conduciría recorrer aquí, siquiera someramente, las
 principales definiciones que de la religión, según el sentimiento de
 cada definidor, han sido dadas. La religión, más que se define se
@@ -38,7 +58,7 @@ describe, y más que se describe se siente. Pero si alguna de esas
 definiciones alcanzó recientemente boga, ha sido la de Schleiermacher,
 de que es el sencillo sentimiento de una relación de dependencia
 con algo superior a nosotros y el deseo de entablar relaciones con
-esa misteriosa potencia. Ni está mal aquello de W. Hermann (en la obra ya citada), de que el anhelo religioso
+esa misteriosa potencia. Ni está mal aquello de W. Hermann (), de que el anhelo religioso
 del hombre es el deseo de la verdad de su existencia humana. Y
 para acabar con testimonios ajenos, citaré el del ponderado y
 clarividente Cournot, al decir que «las manifestaciones religiosas
@@ -50,6 +70,8 @@ sciences et dans l’histoire, § 396.) Y estamos ya en lo del
 destino futuro, la vida eterna, o sea la finalidad humana del Universo,
 o bien de Dios. A ello se llega por todos los caminos religiosos, pues
 que es la esencia misma de toda religión.
+Traité de l’enchaînement des idées fondamentales dans les
+sciences et dans l’histoire
 La religión, desde la del salvaje que personaliza en el fetiche
 al Universo todo, arranca, en efecto, de la necesidad vital de dar
 finalidad humana al Universo, a Dios, para lo cual hay que atribuirle
@@ -75,6 +97,7 @@ siguiéndote, ¿qué pues, tendremos?» Y Jesús les contestó, no que se
 anegarían en el Padre sino que se sentarían en doce tronos para juzgar
 a las doce tribus de Israel (Mat. XIX,
 23-26.)
+Mat.
 Fué un español, y muy español, Miguel de Molinos, el que en su
 Guía espiritual que desembaraza al alma y la conduce por el
 interior camino para alcanzar la perfecta contemplación y el rico
@@ -94,6 +117,10 @@ no es anhelo de aniquilarse, sino de totalizarse, es anhelo de vida
 y no de muerte. La «eterna religión de las entrañas del hombre... el
 ensueño individual del corazón, es el culto de su ser, es la adoración
 de la vida», como sentía el atormentado Flaubert. (Par les champs et par les grèves, VII.)
+Guía espiritual que desembaraza al alma y la conduce por el
+interior camino para alcanzar la perfecta contemplación y el rico
+tesoro de la paz interior
+Par les champs et par les grèves
 Cuando a los comienzos de la llamada edad moderna, con el
 Renacimiento, resucita el sentimiento religioso pagano, toma éste
 forma concreta en el ideal caballeresco con sus códigos del amor y
@@ -121,6 +148,13 @@ caballeros andantes a lo divino—, no culminó acaso en el culto a la
 mujer divinizada, a la Virgen Madre? ¿Qué es la mariolatría de un San
 Buenaventura, el trovador de María? Y ello era el amor a la fuente de
 la vida, a la que nos salva de la muerte.
+donna
+caballería
+Storia della
+letteratura italiana
+Madonna
+ni
+querría ir allá
 Mas avanzando el Renacimiento, de esta religión de la mujer se pasó
 a la religión de la ciencia; la concupiscencia terminó en lo que era ya
 en su fondo, en curiosidad, en ansia de probar del fruto del árbol del
@@ -164,6 +198,15 @@ aguarda a mí o a mi persona, sean cuales fueren el
 origen, la naturaleza, la esencia del lazo inasequible, sin el cual
 place a los filósofos decidir que mi persona se desvanecería», como
 dice Cournot (Traité... § 297).
+Permanere animos arbitratur
+consensu nationum omnium
+Tuscul. Quaest.
+Fedón
+assentio omnis illa illabitur
+De coelo et inferno
+mí
+mi persona
+Traité...
 ¿Hemos de aceptar la pura y desnuda fe en una vida eterna sin tratar
 de representárnosla? Esto es imposible; no nos es hacedero hacernos a
 ello. Y hay, sin embargo, quienes se dicen cristianos y tienen poco
@@ -181,6 +224,7 @@ infierno, «porque lo exige el carácter moral de la fe y de la esperanza
 cristiana». Su carácter moral, ¿eh?, no su carácter religioso, pues
 éste no sé que exija tal cosa. Y todo ello de una prudente parsimonia
 agnóstica.
+Dogmatik
 Sí, lo prudente, lo racional, y alguien dirá que lo piadoso, es no
 querer penetrar en misterios que están a nuestro conocimiento vedados,
 no empeñarnos en lograr una representación plástica de la gloria
@@ -192,6 +236,7 @@ nuestro destino, nos abandonemos a ellas seguros de que Él hará de
 nosotros lo que mejor sea, para el fin último de la vida, del espíritu
 y del universo. Tal es la lección que ha atravesado muchos siglos, y,
 sobre todo, lo que va de Lutero hasta Kant.
+Divina Comedia
 Y sin embargo, los hombres no han dejado de tratar de representarse
 el cómo puede ser esa vida eterna, ni dejarán nunca, mientras sean
 hombres y no máquinas de pensar, de intentarlo. Hay libros de teología
@@ -229,6 +274,7 @@ de la marcha de Ulises; en su dolor, hallábase desolada de ser
 inmortal», nos dice el dulce Fenelón, el místico, al comienzo de su
 Telémaco. ¿No llegó a ser la condena de los antiguos
 dioses, como la de los demonios, el que no les era dado suicidarse?
+Telémaco
 Cuando Jesús, habiendo llevado a Pedro, Jacobo y Juan a un alto
 monte, se trasfiguró ante ellos volviéndosele como la nieve de blanco
 resplandeciente los vestidos, y se le aparecieron Moisés y Elías que
@@ -250,6 +296,8 @@ efecto, pensable otra vida sino en las formas mismas de esta terrena y
 pasajera. Ni aclara nada el misterio todo aquello del grano y el trigo
 que de él sale con que el apóstol Pablo se contesta a la pregunta de:
 «¿cómo resucitarán los muertos? ¿con qué cuerpo vendrán?» (I Cor., XV, 35).
+Mat.
+Cor.
 ¿Cómo puede vivir y gozar de Dios eternamente un alma humana sin
 perder su personalidad individual, es decir, sin perderse? ¿Qué es
 gozar de Dios? ¿Qué es la eternidad por oposición al tiempo? ¿Cambia
@@ -266,6 +314,7 @@ a las veces los ángeles se entristecen, y que él, Swedenborg, habló
 con algunos de ellos cuando estaban tristes (De coelo et inferno, § 158, 160). En todo caso, nos es
 imposible concebir vida sin cambio, cambio de crecimiento o de mengua,
 de tristeza o de alegría, de amor o de odio.
+De coelo et inferno
 Es que una vida eterna es impensable y más impensable aún una vida
 eterna de absoluta felicidad, de visión beatífica.
 ¿Y qué es esto de la visión beatífica? Vemos en primer lugar
@@ -280,6 +329,8 @@ en Él. Un bienaventurado que goza plenamente de Dios no debe
 pensar en sí mismo, ni acordarse de sí, ni tener de sí conciencia,
 sino que ha de estar en perpetuo éxtasis —ἔκστασις— fuera de sí, en enajenamiento. Y un
 preludio de esa visión nos describen los místicos en el éxtasis.
+Du culte qui est dû à Dieu
+ἔκστασις
 El que ve a Dios se muere, dice la Escritura (Jueces, XIII,
 22), y la visión eterna de Dios, ¿no es acaso una eterna muerte,
 un desfallecimiento de la personalidad? Pero Santa Teresa, en el
@@ -334,6 +385,12 @@ doctora, se verá que nunca queda fuera el elemento sensitivo, el
 del deleite, es decir, el de la propia conciencia. Se deja el alma
 absorber de Dios para absorberlo, para cobrar conciencia de su propia
 divinidad.
+Vida
+Moradas sétimas
+Guía
+nada
+Diario
+íntimo
 Una visión beatífica, una contemplación amorosa en que esté el alma
 absorta en Dios y como perdida en Él aparece, o como un aniquilamiento
 propio o como un tedio prolongado a nuestro modo natural de sentir.
@@ -385,6 +442,8 @@ quien replique: ¿y qué más da esta conciencia que la no conciencia?
 Mas siempre resultará lo que ya dijo Plotino (Enn., II, IX, 8),
 que el por qué hizo el mundo, es lo mismo que el por qué hay alma. O mejor aún que
 el por qué, διά τι, el para qué.
+Enn.
+Enn.
 Para el que se coloca fuera de sí mismo, en una hipotética posición
 objetiva —lo que vale decir inhumana—, el último para qué es tan
 inasequible y en rigor tan absurdo, como el último por qué. ¿Qué más
@@ -408,6 +467,9 @@ hazlo como un Hércules. Esto será lo mejor». Sí; pero eso que yo haga,
 ¿no se perderá también al cabo? Y si se pierde, ¿para qué hacerlo? Sí,
 sí; el llevar a cabo mi obra —¿y cuál es mi obra?— sin pensar en mí,
 sea acaso amar a Dios. ¿Y qué es amar a Dios?
+Traité de la
+concupiscence
+Past and present
 Y por otra parte, al amar a Dios en mí, ¿no es que me amo más que a
 Dios, que me amo en Dios a mí mismo?
 Lo que en rigor anhelamos para después de la muerte es seguir
@@ -419,6 +481,10 @@ que pedía Job (XIX, 25-27), ver a Dios en carne, no en espíritu. ¿Y
 qué otra cosa significa aquella cómica ocurrencia de la vuelta
 eterna que brotó de las trágicas entrañas del pobre Nietzsche,
 hambriento de inmortalidad concreta y temporal?
+Consolación a Marcia
+ista moliri
+vuelta
+eterna
 Esa visión beatífica que se nos presenta como primera solución
 católica, ¿cómo puede cumplirse, repito, sin anegar la conciencia de
 sí? ¿No será como en el sueño en que soñamos sin saber lo que soñamos?
@@ -448,6 +514,8 @@ felicidad que corresponde al Dios idea del aristotelismo. Pero es que
 para la felicidad se requiere, además de la visión, la delectación, y
 ésta es muy poco racional y sólo conseguidera sintiéndose uno distinto
 de Dios.
+Ética
+βίος θεωρητικός
 Nuestro teólogo católico aristotélico, el que trató de racionalizar
 el sentimiento católico, Santo Tomás de Aquino, dícenos en su Summa (primae
 secundae partis quaestio, IV, art. 1.º) que «la delectación se
@@ -472,19 +540,37 @@ a las veces tan sólo porque se acaba. Los más de los suicidas no se
 quitarían la vida
 si tuviesen la seguridad de no morirse nunca sobre la tierra. El que se
 mata, se mata por no esperar a morirse.
+Summa
+primae
+secundae partis quaestio
+requiescere
 Cuando el Dante llega a contarnos en el canto XXXIII del Paradiso cómo llegó a la visión de Dios,
 nos dice que como a aquél que ve soñando y después del sueño le queda
 la pasión impresa, y no otra cosa, en la mente; así a él, que casi cesa
 toda su visión y aun le destila en el corazón lo dulce que nació de
 ella,
+Paradiso
 Cotal son io, che quasi tutta cessa
 mia visione, ed ancor mi distilla
 nel cuor lo dolce che nacque da essa,
+Cotal son io, che quasi tutta cessa
+mia visione, ed ancor mi distilla
+nel cuor lo dolce che nacque da essa,
+Cotal son io, che quasi tutta cessa
+Cotal son io, che quasi tutta cessa
+mia visione, ed ancor mi distilla
+mia visione, ed ancor mi distilla
+nel cuor lo dolce che nacque da essa,
+nel cuor lo dolce che nacque da essa,
 no de otro modo que la nieve se descuaja al sol,
+così la neve al Sol si disigilla.
+così la neve al Sol si disigilla.
+così la neve al Sol si disigilla.
 così la neve al Sol si disigilla.
 Esto es, que se le va la visión, lo intelectual, y
 le queda el deleite, la passione impressa,
 lo emotivo, lo irracional, lo corporal, en fin.
+passione impressa
 Una felicidad corporal, de deleite, no sólo espiritual, no sólo
 visión es lo que apetecemos. Esa otra felicidad, esa beatitud
 racionalista, la de anegarse en la comprensión, sólo puede... no
@@ -509,6 +595,9 @@ Y una metáfora que corresponde trágicamente a aquello de que también
 el corazón tiene sus razones. ¡Razones de corazón! ¡amores de cabeza!
 ¡deleite intelectivo! ¡intelección deleitosa! ¡tragedia, tragedia y
 tragedia!
+beatitud
+Ética
+Ética
 Y, sin embargo, hay algo que se puede llamar amor intelectual y que
 es el amor de entender, la vida misma contemplativa de Aristóteles,
 porque el comprender es algo activo y amoroso, y la visión beatífica es
@@ -543,6 +632,9 @@ comprender el misterio de la reflexión mejor que él lo había expuesto,
 ya que había dado una teoría mecánica del fenómeno. «Su piedad —añade
 Brunhes—, no llegaba hasta creer que fuese posible hacer otra cosa ni
 hacerla mejor.»
+La
+Dégradation de l’Énergie
+e
 Hay en este relato dos partes que nos interesan. La primera es la
 expresión de lo que sea la contemplación, el amor intelectual o la
 visión beatífica para hombres superiores, que hacen del conocimiento
@@ -560,7 +652,7 @@ es como si para nosotros no existiese, pues que no obra. Y el Universo
 material, el cuerpo del Universo, parece camina poco a poco, y sin
 que sirva la acción retardadora de los organismos vivos y más aún la
 acción consciente del hombre, a un estado de perfecta estabilidad,
-de homogeneidad (v. Brunhes, obra citada). Que
+de homogeneidad (v. Brunhes, ). Que
 si el espíritu tiende a concentrarse, la energía material tiende a
 difundirse.
 ¿Y no tiene esto acaso una íntima relación con nuestro problema? ¿No
@@ -573,12 +665,13 @@ religiosa de una vida eterna después de la muerte, y las conclusiones
 —siempre provisorias— a que la filosofía científica llega respecto
 al probable porvenir del Universo material o sensitivo. Y el hecho
 es que así como hay teólogos de Dios y de la inmortalidad del alma,
-hay también los que Brunhes (obra citada, cap.
+hay también los que Brunhes (, cap.
 XXVI, § 2) llama teólogos del monismo, a los que estaría mejor
 llamar ateólogos, gentes que persisten en el espíritu de afirmación a priori; y que se hace insoportable —añade—
 cuando abrigan la pretensión de desdeñar la teología. Un ejemplar de
 estos señores es Haeckel, ¡que ha logrado disipar los enigmas de la
 Naturaleza!
+a priori
 Estos ateólogos se han apoderado de la conservación de la
 energía, del «nada se crea y nada se pierde, todo se trasforma»,
 que es de origen teológico ya en Descartes, y se han servido de él
@@ -646,6 +739,8 @@ madre de la conciencia refleja y del ansia de inmortalidad, la que inaugura el
 estado de gracia sobre el de Naturaleza, y es el hombre el que,
 humanizando, espiritualizando a la Naturaleza con su industria, la
 sobrenaturaliza.
+La
+Ginestra
 El trágico poeta portugués, Antero de Quental, soñó en dos
 estupendos sonetos que tituló Redención, que hay un
 espíritu preso, no ya en los átomos o en los iones o en los cristales,
@@ -656,6 +751,7 @@ la existencia, despertarán en la conciencia, y cerniéndose como puro
 pensamiento, verán a las formas, hijas de la ilusión, caer deshechas
 como un sueño vano. Es el ensueño grandioso de la concientización de
 todo.
+Redención
 ¿No es acaso que empezó el Universo, este nuestro Universo —¿quién
 sabe si hay otros?— con un cero de espíritu —y cero no es lo mismo que
 nada— y un infinito de materia, y marcha a acabar en un infinito de
@@ -667,3 +763,4 @@ poeta Antonio Machado (Campos de Castilla). La tristeza de
 los campos, ¿está en ellos o en nosotros que los contemplamos? ¿No es
 que sufren? Pero, ¿qué puede ser un alma individual en el mundo de la
 materia? ¿Es individuo una roca o una montaña? ¿Lo es un árbol?
+Campos de Castilla

@@ -114,16 +114,19 @@ install:
 	@echo "Login to AWS"
 	# aws configure
 
-.PHONY: cp-data
-cp-data:
+.PHONY: sync
+sync:
 	@echo "Copying 'Lahilo' data"
 	( \
-		cd ../server/src/data \
-		&& aws s3 cp --recursive \
+		cd ../server/lahilo/data \
+		&& aws s3 sync \
 		. \
 		s3://aprovan-lahilo-${ENVIRONMENT}-data-${AWS_DEFAULT_REGION} \
 		--exclude .gitignore \
 		--exclude .DS_Store \
 		--exclude *.DS_Store \
 		--exclude README.md \
+		--exclude 'holding/*' \
+		--exclude 'mistakes/*' \
 	)
+	# --exclude */document.epub \

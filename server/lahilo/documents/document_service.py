@@ -36,6 +36,10 @@ class DocumentService:
             lang=from_lang,
         )
 
+        import logging
+
+        logging.info("HERE %s: %s", document_id, document.index)
+
         return DocumentOverview(**document.dict())
 
     def get_docs(

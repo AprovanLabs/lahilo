@@ -5,6 +5,10 @@ export
 start:
 	(cd lahilo && uvicorn app:app --host 0.0.0.0 --port 10000 --reload)
 
+.PHONY: start-local
+start-local:
+	(cd lahilo && uvicorn app:app --host 0.0.0.0 --port 10000 --reload)
+
 .PHONY: install
 install:
 	pip install spacy
@@ -14,7 +18,15 @@ install:
 
 .PHONY: import
 import:
-	(cd lahilo && python3 import.py)
+	python3 -m lahilo.import
+
+.PHONY: import-review
+import-review:
+	python3 -m lahilo.import --review
+
+.PHONY: import-mistakes
+import-mistakes:
+	python3 -m lahilo.import --mistakes
 
 .PHONY: prepare
 prepare:

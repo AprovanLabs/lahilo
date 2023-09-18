@@ -1,4 +1,10 @@
-documents/group=users
-documents/group=orgs
-index/group=users
-index/group=orgs
+documents
+# documents/group=users
+# documents/group=orgs
+# documents/group=public
+index
+# index/group=users
+# index/group=orgs
+# index/group=public
+mistakes
+review

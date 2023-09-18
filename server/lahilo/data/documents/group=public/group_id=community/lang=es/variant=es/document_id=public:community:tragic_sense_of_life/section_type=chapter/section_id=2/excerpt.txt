@@ -8,6 +8,11 @@ el sustantivo concreto: el hombre. El hombre de carne y hueso, el que
 nace, sufre y muere —sobre todo muere—, el que come y bebe y juega y
 duerme y piensa y quiere, el hombre que se ve y a quien se oye, el
 hermano, el verdadero hermano.
+Homo sum; nihil humani a me alienum
+puto
+nullum hominem a me alienum puto
+humanus
+humanitas
 Porque hay otra cosa, que llaman también hombre, y es el sujeto de
 no pocas divagaciones más o menos científicas. Y es el bípedo implume
 de la leyenda, el ζῷον πολιτικόν
@@ -15,6 +20,9 @@ de Aristóteles, el contratante social de Rousseau, el homo oeconomicus de los m
 vertical. Un hombre que no es de aquí o de allí, ni de esta época o de
 la otra, que no tiene ni sexo ni patria, una idea, en fin. Es decir, un
 no hombre.
+ζῷον πολιτικόν
+homo oeconomicus
+homo sapiens
 El nuestro es el
 otro, el de carne y hueso; yo, tú, lector mío; aquel otro de más allá,
 cuantos pesamos sobre la tierra.
@@ -77,6 +85,11 @@ aristotélico, que es el Dios que corresponde al ζῷον
 reconstruir a Dios, pero al Dios de la conciencia, al Autor del orden
 moral, al Dios luterano, en fin. Ese salto de Kant está ya en germen en
 la noción luterana de la fe.
+Crítica
+de la Razón Pura
+Crítica de la Razón Práctica
+ζῷον
+πολιτικόν
 El un Dios, el dios racional, es la proyección al infinito de
 fuera del hombre por definición, es decir, del hombre abstracto, del
 hombre no hombre, y el otro Dios, el dios sentimental o volitivo, es
@@ -100,6 +113,8 @@ categórico nos lleva a un postulado moral que exige a su vez, en el
 orden teleológico o más bien escatológico, la inmortalidad del alma,
 y para sustentar esta inmortalidad aparece Dios. Todo lo demás es
 escamoteo de profesional de la filosofía.
+Crítica de la Razón
+Práctica
 El hombre Kant sintió la moral como base de la escatología, pero el
 profesor de filosofía invirtió los términos.
 Ya dijo no sé dónde
@@ -137,6 +152,7 @@ muerte es cosa que se compadece tan bien con el ateísmo, y que puede
 ser por éste tan tomada en cuenta como el que ahora estamos vivos, y
 nada puede ser, por lo tanto, más absurdo que argüir del ateísmo que no
 puede haber estado futuro.»
+The Analogy of Religion
 El hombre Butler, cuyas obras acaso conociera el hombre Kant,
 quería salvar la fe en la inmortalidad del alma, y para ello la
 hizo independiente de la fe en Dios. El capítulo primero de su
@@ -147,6 +163,7 @@ inmortalidad del alma. Y como el buen obispo anglicano partió de aquí,
 no tuvo que dar el salto que a fines de su mismo siglo tuvo que dar
 el buen filósofo luterano. Era un hombre el obispo Butler, y era otro
 hombre el profesor Kant.
+Analogía
 Y ser un hombre es ser algo concreto, unitario y sustantivo, es
 ser cosa, res. Y ya sabemos lo que otro
 hombre, el hombre Benito Spinoza, aquel judío portugués que nació y
@@ -177,6 +194,16 @@ nunca en su propia inmortalidad personal, y toda su filosofía no fué
 sino una consolación que fraguó para esa su falta de fe. Como a otros
 les duele una mano o un pie o el corazón o la cabeza, a Spinoza le
 dolía Dios. ¡Pobre hombre! ¡Y pobres hombres los demás!
+res
+Ética
+unaquaeque res, quatenus in se est, in
+suo esse perseverare conatur
+id quod in se est et per se concipitur
+conatus, quo
+unaquaeque rei in suo esse perserverare conatur, nihil est praeter
+ipsius rei actualem essentiam
+conatus, quo unaquaeque res in suo esse
+perserverare conatur, nullum tempus finitum, sed indefinitum involvit
 Y el hombre, esta cosa, ¿es una cosa? Por absurda que parezca la
 pregunta, hay quienes se la han propuesto. Anduvo no ha mucho por el
 mundo una cierta doctrina que llamábamos positivismo, que hizo mucho
@@ -211,6 +238,7 @@ conspira la sinergia de nuestras acciones. Aunque al momento siguiente
 cambiemos de propósito. Y es en cierto sentido un hombre tanto más
 hombre, cuanto más unitaria sea su acción. Hay quien en su vida toda no
 persigue sino un solo propósito, sea el que fuere.
+un
 Y un principio de continuidad en el tiempo. Sin entrar a discutir
 —discusión ociosa— si soy o no el que era hace veinte años, es
 indiscutible, me parece, el hecho de que el que soy hoy proviene, por
@@ -339,6 +367,7 @@ El mundo es para la conciencia. O, mejor dicho, este para,
 esta noción de finalidad, y mejor que noción sentimiento, este
 sentimiento teleológico no nace sino donde hay conciencia. Conciencia y
 finalidad son la misma cosa en el fondo.
+para
 Si el sol tuviese conciencia, pensaría vivir para alumbrar a los
 mundos, sin duda; pero pensaría también, y sobre todo, que los mundos
 existen para que él los alumbre y se goce en alumbrarlos y así viva. Y
@@ -369,6 +398,10 @@ morirnos!» ¿Os chocaría que este padre se irritase contra semejante
 impertinencia? Porque es una impertinencia. Hasta un axioma puede
 llegar a ser en ciertos casos una impertinencia. Cuántas veces no cabe
 decir aquello de
+para pensar cual tú, sólo es preciso
+no tener nada más que inteligencia.
+para pensar cual tú, sólo es preciso
+no tener nada más que inteligencia.
 para pensar cual tú, sólo es preciso
 no tener nada más que inteligencia.
 Hay personas, en efecto, que parecen no pensar más que
@@ -458,6 +491,7 @@ es que es el lugar a que se va a llorar en común. Un Miserere, cantado en comú
 destino, vale tanto como una filosofía. No basta curar la peste, hay
 que saber llorarla. ¡Sí, hay que saber llorar! Y acaso ésta es la
 sabiduría suprema. ¿Para qué? Preguntádselo a Solón.
+Miserere
 Hay algo que, a falta de otro nombre, llamaremos el sentimiento
 trágico de la vida, que lleva tras sí toda una concepción de la vida
 misma y del universo, toda una filosofía más o menos formulada, más o
@@ -477,6 +511,8 @@ a Marco Aurelio, San Agustín, Pascal, Rousseau, René,
 Obermann, Thomson, Leopardi, Vigny, Lenau, Kleist, Amiel,
 Quental, Kierkegaard, hombres cargados de sabiduría más bien que de
 ciencia.
+René
+Obermann
 Habrá quien crea que uno cualquiera de estos hombres adoptó su
 actitud —como si actitudes así cupiese adoptar, como quien adopta una
 postura—, para llamar la atención o tal vez para congraciarse con
@@ -484,6 +520,7 @@ los poderosos, con sus jefes acaso, porque no hay nada más menguado
 que el hombre cuando se pone a suponer intenciones ajenas; pero honni soit qui mal y pense. Y esto por no
 estampar ahora y aquí otro proverbio, éste español, mucho más enérgico,
 pero que acaso raye en grosería.
+honni soit qui mal y pense
 Y hay, creo, también pueblos que tienen el sentimiento trágico de la
 vida.
 Es lo que hemos de ver ahora, empezando por eso de la salud y la

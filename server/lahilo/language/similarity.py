@@ -6,12 +6,13 @@ def context_diff_similarity(actual, target):
     comparisons = ""
     is_in_chunk = False
 
-    for item in context_diff(
-        actual.split(),
+    diff = context_diff(
         target.split(),
+        actual.split(),
         fromfile="original",
         tofile="target",
-    ):
+    )
+    for item in diff:
         if "---" in item and "--- target" not in item:
             is_in_chunk = True
             continue
@@ -19,7 +20,7 @@ def context_diff_similarity(actual, target):
             is_in_chunk = False
             continue
 
-        if not is_in_chunk:
+        if is_in_chunk:
             continue
 
         if comparisons == "":

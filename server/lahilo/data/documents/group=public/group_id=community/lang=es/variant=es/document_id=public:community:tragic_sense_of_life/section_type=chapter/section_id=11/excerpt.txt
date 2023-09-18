@@ -1,8 +1,12 @@
 FE, ESPERANZA Y CARIDAD
 Sanctiusque ac reverentius visum de actis
       deorum credere quam scire.
+Sanctiusque ac reverentius visum de actis
+      deorum credere quam scire.
 Tácito,
     Germania, 34.
+Tácito
+Germania
 A este Dios cordial o vivo se llega, y se vuelve a Él cuando por
 el Dios lógico o muerto se le ha dejado, por camino de fe y no de
 convicción racional o matemática.
@@ -18,6 +22,8 @@ definición sirve de base a las tradicionales disquisiciones cristianas
 sobre ella, «la sustancia de las cosas que se espera, la demostración
 de lo que no se ve»: ἐλπιζομένων
 ὑπόστασις, πραγμάτων ἔλεγχος οὐ βλεπομένων (Hebreos XI, 1).
+ἐλπιζομένων
+ὑπόστασις, πραγμάτων ἔλεγχος οὐ βλεπομένων
 La sustancia, o
 más bien el sustento o base de la esperanza, la garantía de ella. Lo
 cual conexiona, y más que conexiona subordina, la fe a la esperanza. Y
@@ -51,13 +57,14 @@ personal objetivo.
 Mas bien que creemos algo, creemos a alguien que nos promete o asegura
 esto o lo otro. Se cree a una persona y a Dios en cuanto persona y
 personalización del Universo.
+pístico
 Este elemento personal, o religioso, en la fe es evidente. La fe,
 suele decirse, no es en sí ni un conocimiento teórico o adhesión
 racional a una verdad, ni se explica tampoco suficientemente su
 esencia por la confianza en Dios. «La fe es la sumisión íntima a la
 autoridad espiritual de Dios, la obediencia inmediata. Y en cuanto
 esta obediencia es el medio de alcanzar un principio racional es la
-fe una convicción personal.» Así dice Seeberg.[19]
+fe una convicción personal.» Así dice Seeberg.
 La fe que definió San Pablo, la πίστις, pistis, griega, se traduce mejor por
 confianza. La voz pistis, en efecto, procede del verbo πείθω, peitho, que si en su voz
 activa significa persuadir, en la media equivale a confiar en uno,
@@ -70,6 +77,17 @@ Providencia que concebimos como algo personal y consciente, no en
 el Hado, que es algo impersonal. Y así se cree en quien nos dice la
 verdad, en quien nos da la esperanza; no en la verdad misma directa e
 inmediatamente, no en la esperanza misma.
+πίστις
+pistis
+pistis
+πείθω
+peitho
+fidare se
+fid
+fides
+πιθ
+pith
+fid
 Y este sentido personal o más bien personificante de la fe, se
 delata hasta en sus formas más bajas, pues es el que produce la fe
 en la ciencia infusa, en la inspiración, en el milagro. Conocido es, en efecto, el
@@ -118,6 +136,8 @@ y no uno de ellos por sí, forman el mundo todo.» Así dijo en uno de
 sus sermones el Rvdo. Philips Brooks, obispo que fué de Massachusets,
 el gran predicador unitariano (v. The
 mistery of iniquity and other sermons, sermón XII).
+The
+mistery of iniquity and other sermons
 Podríamos más bien decir que en el mundo todo, lo mismo en Oriente
 que en Occidente, los racionalistas buscan la definición y creen en el
 concepto, y los vitalistas buscan la inspiración y creen en la persona.
@@ -155,7 +175,7 @@ fe no es la mera adhesión del intelecto a un principio abstracto, no
 es el reconocimiento de una verdad teórica en que la voluntad no hace
 sino movernos a entender; la fe es cosa de la voluntad, es movimiento
 del ánimo hacia una verdad práctica, hacia una persona, hacia algo que
-nos hace vivir y no tan sólo comprender la vida.[20]
+nos hace vivir y no tan sólo comprender la vida.
 La fe nos
 hace vivir mostrándonos que la vida, aunque dependa de la razón,
 tiene en otra parte su manantial y su fuerza, en algo sobrenatural
@@ -166,6 +186,9 @@ de eso, todas las especulaciones de la razón no vienen a parar sino
 a la aflicción de espíritu. (Traité
 de l’enchaînement des idées fondamentales dans les sciences et dans
 l’histoire, § 329.) Y es que queremos vivir.
+Traité
+de l’enchaînement des idées fondamentales dans les sciences et dans
+l’histoire
 Mas, aunque decimos que la fe es cosa de la voluntad, mejor sería
 acaso decir que es la voluntad misma, la voluntad de no morir, o más
 bien otra potencia anímica distinta de la inteligencia, de la voluntad
@@ -189,6 +212,7 @@ El poder de crear un Dios a nuestra imagen y semejanza, de personalizar el Unive
 no significa otra cosa sino que llevamos a Dios dentro, como sustancia
 de lo que esperamos, y que Dios nos está de continuo creando a su
 imagen y semejanza.
+Confesiones
 Y se crea a Dios, es decir, se crea Dios a sí mismo en nosotros por
 la compasión, por el amor. Creer en Dios es amarle y temerle con amor,
 y se empieza por amarle aun antes de conocerle, y amándole es como se
@@ -299,7 +323,7 @@ ajenas.
 ¿Qué es verdad? Dos clases hay de verdad, la lógica u objetiva,
 cuyo contrario es el error, y la moral o subjetiva a que se opone
 la mentira. Y ya en otro ensayo he tratado de demostrar cómo el error es
-hijo de la mentira.[21]
+hijo de la mentira.
 La verdad moral, camino para llegar a la otra, también moral,
 nos enseña a cultivar la ciencia, que es ante todo y sobre todo
 una escuela de sinceridad y de humildad. La ciencia nos enseña, en
@@ -339,6 +363,9 @@ hay siempre algo irreductible a la razón. Y de ésta, de la razón,
 puede decirse lo que del Cristo, y es que quien no está con ella, está
 contra ella. Lo que no es racional, es contrarracional. Y así es la
 esperanza.
+vaudeville
+Afsluttende
+uvidenskabelig Efterskrift
 Por todo este camino llegamos siempre a la esperanza.
 El misterio del amor, que lo es de dolor, tiene una forma
 misteriosa, que es el tiempo. Atamos el ayer al mañana con eslabones
@@ -464,6 +491,7 @@ y la congoja, al estallar de la plenitud de sí misma, nos parece
 consuelo. «No mirando nosotros a las cosas que se ven, sino a las que
 no se ven; porque las cosas que se ven son temporales, mas las que no
 se ven son eternas» (versículo 18).
+Cor.
 Este dolor da esperanza, que es lo bello de la vida, la suprema
 belleza, o sea el supremo consuelo. Y como el amor es doloroso, es compasión,
 es piedad, la belleza surge de la compasión, y no es sino el consuelo
@@ -511,6 +539,8 @@ una idea impasible? No sería sino idea del mundo mismo. Pero el mundo
 sufre y el sufrimiento es sentir la carne de la realidad, es sentirse
 de bulto y de tomo el espíritu, es tocarse a sí mismo, es la realidad
 inmediata.
+ens realissimum
+primum movens
 El dolor es la sustancia de la vida y la raíz de la personalidad,
 pues sólo sufriendo se es persona. Y es universal, y lo que a los seres
 todos nos une es el dolor, la sangre universal o divina que por todos
@@ -567,6 +597,7 @@ este cero, se está fuera de la miseria que mata. «No seas y podrás más
 que todo lo que es», dice el maestro Fr. Juan de los Ángeles en uno de
 sus Diálogos de la conquista del reino de Dios. (Dial.
 III, 8.)
+Diálogos de la conquista del reino de Dios
 Y hay algo más congojoso que el sufrir.
 Esperaba aquel hombre, al recibir el tan temido golpe, haber de
 sufrir tan reciamente como hasta sucumbir al sufrimiento, y el golpe
@@ -632,6 +663,7 @@ la conciencia de cada parte entre en la conciencia del todo, que es
 Él mismo, hasta llegar a ser Él todo en todos, πάντα ἐν πᾶσι, según la expresión de San Pablo, el
 primer místico cristiano. Mas de esto, en el próximo ensayo sobre la
 apocatástasis o unión beatífica.
+πάντα ἐν πᾶσι
 Por ahora, digamos que una formidable corriente de dolor empuja
 a unos seres hacia otros, y les hace amarse y buscarse, y tratar de
 completarse, y de ser cada uno él mismo y los otros a la vez. En

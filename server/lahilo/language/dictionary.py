@@ -12,9 +12,9 @@ from .definition import Definition, WiktionaryDefinition
 
 
 SUPPORTED_LANGUAGE_PAIRS = {
-    "en-us": ["es-es"],
     "es-es": ["en-us"],
     "fr-fr": ["en-us"],
+    "en-us": ["es-es"],
 }
 
 
@@ -34,7 +34,11 @@ class LangDict(BaseModel, allow_population_by_field_name=True):
 
 class Dictionary:
     def __init__(
-        self, from_lang: str, to_lang: str, *, dict_path: str = "../resources"
+        self,
+        from_lang: str,
+        to_lang: str,
+        *,
+        dict_path: str = Path(__file__).parent.absolute() / "../resources",
     ):
         self._from_lang = from_lang
         self._to_lang = to_lang
@@ -49,16 +53,15 @@ class Dictionary:
         self._lang_dict = lang_dict
 
     def _serialize_path(self):
-        return (
-            Path(__file__).parent.absolute()
-            / f"{self._dict_path}/{self._from_lang}/{self._to_lang}/lang_dict.pickle"
+        return Path(
+            f"{self._dict_path}/{self._from_lang}/{self._to_lang}/lang_dict.pickle"
         )
 
-    def _load_lang_dict(self):
+    def _load_lang_dict(self) -> Optional[LangDict]:
         try:
             with open(self._serialize_path(), "rb") as f:
-                return pickle.loads(f.read())
-        except Exception:
+                return LangDict(**pickle.loads(f.read()))
+        except Exception as e:
             return None
 
     def dump(self):
@@ -66,7 +69,7 @@ class Dictionary:
         output.parent.mkdir(exist_ok=True, parents=True)
 
         with open(output, "wb+") as f:
-            f.write(pickle.dumps(self.lang_dict))
+            f.write(pickle.dumps(self.lang_dict.dict()))
 
     @property
     def lang_dict(self) -> LangDict:
@@ -141,9 +144,7 @@ class Dictionary:
         if phrase is None:
             return None
 
-        [(w, self.translate(w)) for w in phrase.split()]
-
-        # Try to find a phrase in continuous chunks
+        return [self.translate(w) for w in phrase.split()]
 
 
 class DictionaryFactory:
@@ -156,10 +157,14 @@ class DictionaryFactory:
                 )
 
     @lru_cache(maxsize=None)
-    def get(self, from_lang: str, to_lang: str):
+    def get(self, from_lang: str, to_lang: str, **kwargs):
         if to_lang not in SUPPORTED_LANGUAGE_PAIRS.get(from_lang, []):
             raise Exception(
                 f"Language pair {from_lang} -> {to_lang} not supported",
             )
 
-        return Dictionary(from_lang=from_lang, to_lang=to_lang)
+        return Dictionary(
+            from_lang=from_lang,
+            to_lang=to_lang,
+            **kwargs,
+        )
