@@ -31,7 +31,7 @@ def main():
     parser.add_argument(
         "--input-dir",
         type=str,
-        default="../server/lahilo/data/mistakes",
+        default="../server/lahilo/data/review",
     )
     (args, _) = parser.parse_known_args()
 
@@ -43,10 +43,11 @@ def main():
     docs = document_service.get_docs(
         group=args.group,
         group_id=args.group_id,
-    )
+    )[0]
+
     docs_map = {}
     for doc in docs:
-        doc_id = doc.get("id")
+        doc_id = doc.id
         if doc_id not in docs_map:
             docs_map[doc_id] = []
 
@@ -115,13 +116,13 @@ def main():
                     doc1_mapping, doc2_mapping = doc2_mapping, doc1_mapping
 
                 chapter1 = doc1.chapters.get(str(chapter_num1)).replace("\n", " ")[
-                    offset1 : (page_size + offset1)
+                    offset1: (page_size + offset1)
                 ]
                 chapter2 = (
                     ""
                     if doc2 is None
                     else doc2.chapters.get(str(chapter_num2)).replace("\n", " ")[
-                        offset2 : (page_size + offset2)
+                        offset2: (page_size + offset2)
                     ]
                 )
 
@@ -134,7 +135,8 @@ def main():
                 else:
                     print(f"{document_id} ({len(doc1.chapters)} chapters)\n")
 
-                print("\n".join([f"{k} -> {v}" for k, v in doc1_mapping.items()]))
+                print(
+                    "\n".join([f"{k} -> {v}" for k, v in doc1_mapping.items()]))
                 print()
 
                 doc1_header = f"- {doc1.title} - {doc1.lang} / {chapter_num1} / {len(doc1.chapters)} ({'' if not doc2 else '/ ' + doc2.lang + ' '}{doc1_mapping.get(str(chapter_num1))}) - ({offset1} -> {offset1 + page_size}) -"
@@ -155,7 +157,7 @@ def main():
                 )
 
                 print(
-                    "\nAccept (a) Skip (s) Review (r) Delete left/right (dl/dr) Next/prev chapter left/right (nl/nr pl/pr) Scroll left/right (sl/sr): ",
+                    "\nAccept (a) Skip (s) Mistake (m) Delete left/right (dl/dr) Next/prev chapter left/right (nl/nr pl/pr) Scroll left/right (sl/sr) Sync left/right with mapping (jl/jr): ",
                     end="",
                 )
 
@@ -229,10 +231,16 @@ def main():
                     offset1 += page_size
                 elif choice == "sr":
                     offset2 += page_size
+                elif choice == "jl":
+                    chapter_num1 = int(doc2_mapping.get(
+                        str(chapter_num2), chapter_num1))
+                elif choice == "jr":
+                    chapter_num2 = int(doc1_mapping.get(
+                        str(chapter_num1), chapter_num2))
                 elif choice == "s":
                     skip = True
                     break
-                elif choice == "r":
+                elif choice == "m":
                     break
                 else:
                     sys.exit()
@@ -256,10 +264,13 @@ def main():
             if lang in accepted:
                 shutil.rmtree(doc_path)
             else:
-                shutil.move(
-                    doc_path,
-                    doc_path.replace("review", "mistakes"),
-                )
+                try:
+                    shutil.move(
+                        doc_path,
+                        doc_path.replace("review", "mistakes"),
+                    )
+                except Exception:
+                    pass
 
 
 if __name__ == "__main__":

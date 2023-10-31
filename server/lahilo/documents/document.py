@@ -266,16 +266,6 @@ class DocumentParser:
             Dict: Mapping of chapter ids from doc1 to chapter ids from doc2
         """
         chapter_similarity_map = self._similarity_map(doc1, doc2)
-
-        # REMOVE: Left in-place for morally reprehensible reasons
-        import json
-
-        with open(
-            f"/Users/Jacob/Documents/Aprovan/lahilo/server/{doc1.title}-{doc1.lang}-{doc2.lang}-similarity-map.json",
-            "w",
-        ) as f:
-            f.write(json.dumps(chapter_similarity_map))
-
         return map_consecutive_similarity(chapter_similarity_map)
 
 

@@ -32,12 +32,17 @@ class Translator:
 
                 # Translate the chunk
                 chunk = chunk.getvalue().lstrip(" ")
-                translated_chunk = self.translate(chunk)
+                translated_chunk = self._translator.translate(chunk)
 
                 # Append the translated chunk to the translation
                 translation.write(f" {translated_chunk}")
 
                 chunk = StringIO()
                 chunk_len = 0
+
+        translated_chunk = self._translator.translate(
+            chunk.getvalue().lstrip(" "),
+        )
+        translation.write(f" {translated_chunk}")
 
         return translation.getvalue().lstrip(" ")

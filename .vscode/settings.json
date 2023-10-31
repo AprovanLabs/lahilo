@@ -20,6 +20,7 @@
         "--log-cli-level=DEBUG",
         "--capture=tee-sys",
         "-vv",
+        "-s"
     ],
     "python.testing.cwd": "${workspaceFolder}/server",
     "python.testing.unittestEnabled": false,

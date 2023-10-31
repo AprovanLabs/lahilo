@@ -7565,21 +7565,18 @@ LONG_SIMILARITY_MAP = {
 }
 
 
-class TestSimilarity:
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.maxDiff = None
 
-    def test__context_diff_similarity__basic(self):
-        actual = "día dígame aló alguien diga hola oigo bueno hay qué tal uste de es dónde eres máicol miguel erroneous narnia"
-        target = "hola de dónde eres missing michael narnia"
+def test__context_diff_similarity__basic():
+    actual = "día dígame aló alguien diga hola oigo bueno hay qué tal uste de es dónde eres máicol miguel erroneous narnia"
+    target = "hola de dónde eres missing michael narnia"
 
-        assert context_diff_similarity(actual, target) == 5 / 7
+    assert context_diff_similarity(actual, target) == 5 / 7
 
-    def test__map_consecutive_similarity__long_to_short(self):
-        mapped_items = map_consecutive_similarity(LONG_SIMILARITY_MAP)
 
-        assert mapped_items == ""
+def test__map_consecutive_similarity__long_to_short():
+    mapped_items = map_consecutive_similarity(LONG_SIMILARITY_MAP)
 
-        assert mapped_items.get("2") == "2"
-        assert mapped_items.get("8") == "3"
+    assert mapped_items == ""
+
+    assert mapped_items.get("2") == "2"
+    assert mapped_items.get("8") == "3"

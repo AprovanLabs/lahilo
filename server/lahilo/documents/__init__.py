@@ -3,6 +3,8 @@ from .document import (
     DocumentOverview,
     DocumentParser,
     EpubDocumentParser,
+    get_lang_and_variant_from_lang,
+    get_group_and_group_id_from_document_id,
 )
 from .document_service import DocumentService
 from .document_reader import (
@@ -12,6 +14,7 @@ from .document_reader import (
     DocumentExcerptFile,
     DocumentMetadataFile,
     MappingFile,
+    DocumentFile,
 )
 from .document_import_reader import DocumentIndex, DocumentIndexFile
 
@@ -25,8 +28,11 @@ __all__ = [
     "LocalDocumentReader",
     "AwsDocumentReader",
     "DocumentIndex",
+    "DocumentFile",
     "DocumentIndexFile",
     "DocumentExcerptFile",
     "DocumentMetadataFile",
     "MappingFile",
+    "get_lang_and_variant_from_lang",
+    "get_group_and_group_id_from_document_id",
 ]

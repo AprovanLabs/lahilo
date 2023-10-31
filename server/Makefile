@@ -18,11 +18,11 @@ install:
 
 .PHONY: import
 import:
-	python3 -m lahilo.import
+	python3 -m lahilo.import --disable-download --two-or-more
 
 .PHONY: import-review
 import-review:
-	python3 -m lahilo.import --review
+	python3 -m lahilo.import --review --two-or-more --disable-download
 
 .PHONY: import-mistakes
 import-mistakes:

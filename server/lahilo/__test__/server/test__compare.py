@@ -1,6 +1,8 @@
 from pathlib import Path
+from typing import Dict
+import json
 
-from lahilo.language import Dictionary, GlossaryComparator
+from lahilo.language import Dictionary, DictionaryFactory, GlossaryComparator
 
 
 def read_section(lang: str, section_id: str):
@@ -12,7 +14,16 @@ def read_section(lang: str, section_id: str):
         return f.read()
 
 
-RESOURCE_PATH = (Path(__file__).parent.absolute() / "../../resources").resolve()
+def read_fixture(fixture_id: str) -> Dict[str, str]:
+    with open(
+        Path(__file__).parent.absolute() /
+        "data" / f"fixtures/{fixture_id}.json"
+    ) as f:
+        return json.loads(f.read())
+
+
+RESOURCE_PATH = (Path(__file__).parent.absolute() /
+                 "../../resources").resolve()
 
 
 def test__compare__section_en_to_es():
@@ -43,3 +54,31 @@ def test__compare__section_en_to_es():
         scores.append(score_set)
 
     assert scores == []
+
+
+def test__compare__multi():
+    dictionary_factory = DictionaryFactory()
+
+    for fixture_id, from_lang, to_lang, section1_id, section2_id, score in [
+        ("pg58221", "en-us", "es-es", "9", "1", 0.067),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "9", "7", 0.0),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "9", "8", 0.0),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "10", "7", 0.0),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "10", "8", 0.0),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "10", "1", 0.012),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "12", "7", 0.0),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "12", "10", 0.0),  # The Odyssey
+        ("pg58221", "en-us", "es-es", "12", "9", 0.0),  # The Odyssey
+        ("pg67092", "en-us", "es-es", "1", "1", 1),  # Pardise lost
+    ]:
+        dictionary = dictionary_factory.get(from_lang, to_lang)
+        glossary_comparator = GlossaryComparator(dictionary)
+
+        fixture = read_fixture(fixture_id)
+
+        result = glossary_comparator.compare(
+            fixture.get(from_lang).get(section1_id),
+            fixture.get(to_lang).get(section2_id),
+        )
+
+        assert result is not None

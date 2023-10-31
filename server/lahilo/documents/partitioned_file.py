@@ -9,10 +9,13 @@ class PartitionedFile(BaseModel):
     file_name: ClassVar[Optional[str]] = None
 
     def path(self):
+        return f"{self.parent()}/{self.__class__.file_name or ''}"
+
+    def parent(self):
         prefix = "/".join(
             [f"{name}={value or '*'}" for name, value in self.dict().items()]
         )
-        return f"{prefix}/{self.__class__.file_name or ''}"
+        return prefix
 
     @classmethod
     def parse(cls: Type[Self], path: str) -> Self:

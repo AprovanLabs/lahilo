@@ -22,5 +22,5 @@ def is_basic(word: str) -> bool:
     if not word or word.isspace():
         return True
 
-    if word in {"to"}:
+    if word in {"to", "a"}:
         return True

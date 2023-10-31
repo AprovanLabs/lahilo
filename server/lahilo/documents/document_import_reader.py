@@ -19,10 +19,14 @@ class DocumentIndex(BaseModel, allow_population_by_field_name=True):
     group_id: str = Field(alias="groupId")
     description: Optional[str] = None
     url: Optional[str]
-    format: Union[Literal["application/epub+zip"], Literal["text/html"]]
+    format: Union[
+        Literal["application/epub+zip"], Literal["text/html"]
+    ] = "application/epub+zip"
     file_name: str = Field(alias="fileName", default="document.epub")
     subjects: List[str] = Field(default_factory=list)
-    difficulty: Optional[Union[Literal[0], Literal[1], Literal[2]]]
+    difficulty: Optional[Union[Literal[0], Literal[1], Literal[2]]] = None
+    popularity: Optional[Union[Literal[0], Literal[1], Literal[2]]] = None
+    license: Optional[str] = None
 
 
 class DocumentIndexFile(PartitionedFile):
@@ -48,10 +52,11 @@ class DocumentImportReader:
 class LocalDocumentImportReader(DocumentImportReader):
     document_index_dir: str
 
-    def __init__(self, document_dir: str = None):
+    def __init__(self, document_dir: str = None, filter: str = None):
         self.document_dir = (
             document_dir or Path(__file__).parent.absolute() / "../data/index"
         )
+        self._filter = filter
 
     @lru_cache(maxsize=20)
     def get_index(self, *, document_id: str) -> str:
@@ -89,6 +94,9 @@ class LocalDocumentImportReader(DocumentImportReader):
             root_dir=Path(self.document_dir).resolve(),
             recursive=True,
         ):
+            if self._filter and self._filter not in path:
+                continue
+
             document_id = path.split("/")[-2].removeprefix("document_id=")
             indices = self.get_index(document_id=document_id)
 

@@ -30,7 +30,9 @@ def main():
     parser.add_argument("--from-date", type=int, default=1000)
     parser.add_argument("--to-date", type=int, default=1900)
     parser.add_argument("--language", type=str, default="es")
-    parser.add_argument("--licenseurl", type=str, default="http://creativecommons.org")
+    parser.add_argument("--disable-cache", action="store_true")
+    parser.add_argument("--licenseurl", type=str,
+                        default="http://creativecommons.org")
     parser.add_argument("--rows", type=int, default=100)
     parser.add_argument("--num-pages", type=int, default=10)
 
@@ -53,13 +55,25 @@ def main():
 
     dictionary_factory = DictionaryFactory()
 
-    document_indices = read_document_indices(f"data/index/{args.input_pattern}")
+    document_indices = read_document_indices(
+        f"data/index/{args.input_pattern}")
 
     for document_index, source in document_indices:
-        if document_index.author is None or document_index.author.lower() in [
+        if document_index.author is None or document_index.author.lower().strip() in [
             "anonymous",
             "unknown",
+            "",
         ]:
+            continue
+
+        matching_path = Path(
+            f"data/index/source={args.source}"
+            f"/lang={get_language_code(str(args.to_language))}"
+            f"/group={args.group}/group_id={args.group_id}"
+            f"/document_id={document_index.id}"
+        )
+        if not args.disable_cache and matching_path.exists():
+            logging.info("Skipping %s", document_index.id)
             continue
 
         logging.info(
@@ -121,11 +135,6 @@ def main():
         from_lang = get_language_code(str(args.language))
         to_lang = get_language_code(str(args.to_language))
 
-        logging.info(
-            "Getting dictionary %s -> %s",
-            from_lang,
-            to_lang,
-        )
         dictionary = dictionary_factory.get(
             from_lang,
             to_lang,
@@ -133,7 +142,10 @@ def main():
                 "../server/lahilo/resources",
             ).resolve(),
         )
-        glossary_comparator = GlossaryComparator(dictionary)
+        glossary_comparator = GlossaryComparator(
+            dictionary,
+            use_translator=True,
+        )
 
         best_document_index, best_match = None, 0
         for raw_doc_index in raw_doc_indices:
@@ -166,10 +178,11 @@ def main():
 
         if best_document_index:
             logging.info(
-                "Best match: %s/%s (%s)",
+                "Best match: %s/%s (%s) vs (%s)",
                 source,
                 best_document_index.id,
                 best_document_index.title,
+                document_index.title,
             )
             best_document_index.id = document_index.id
             parse_doc_index(
@@ -180,6 +193,7 @@ def main():
                     f"/group={args.group}/group_id={args.group_id}"
                     f"/document_id={best_document_index.id}"
                 ),
+                cache=not args.disable_cache,
             )
             continue
 

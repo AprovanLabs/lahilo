@@ -11,21 +11,21 @@ import uvicorn
 from pydantic import BaseModel
 import boto3
 
-from language import DictionaryFactory, Vocab, Word
-from documents import (
+from lahilo.language import DictionaryFactory, Vocab, Word
+from lahilo.documents import (
     AwsDocumentReader,
     LocalDocumentReader,
     DocumentService,
     DocumentOverview,
 )
-from session import Session, SessionService
-from aws.lambda_requests import (
+from lahilo.session import Session, SessionService
+from lahilo.aws.lambda_requests import (
     get_cognito_sub_from_request,
     get_cognito_groups_from_request,
     get_cognito_username_from_request,
 )
-from auth.request_authorizer import RequestAuthorizer
-from group import OrgService
+from lahilo.auth.request_authorizer import RequestAuthorizer
+from lahilo.group import OrgService
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -136,7 +136,8 @@ def _get_docs(
         document_service.get_docs(group, group_id, lang=from_lang) or []
         for group, group_id in groups
     ]
-    group_docs = list(chain.from_iterable([d for d in (group_docs or []) if d]))
+    group_docs = list(chain.from_iterable(
+        [d for d in (group_docs or []) if d]))
 
     if user_id is None:
         return group_docs

@@ -127,6 +127,9 @@ class Dictionary:
             to_lang=to_lang,
             entries=ordered_entries,
         )
+    
+    def lemmatize(self, word: str) -> str:
+        return self._lemmatizer.lemmatize(word)
 
     def translate(self, word: str) -> Definition:
         if word is None:

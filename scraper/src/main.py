@@ -28,7 +28,8 @@ def main():
     parser.add_argument("--to-date", type=int, default=1900)
     parser.add_argument("--language", type=str, default="es")
     parser.add_argument("--disable-cache", action="store_true")
-    parser.add_argument("--licenseurl", type=str, default="http://creativecommons.org")
+    parser.add_argument("--licenseurl", type=str,
+                        default="http://creativecommons.org")
     parser.add_argument("--rows", type=int, default=50)
     parser.add_argument("--num-pages", type=int, default=1)
     (args, _) = parser.parse_known_args()
@@ -86,13 +87,16 @@ def main():
             f"{raw_index_dir}/{datetime.datetime.now()}.json",
             "w",
         ) as f:
-            f.write(
-                json.dumps(
-                    raw_doc_indices,
-                    indent=2,
-                    default=str,
+            try:
+                f.write(
+                    json.dumps(
+                        [rdi.__dict__ for rdi in raw_doc_indices],
+                        indent=2,
+                        default=str,
+                    )
                 )
-            )
+            except Exception as e:
+                print(e)
 
         logging.info(f"Found {len(raw_doc_indices)} documents")
         for raw_doc_index in raw_doc_indices:
