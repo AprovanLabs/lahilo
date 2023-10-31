@@ -1,10 +1,5 @@
-documents
-# documents/group=users
-# documents/group=orgs
-# documents/group=public
-index
-# index/group=users
-# index/group=orgs
-# index/group=public
-mistakes
-review
+**
+
+# Track documents
+!documents/group=public/group_id=demo
+!index/group-public/group_id=demo
