@@ -3,6 +3,7 @@ import os
 import json
 from glob import glob
 from typing import List, Tuple
+import shutil
 
 import requests
 
@@ -37,6 +38,9 @@ def parse_doc_index(
 ):
     os.makedirs(document_dir, exist_ok=True)
 
+    if not cache:
+        shutil.rmtree(document_dir)
+
     if not cache or not os.path.exists(f"{document_dir}/document.epub"):
         if not download_doc(doc_index.url, document_dir):
             return
@@ -65,4 +69,5 @@ def read_document_indices(
                     source,
                 )
             )
+
     return document_indices

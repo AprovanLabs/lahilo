@@ -1,18 +1,68 @@
-from difflib import context_diff
+from difflib import context_diff, SequenceMatcher
 import re
 
 
 def context_diff_similarity(actual, target):
+    return count_vectorizer_cosine_similarity(target, actual)
+
+
+def multilingual_encoder_cosine_similarity(actual, target):
+    import tensorflow_hub as hub
+    import tensorflow_text
+    from sklearn.metrics.pairwise import cosine_similarity
+
+    embed = hub.load(
+        "https://tfhub.dev/google/universal-sentence-encoder-multilingual/3")
+    embeddings = embed([actual, target])
+
+    return cosine_similarity(embeddings)[0, 1]
+
+
+def count_vectorizer_cosine_similarity(actual, target):
+    from sklearn.feature_extraction.text import CountVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+
+    vectorizer = CountVectorizer(binary=True)
+    matrix = vectorizer.fit_transform([actual, target])
+
+    return cosine_similarity(matrix)[0, 1]
+
+
+def context_diff_similarity_str(actual, target):
+    blocks = SequenceMatcher(None, target, actual).get_matching_blocks()
+
+    target = target.replace(" ", "\n")
+
+    for block in blocks:
+        t0 = target[:block.a]
+        t1 = target[block.a:block.a + block.size]
+        t2 = target[block.a + block.size:]
+
+        target = target[:block.a] + \
+            "".join([" "] * block.size) + target[block.a + block.size:]
+
+    target = target.replace("\n", "")
+
+    unmatched_len = len(target.replace(" ", ""))
+    target_len = len(target)
+
+    return (target_len - unmatched_len) / target_len
+
+
+def context_diff_similarity_ratio(actual, target):
+    return SequenceMatcher(None, actual, target).ratio()
+
+
+def context_diff_similarity_scan(actual, target):
     comparisons = ""
     is_in_chunk = False
 
-    diff = context_diff(
-        target.split(),
+    for item in context_diff(
         actual.split(),
+        target.split(),
         fromfile="original",
         tofile="target",
-    )
-    for item in diff:
+    ):
         if "---" in item and "--- target" not in item:
             is_in_chunk = True
             continue
@@ -20,7 +70,7 @@ def context_diff_similarity(actual, target):
             is_in_chunk = False
             continue
 
-        if is_in_chunk:
+        if not is_in_chunk:
             continue
 
         if comparisons == "":
@@ -87,7 +137,8 @@ def map_consecutive_similarity(similarity_map):
 
         return similarity_map[str(lm[0][0])][str(lm[0][1])]
 
-    line_matches = sorted(line_matches, key=similarity_sorter_key, reverse=True)
+    line_matches = sorted(
+        line_matches, key=similarity_sorter_key, reverse=True)
 
     # Find best matches, favoring consecutive, longer stretches of matches
     output_mapping = dict()

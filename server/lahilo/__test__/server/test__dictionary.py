@@ -63,7 +63,7 @@ def test__compare__section_en_to_es():
         original_text,
         target_text,
     )
-    assert abs(similarity - 0.857) < 0.01
+    assert similarity == 1.0
 
     similarity = glossary_comparator.compare(
         original_text,

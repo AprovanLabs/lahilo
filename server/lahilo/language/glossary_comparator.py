@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from lahilo.util.string import clean
 
-from .similarity import context_diff_similarity
+from .similarity import context_diff_similarity, multilingual_encoder_cosine_similarity
 from .dictionary import Dictionary
 
 
@@ -19,8 +19,9 @@ def substitute(string, regex):
 
 
 class GlossaryComparator:
-    def __init__(self, dictionary: Dictionary):
+    def __init__(self, dictionary: Dictionary, use_translator=False,):
         self._dictionary = dictionary
+        self._use_translator = use_translator
 
     @lru_cache(maxsize=None)
     def translate_possibilities(self, s: str) -> str:
@@ -72,19 +73,17 @@ class GlossaryComparator:
         return translated.rstrip("\n")
 
     def compare(self, original: str, translated: str):
+        if self._use_translator:
+            return multilingual_encoder_cosine_similarity(
+                original,
+                translated
+            )
+
         translated_possibilities = self.translate_possibilities(original)
-        cleaned_translation = clean(translated)
+        cleaned_translation = "\n".join([" ".join(
+            [*set([clean(t), self._dictionary.lemmatize(t)])]) for t in translated.split(" ")])
 
-        original_len = len(clean(original).split())
-        translated_len = len(cleaned_translation.split())
-
-        similarity = context_diff_similarity(
+        return context_diff_similarity(
             translated_possibilities,
             cleaned_translation,
         )
-
-        # Weight by length
-        if translated_len > original_len:
-            return similarity * (original_len / translated_len)
-        else:
-            return similarity * (translated_len / original_len)

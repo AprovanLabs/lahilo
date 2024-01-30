@@ -2,11 +2,11 @@ from typing import Optional
 
 from fastapi import Request
 
-from aws.lambda_requests import (
+from lahilo.aws.lambda_requests import (
     get_cognito_sub_from_request,
     get_cognito_groups_from_request,
 )
-from documents.document import get_group_and_group_id_from_document_id
+from lahilo.documents.document import get_group_and_group_id_from_document_id
 
 
 def _parse_document_id(document_id: str):
