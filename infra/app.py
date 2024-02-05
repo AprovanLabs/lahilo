@@ -12,6 +12,7 @@ from src import (
     Api,
     Web,
     Auth,
+    Db,
 )
 from core.constants import environment, project_id, org_id
 
@@ -66,6 +67,12 @@ class LahiloStack(Stack):
             public_read_access=False,
         )
 
+        db = Db(
+            self,
+            f"{id}-Db",
+            bucket=data_bucket,
+        )
+
         web = Web(
             self,
             f"{id}-Web",
@@ -87,6 +94,7 @@ class LahiloStack(Stack):
         Api(
             self,
             f"{id}-Api",
+            db=db,
             api=web.api,
             public_api=web.public_api,
             cognito_user_pool=auth.cognito_user_pool,
