@@ -340,8 +340,44 @@ class LocalDocumentReader(DocumentReader):
             logging.error(f"Error reading {document_glob}: {e}")
             return [[], None]
 
+    def query(
+        self,
+        *,
+        lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
+        groups: Optional[List[Tuple[str, str]]] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
+        raise NotImplementedError()
+
 
 class AwsDocumentReader(DocumentReader):
+    _BASE_DOCS_QUERY = """
+    SELECT
+        id,
+        title,
+        author,
+        description,
+        url,
+        "format",
+        file_name,
+        difficulty,
+        num_chapters,
+        license,
+        popularity,
+        "group",
+        group_id,
+        lang,
+        variant,
+        document_id,
+        info,
+        CAST(subjects AS JSON) AS subjects,
+        CAST("index" AS JSON) AS "index",
+        CAST(to_langs AS JSON) AS to_langs
+    FROM documents
+    """
+
     bucket: str
     s3_prefix: str
 
@@ -495,66 +531,85 @@ class AwsDocumentReader(DocumentReader):
         cursor: Optional[str] = None,
         limit: Optional[int] = None,
     ) -> Tuple[List[Document], str]:
+        return self.query(
+            lang=lang,
+            to_lang=to_lang,
+            groups=[(group, group_id)],
+            cursor=cursor,
+            limit=limit,
+        )
+
+    def query(
+        self,
+        *,
+        lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
+        groups: Optional[List[Tuple[str, str]]] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
         lang, variant, *_ = get_lang_and_variant_from_lang(lang)
-        to_lang, to_variant = None, None
 
-        if to_lang is not None:
-            to_lang, to_variant = get_lang_and_variant_from_lang(to_lang)
+        if groups is None:
+            groups = []
 
-        query = """
-        SELECT
-            id,
-            title,
-            author,
-            description,
-            url,
-            "format",
-            file_name,
-            difficulty,
-            num_chapters,
-            license,
-            popularity,
-            "group",
-            group_id,
-            lang,
-            variant,
-            document_id,
-            info,
-            CAST(subjects AS JSON) AS subjects,
-            CAST("index" AS JSON) AS "index",
-            CAST(to_langs AS JSON) AS to_langs
-        FROM documents
-        """
+        query = self._BASE_DOCS_QUERY
+        params = {
+            "lang": lang,
+            "variant": variant,
+            "to_lang": to_lang,
+        }
+
+        # Primary language filters
         predicates = []
         for col in [
-            "group",
-            "group_id",
             "lang",
             "variant",
-            "to_lang",
-            "to_variant",
         ]:
             if locals().get(col) is None:
                 continue
-
             predicates.append(f'"{col}" = :{col}')
 
-        predicates = " AND ".join(predicates)
+        # Group filters
+        if len(groups) > 0:
+            group_predicates = []
+            for i, (group, group_id) in enumerate(groups):
+                group_col = f"group_{i}"
+                group_id_col = f"group_id_{i}"
+
+                group_predicate = "(" if group_id else ""
+                group_predicate += f'"group" = :{group_col} '
+                group_predicate += (
+                    f'AND "group_id" = :{group_id_col}' if group_id else ""
+                )
+                group_predicate += ")" if group_id else ""
+
+                group_predicates.append(group_predicate)
+
+                params[group_col] = group
+                params[group_id_col] = group_id
+
+            predicates.append(
+                f"""
+                {'(' if len(groups) > 1 else ''}
+                {' OR '.join(group_predicates)}
+                {')' if len(groups) > 1 else ''}
+                """
+            )
+
+        # Filter by to_lang if any translations exist
+        if to_lang:
+            predicates.append(
+                "((CARDINALITY(to_langs) = 1) OR CONTAINS(to_langs, :to_lang))"
+            )
 
         if predicates:
-            query += f" WHERE {predicates}"
+            query += f" WHERE {' AND '.join(predicates)}"
 
         try:
             [docs, cursor] = self.sql_client.execute(
                 query,
-                params={
-                    "group": group,
-                    "group_id": group_id,
-                    "lang": lang,
-                    "variant": variant,
-                    "to_lang": to_variant,
-                    "to_variant": to_variant,
-                },
+                params=params,
                 limit=limit,
                 cursor=cursor,
             )

@@ -20,7 +20,9 @@ def _process_result_set(result_set, includes_header=False):
 def _wait_for_query_completion(athena: boto3.client, query_execution_id: str):
     while True:
         time.sleep(0.25)
-        progress = athena.get_query_execution(QueryExecutionId=query_execution_id)
+        progress = athena.get_query_execution(
+            QueryExecutionId=query_execution_id,
+        )
         if progress["QueryExecution"]["Status"]["State"] in [
             "FAILED",
             "SUCCEEDED",

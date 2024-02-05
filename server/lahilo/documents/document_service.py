@@ -1,18 +1,9 @@
 from typing import List, Optional, Tuple, Mapping
 from functools import lru_cache
-from itertools import chain
 
 
 from .document import Document, DocumentOverview
 from .document_reader import DocumentReader, LocalDocumentReader
-
-
-def combine_cursors(*cursors: str) -> str:
-    return ",".join(cursors)
-
-
-def split_cursors(cursor: str) -> List[str]:
-    return cursor.split(",")
 
 
 class DocumentService:
@@ -74,25 +65,12 @@ class DocumentService:
         cursor: Optional[str] = None,
         limit: Optional[int] = None,
     ) -> Tuple[List[Document], str]:
-        cursors = split_cursors(cursor) if cursor else [] * len(groups)
-        group_docs = [
-            self.get_docs(
-                group,
-                group_id,
-                lang=from_lang,
-                cursor=c,
-                limit=limit,
-            )
-            or []
-            for (group, group_id), c in zip(groups, cursors)
-        ]
-
-        cursor = combine_cursors(*[d[1] for d in group_docs if d])
-        group_docs = [d[0] for d in group_docs if d]
-
-        return (
-            list(chain.from_iterable([d for d in (group_docs or []) if d])),
-            cursor,
+        return self._document_reader.query(
+            groups=groups,
+            lang=from_lang,
+            to_lang=to_lang,
+            cursor=cursor,
+            limit=limit,
         )
 
     def get_chapter(

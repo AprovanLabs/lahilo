@@ -154,6 +154,7 @@ async def get_docs(
         if cursor:
             response.headers[CURSOR_HEADER_NAME] = cursor
             response.headers["Access-Control-Expose-Headers"] = CURSOR_HEADER_NAME
+
         return [d.dict(by_alias=True, exclude={"index", "license"}) for d in docs]
 
     current_user_service.authorize_document_request(
