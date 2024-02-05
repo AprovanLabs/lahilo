@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowLeft } from 'lucide-react'
 import { useLatestSession } from 'src/hooks/useSession'
 import SimpleLayout from '../../layouts/SimpleLayout'
 import Docs from 'src/components/Docs'
@@ -11,9 +12,11 @@ import useOrgs from 'src/hooks/useOrgs'
 import OrgBanner from 'src/components/OrgBanner'
 import { Org } from 'src/hooks/useOrg'
 import { Link, useNavigate } from 'react-router-dom'
+import Button from 'src/components/Button'
+import { cn } from 'src/utils'
 
 const DemoDisclaimer = () => (
-  <section className="align-center relative m-4 flex justify-center gap-4 rounded-sm bg-yellow-200 p-4">
+  <section className="align-center relative mt-8 mb-4 flex justify-center gap-4 rounded-sm bg-yellow-200 p-4">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="24"
@@ -61,7 +64,15 @@ const ExplorePage = () => {
     setFromLang(latestSession?.fromLang)
   }, [latestSession])
 
-  const { docs, isLoading } = useDocs({
+  const {
+    docs,
+    next,
+    prev,
+    isNext,
+    isPrev,
+    isLoading,
+    isNextLoading,
+  } = useDocs({
     fromLang,
     toLang,
     ...(!isLoggedIn ? { groupId: 'demo' } : {}),
@@ -122,7 +133,34 @@ const ExplorePage = () => {
               }
             />
           )}
+
+          <div
+            className={cn(
+              'mx-auto mb-4 w-fit transition-all ease-in-out',
+              !isNextLoading && 'h-0 opacity-0',
+              isNextLoading && 'h-4 opacity-100',
+            )}
+          >
+            <Spinner />
+          </div>
+
           {!isLoading && !isLoggedIn && <DemoDisclaimer />}
+
+          <div className="mt-8 flex justify-evenly">
+            <Button
+              disabled={!isPrev}
+              onClick={() => prev()}
+            >
+              <ArrowLeft />
+            </Button>
+
+            <Button
+              disabled={isNextLoading || !isNext}
+              onClick={() => next()}
+            >
+              <ArrowRight />
+            </Button>
+          </div>
         </section>
       )}
     </SimpleLayout>

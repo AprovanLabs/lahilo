@@ -1,9 +1,8 @@
 import logging
 import os
 from typing import Optional, List
-from itertools import chain
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, Query, Request, Response
 from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
@@ -14,17 +13,12 @@ import boto3
 from lahilo.language import DictionaryFactory, Vocab, Word
 from lahilo.documents import (
     AwsDocumentReader,
-    LocalDocumentReader,
     DocumentService,
     DocumentOverview,
 )
 from lahilo.session import Session, SessionService
-from lahilo.aws.lambda_requests import (
-    get_cognito_sub_from_request,
-    get_cognito_groups_from_request,
-    get_cognito_username_from_request,
-)
-from lahilo.auth.request_authorizer import RequestAuthorizer
+from lahilo.auth import CurrentUserService, LocalCurrentUserService
+from lahilo.aws import AthenaClient
 from lahilo.group import OrgService
 
 logging.getLogger().setLevel(logging.INFO)
@@ -44,11 +38,22 @@ logging.info("Loading dictionaries")
 dictionary_factory = DictionaryFactory(preload=language_pairs)
 
 logging.info("MODE: %s", os.getenv("MODE"))
+
+athena_client = AthenaClient(
+    os.getenv("ATHENA_DATABASE"),
+    os.getenv("ATHENA_WORKGROUP"),
+    os.getenv("ATHENA_OUTPUT_LOCATION"),
+)
+bucket = boto3.resource("s3").Bucket(document_bucket)
+document_reader = AwsDocumentReader(
+    bucket,
+    athena_client,
+    s3_prefix="documents",
+)
+current_user_service = CurrentUserService()
+
 if os.getenv("MODE") == "LOCAL":
-    document_reader = LocalDocumentReader()
-else:
-    bucket = boto3.resource("s3").Bucket(document_bucket)
-    document_reader = AwsDocumentReader(bucket, "documents")
+    current_user_service = LocalCurrentUserService()
 
 dynamodb_client = boto3.client("dynamodb")
 
@@ -80,6 +85,9 @@ app.add_middleware(
 )
 
 
+CURSOR_HEADER_NAME = "X-Cursor"
+
+
 @app.get("/")
 async def root():
     return RedirectResponse(url="/healthz")
@@ -107,8 +115,9 @@ async def get_doc(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> DocumentOverview:
-    RequestAuthorizer.authorize_document_request(
-        request,
+    user = current_user_service.get_current_user_from_request(request)
+    current_user_service.authorize_document_request(
+        user,
         document_id=document_id,
     )
 
@@ -119,83 +128,68 @@ async def get_doc(
     )
 
 
-def _get_docs(
-    user_id: str,
-    groups: List[str],
-    group: Optional[str] = None,
-    group_id: Optional[str] = None,
-    from_lang: Optional[str] = None,
-    to_lang: Optional[str] = None,
-):
-    if group_id is not None:
-        return document_service.get_docs(group, group_id, lang=from_lang)
-
-    groups = [("public", None)] + [("orgs", org_id) for org_id in groups]
-
-    group_docs = [
-        document_service.get_docs(group, group_id, lang=from_lang) or []
-        for group, group_id in groups
-    ]
-    group_docs = list(chain.from_iterable(
-        [d for d in (group_docs or []) if d]))
-
-    if user_id is None:
-        return group_docs
-
-    # Get both org and user documents
-    try:
-        user_docs = document_service.get_docs("users", user_id, lang=from_lang)
-
-        return [
-            *(user_docs or []),
-            *group_docs,
-        ]
-
-    except Exception:
-        return group_docs
-
-
 @app.get("/docs")
 async def get_docs(
     request: Request,
+    response: Response,
     from_lang: Optional[str] = Query(alias="fromLang"),
     to_lang: Optional[str] = Query(alias="toLang"),
     group: Optional[str] = Query(alias="group", default="public"),
+    limit: Optional[int] = Query(default=20),
 ) -> List[DocumentOverview]:
     group_id = request.query_params.get("groupId")
+    cursor = request.headers.get(CURSOR_HEADER_NAME)
+
+    user = current_user_service.get_current_user_from_request(request)
 
     if group == "public" and group_id == "demo":
-        return [
-            d.dict(by_alias=True, exclude={"index", "license"})
-            for d in document_service.get_docs(
-                "public",
-                "demo",
-                lang=from_lang,
-            )
-        ]
+        docs, cursor = document_service.get_docs(
+            "public",
+            "demo",
+            lang=from_lang,
+            cursor=cursor,
+            limit=limit,
+        )
 
-    RequestAuthorizer.authorize_document_request(
-        request,
+        if cursor:
+            response.headers[CURSOR_HEADER_NAME] = cursor
+            response.headers["Access-Control-Expose-Headers"] = CURSOR_HEADER_NAME
+
+        return [d.dict(by_alias=True, exclude={"index", "license"}) for d in docs]
+
+    current_user_service.authorize_document_request(
+        user,
         group=group,
         group_id=group_id,
     )
-    groups = get_cognito_groups_from_request(request.scope)
-    user_id = get_cognito_sub_from_request(request.scope)
 
-    return [
-        d.dict(
-            by_alias=True,
-            exclude={"index", "license"},
+    docs, cursor = (
+        document_service.get_docs(
+            group,
+            group_id,
+            lang=from_lang,
+            cursor=cursor,
+            limit=limit,
         )
-        for d in _get_docs(
-            user_id=user_id,
-            groups=groups,
-            group=group,
-            group_id=group_id,
+        if group_id
+        else document_service.query(
+            groups=[
+                ("public", None),
+                ("user", user.id),
+            ]
+            + [("orgs", org_id) for org_id in user.groups],
             from_lang=from_lang,
             to_lang=to_lang,
+            cursor=cursor,
+            limit=limit,
         )
-    ]
+    )
+
+    if cursor:
+        response.headers[CURSOR_HEADER_NAME] = cursor
+        response.headers["Access-Control-Expose-Headers"] = CURSOR_HEADER_NAME
+
+    return [d.dict(by_alias=True, exclude={"index", "license"}) for d in docs]
 
 
 class DocumentResponse(BaseModel):
@@ -211,8 +205,9 @@ async def get_chapter(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> DocumentResponse:
-    RequestAuthorizer.authorize_document_request(
-        request,
+    user = current_user_service.get_current_user_from_request(request)
+    current_user_service.authorize_document_request(
+        user,
         document_id=document_id,
     )
 
@@ -266,9 +261,8 @@ async def get_definitions(
 
 @app.get("/users/orgs")
 async def get_user_orgs(request: Request):
-    return org_service.get_orgs_by_username(
-        get_cognito_username_from_request(request.scope)
-    )
+    user = current_user_service.get_current_user_from_request(request)
+    return org_service.get_orgs_by_username(user.username)
 
 
 @app.get("/orgs/{org_id}")
@@ -278,18 +272,18 @@ async def get_org(org_id: str):
 
 @app.post("/orgs/{org_id}/sign-up")
 async def sign_up_user_for_org(request: Request):
+    user = current_user_service.get_current_user_from_request(request)
     return org_service.sign_up_user(
         request.path_params.get("org_id"),
-        sub=get_cognito_sub_from_request(request.scope),
+        sub=user.id,
         code=request.query_params.get("code"),
     )
 
 
 @app.get("/users/sessions/latest")
 async def get_latest_session(request: Request):
-    session = session_service.get_latest_session(
-        get_cognito_sub_from_request(request.scope)
-    )
+    user = current_user_service.get_current_user_from_request(request)
+    session = session_service.get_latest_session(user.id)
 
     if session is None:
         return None
@@ -304,8 +298,9 @@ async def get_session(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ) -> Session:
+    user = current_user_service.get_current_user_from_request(request)
     session = session_service.get_session(
-        get_cognito_sub_from_request(request.scope),
+        user.id,
         document_id,
         from_lang=from_lang,
         to_lang=to_lang,
@@ -319,16 +314,18 @@ async def get_session(
         ds = dictionary_factory.get(from_lang, to_lang)
 
         vocab = [
-            v
-            if not isinstance(v, tuple)
-            else Vocab(
-                lang=to_lang,
-                word=Word(
-                    token=v[0],
-                    clean=v[1],
-                ),
-                character_num=v[2],
-                definitions=ds.translate(v[1]) or [],
+            (
+                v
+                if not isinstance(v, tuple)
+                else Vocab(
+                    lang=to_lang,
+                    word=Word(
+                        token=v[0],
+                        clean=v[1],
+                    ),
+                    character_num=v[2],
+                    definitions=ds.translate(v[1]) or [],
+                )
             )
             for v in session.vocab
         ]
@@ -348,8 +345,9 @@ async def start_session(
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
 ):
+    user = current_user_service.get_current_user_from_request(request)
     return session_service.start_session(
-        get_cognito_sub_from_request(request.scope),
+        user.id,
         document_id=document_id,
         from_lang=from_lang,
         to_lang=to_lang,
@@ -362,22 +360,24 @@ async def update_session(
     request: Request,
     session: Session,
 ):
+    user = current_user_service.get_current_user_from_request(request)
+
     if session.document_id != document_id:
         raise Exception("Cannot update session for a different document")
 
     return session_service.update_session(
-        get_cognito_sub_from_request(
-            request.scope,
-        ),
+        user.id,
         Session(
             **session.dict(by_alias=True, exclude={"vocab"}),
             vocab=[
-                v
-                if isinstance(v, tuple)
-                else (
-                    v.word.token,
-                    v.word.clean,
-                    v.character_num,
+                (
+                    v
+                    if isinstance(v, tuple)
+                    else (
+                        v.word.token,
+                        v.word.clean,
+                        v.character_num,
+                    )
                 )
                 for v in session.vocab
             ],
@@ -388,4 +388,4 @@ async def update_session(
 handler = Mangum(app, lifespan="off")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=5000)
+    uvicorn.run(app, host="0.0.0.0", port=os.getenv("PORT", 5000))

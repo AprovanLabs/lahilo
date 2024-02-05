@@ -79,11 +79,11 @@ client-lahilo:
 		cat cdk.out/outputs.json \
 		| jq -r 'to_entries[0].value.UserPoolId' \
 	))
-	$(eval REACT_APP_SC_CLIENT_ID=$(shell \
+	$(eval REACT_APP_COGNITO_CLIENT_ID=$(shell \
 		cat cdk.out/outputs.json \
 		| jq -r 'to_entries[0].value.UserPoolClientId' \
 	))
-	$(eval REACT_APP_SC_DOMAIN_NAME=$(shell \
+	$(eval REACT_APP_COGNITO_DOMAIN_NAME=$(shell \
 		cat cdk.out/outputs.json \
 		| jq -r 'to_entries[0].value.UserPoolDomainName' \
 	))
@@ -94,7 +94,7 @@ client-lahilo:
 		cd ../client \
 		&& aws s3 sync \
 			build/ \
-			"s3://aprovan-lahilo-${ENVIRONMENT}-web-${AWS_DEFAULT_REGION}" \
+			"s3://${ORG_ID}-lahilo-${ENVIRONMENT}-web-${AWS_DEFAULT_REGION}" \
 			--delete \
 	)
 
@@ -116,17 +116,15 @@ install:
 
 .PHONY: sync
 sync:
-	@echo "Copying 'Lahilo' data"
 	( \
 		cd ../server/lahilo/data \
-		&& aws s3 sync \
-		. \
-		s3://aprovan-lahilo-${ENVIRONMENT}-data-${AWS_DEFAULT_REGION} \
-		--exclude .gitignore \
-		--exclude .DS_Store \
-		--exclude *.DS_Store \
-		--exclude README.md \
-		--exclude 'holding/*' \
-		--exclude 'mistakes/*' \
+		&& ./scripts/sync-s3-documents.sh \
+			-b "${ORG_ID}-lahilo-${ENVIRONMENT}-data-${AWS_DEFAULT_REGION}" \
+			-f "documents" \
+			-c ".CHECKPOINT" \
 	)
-	# --exclude */document.epub \
+
+	aws athena start-query-execution \
+		--query-string "MSCK REPAIR TABLE documents" \
+		--work-group "lahilo-production-db" \
+		--query-execution-context Database=lahilo-${ENVIRONMENT},Catalog=AwsDataCatalog &> /dev/null

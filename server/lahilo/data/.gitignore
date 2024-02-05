@@ -1,4 +1,6 @@
-**
+documents
+index
+.CHECKPOINT
 
 # Track documents
 !documents/group=public/group_id=demo

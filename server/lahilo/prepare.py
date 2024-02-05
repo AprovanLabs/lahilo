@@ -3,7 +3,11 @@ import logging
 import os
 import subprocess
 
-from language import Dictionary, SUPPORTED_LANGUAGE_PAIRS, SPACY_LANGUAGE_PACKS
+from lahilo.language import (
+    Dictionary,
+    SUPPORTED_LANGUAGE_PAIRS,
+    SPACY_LANGUAGE_PACKS,
+)
 
 
 def main(**kwargs):

@@ -1,85 +1,99 @@
 import { Auth } from 'aws-amplify'
-import { API_URL, PUBLIC_API_URL, MODE } from 'src/constants';
+import {
+  API_URL,
+  PUBLIC_API_URL,
+  MODE,
+} from 'src/constants'
 
 const getHeaders = async () => {
-    const session = ((await Auth.currentSession().catch(() => undefined)) as any)?.getIdToken();
-    const token = session?.getJwtToken()
-    const sub = session?.payload?.sub;
+  const session = (
+    (await Auth.currentSession().catch(
+      () => undefined,
+    )) as any
+  )?.getIdToken()
+  const token = session?.getJwtToken()
+  const sub = session?.payload?.sub
 
-    return {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        ...(
-            MODE === 'local' ? {
-                'X-User-Id': sub,
-            } : {})
-    }
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`,
+    ...(MODE === 'local'
+      ? {
+          'X-User-Id': sub,
+        }
+      : {}),
+  }
 }
 
 const getIsLoggedIn = async () => {
-    try {
-        return (await Auth.currentSession().then(() => true).catch(() => false) as any)
-    } catch (enabled) {
-        return false
-    }
+  try {
+    await Auth.currentSession()
+    return true
+  } catch {
+    return false
+  }
 }
 
 const getApiUrl = async () => {
-    const isLoggedIn = await getIsLoggedIn();
-    return isLoggedIn ? API_URL : PUBLIC_API_URL
+  const isLoggedIn = await getIsLoggedIn()
+  return isLoggedIn ? API_URL : PUBLIC_API_URL
 }
 
-const parseSearchParams = (params: Record<string, any>) => (
-    new URLSearchParams(
-        Object.entries((params || {})).reduce((p, [key, value]) => {
-            if (value === undefined) return p;
-            if (value == null) return p;
+const parseSearchParams = (params: Record<string, any>) =>
+  new URLSearchParams(
+    Object.entries(params || {}).reduce(
+      (p, [key, value]) => {
+        if (value == null) return p
 
-            p[key] = `${value}`;
-            return p
-        }, {} as Record<string, string>)
-    )
-)
+        p[key] = `${value}`
+        return p
+      },
+      {} as Record<string, string>,
+    ),
+  )
 
+const query = async (url: string, rest: any = {}) => {
+  const apiUrl = await getApiUrl()
+  const { params, method, body, headers, ...options } = rest
 
-const get = async (url: string, rest: any = {}) => {
-    const apiUrl = await getApiUrl();
-    const { params, method, ...options } = rest;
+  const defaultHeaders = await getHeaders()
 
-    const response = await fetch(`${apiUrl}/${url}?${parseSearchParams(params).toString()}`, {
-        headers: await getHeaders(),
-        ...options
-    })
+  const response = await fetch(
+    `${apiUrl}/${url}?${parseSearchParams(
+      params,
+    ).toString()}`,
+    {
+      headers: {
+        ...defaultHeaders,
+        ...(headers || {}),
+      },
+      ...(body && { body: JSON.stringify(body) }),
+      ...options,
+    },
+  )
 
-    return await response.json()
+  return response
 }
 
-const post = async (url: string, body: any, rest: any = {}) => {
-    const apiUrl = await getApiUrl();
-    const { params, method, ...options } = rest;
+const get = async (url: string, rest: any = {}) =>
+  await (await query(url, rest)).json()
 
-    const response = await fetch(`${apiUrl}/${url}?${parseSearchParams(params).toString()}`, {
-        headers: await getHeaders(),
-        method: "POST",
-        body: JSON.stringify(body),
-        ...options,
-    })
+const post = async (
+  url: string,
+  body: any,
+  rest: any = {},
+) =>
+  await (
+    await query(url, { ...rest, body, method: 'POST' })
+  ).json()
 
-    return await response.json()
-}
+const put = async (
+  url: string,
+  body: any,
+  rest: any = {},
+) =>
+  await (
+    await query(url, { ...rest, body, method: 'PUT' })
+  ).json()
 
-const put = async (url: string, body: any, rest: any = {}) => {
-    const apiUrl = await getApiUrl();
-    const { params, method, ...options } = rest;
-
-    const response = await fetch(`${apiUrl}/${url}?${parseSearchParams(params).toString()}`, {
-        headers: await getHeaders(),
-        method: "PUT",
-        body: JSON.stringify(body),
-        ...options,
-    })
-
-    return await response.json()
-}
-
-export { get, post, put };
+export { get, post, put, query }

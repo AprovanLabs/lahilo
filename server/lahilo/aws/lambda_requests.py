@@ -51,7 +51,7 @@ def get_cognito_sub_from_request(scope) -> str:
 def get_cognito_groups_from_request(scope) -> List[str]:
     try:
         claims = _get_cognito_claims_from_request(scope)
-        cognito_groups = claims.get("cognito:groups", [])
+        cognito_groups = claims.get("cognito:groups", "").split(",")
 
         logging.info("Cognito groups '%s'", cognito_groups)
 

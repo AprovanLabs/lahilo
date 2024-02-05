@@ -1,7 +1,8 @@
 from typing import List, Optional, Tuple, Mapping
 from functools import lru_cache
 
-from .document import DocumentOverview
+
+from .document import Document, DocumentOverview
 from .document_reader import DocumentReader, LocalDocumentReader
 
 
@@ -36,10 +37,6 @@ class DocumentService:
             lang=from_lang,
         )
 
-        import logging
-
-        logging.info("HERE %s: %s", document_id, document.index)
-
         return DocumentOverview(**document.dict())
 
     def get_docs(
@@ -48,12 +45,32 @@ class DocumentService:
         group_id: Optional[str] = "demo",
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
-    ):
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
         return self._document_reader.get_all(
             group=group,
             group_id=group_id,
             lang=lang,
             to_lang=to_lang,
+            cursor=cursor,
+            limit=limit,
+        )
+
+    def query(
+        self: str,
+        groups: List[str],
+        from_lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
+        return self._document_reader.query(
+            groups=groups,
+            lang=from_lang,
+            to_lang=to_lang,
+            cursor=cursor,
+            limit=limit,
         )
 
     def get_chapter(

@@ -14,6 +14,7 @@ from core.constants import (
     project_id,
     environment,
 )
+from src.db import Db
 
 basic_method_responses = [
     apigateway.MethodResponse(
@@ -177,6 +178,7 @@ class Api(Construct):
         data_bucket: s3.Bucket,
         table: dynamodb.Table,
         repository: ecr.Repository,
+        cmd: str = "app.handler",
         environment: dict = None,
         **kwargs,
     ) -> lambda_.Function:
@@ -184,7 +186,10 @@ class Api(Construct):
             self,
             id,
             code=lambda_.DockerImageCode.from_ecr(
-                repository=repository, cmd=["app.handler"]
+                repository=repository,
+                cmd=[
+                    cmd,
+                ],
             ),
             timeout=Duration.seconds(60),
             environment={
@@ -205,6 +210,7 @@ class Api(Construct):
         self,
         scope: Construct,
         id: str,
+        db: Db,
         api: apigateway.RestApi,
         public_api: apigateway.RestApi,
         cognito_user_pool: cognito.UserPool,
@@ -234,13 +240,78 @@ class Api(Construct):
             "DocsLambda",
             data_bucket,
             table,
+            cmd="lahilo.app.handler",
             repository=repository,
             memory_size=2048,
+            environment={
+                "ATHENA_DATABASE": db.database_name,
+                "ATHENA_WORKGROUP": db.athena_workgroup.name,
+                "ATHENA_OUTPUT_LOCATION": db.athena_output_location,
+            },
         )
+        docs_lambda_function.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "athena:StartQueryExecution",
+                    "athena:StopQueryExecution",
+                    "athena:GetQueryExecution",
+                    "athena:GetQueryResults",
+                    "athena:GetDatabase",
+                    "athena:GetWorkGroup",
+                ],
+                resources=[
+                    f"arn:aws:athena:{stack.region}:{stack.account}"
+                    f":workgroup/{db.athena_workgroup.ref}"
+                ],
+            ),
+        )
+        docs_lambda_function.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "s3:GetBucketLocation",
+                    "s3:GetObject",
+                    "s3:ListBucket",
+                    "s3:ListBucketMultipartUploads",
+                    "s3:ListMultipartUploadParts",
+                    "s3:PutObject",
+                    "s3:AbortMultipartUpload",
+                ],
+                resources=[
+                    f"arn:aws:s3:::{db.athena_output_location.split('/')[0]}",
+                    f"arn:aws:s3:::{db.athena_output_location}",
+                    f"arn:aws:s3:::{db.athena_output_location}/*",
+                ],
+            )
+        )
+        docs_lambda_function.add_to_role_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "glue:GetDatabase",
+                    "glue:GetTable",
+                    "glue:GetTableVersion",
+                    "glue:GetTableVersions",
+                    "glue:GetPartitions",
+                    "glue:CreateTable",
+                    "glue:DeleteTable",
+                ],
+                resources=[
+                    f"arn:aws:glue:{stack.region}:{stack.account}:catalog",
+                    f"arn:aws:glue:{stack.region}:{stack.account}"
+                    f":database/{db.database_name}",
+                    f"arn:aws:glue:{stack.region}:{stack.account}",
+                    f"arn:aws:glue:{stack.region}:{stack.account}"
+                    f":table/database"
+                    f"arn:aws:glue:{stack.region}:{stack.account}"
+                    f":table/database/default/*",
+                ],
+            )
+        )
+
         definition_lambda_function = self._create_lambda_function(
             "DefinitionLambda",
             data_bucket,
             table,
+            cmd="lahilo.app.handler",
             repository=repository,
             reserved_concurrent_executions=1,
             memory_size=2048,
@@ -250,6 +321,7 @@ class Api(Construct):
             "SessionLambda",
             data_bucket,
             table,
+            cmd="lahilo.app.handler",
             repository=repository,
             environment={"USER_POOL_ID": cognito_user_pool.user_pool_id},
         )
@@ -267,37 +339,6 @@ class Api(Construct):
             )
         )
 
-        """
-        # Python Lambda
-        lambda_dir = f"{server_root_dir}/src"
-        lambda_layer = lambda_.LayerVersion(
-            self,
-            "ApiLambdaLayer",
-            code=code_from_requirements(lambda_dir),
-            compatible_runtimes=[lambda_.Runtime.PYTHON_3_8],
-        )
-        lxml_lambda_layer = lambda_.LayerVersion(
-            self,
-            "ApiLxmlLambdaLayer",
-            code=lambda_.Code.from_asset(str(infra_root_dir / "layers/lxml.zip")),
-            compatible_runtimes=[lambda_.Runtime.PYTHON_3_8],
-        )
-
-        lambda_function = lambda_.Function(
-            self,
-            "ApiLambda",
-            code=lambda_.Code.from_asset(lambda_dir),
-            handler="app.handler",
-            runtime=lambda_.Runtime.PYTHON_3_8,
-            timeout=Duration.seconds(60),
-            memory_size=1024,
-            environment={
-                "DOCUMENT_BUCKET": data_bucket.bucket_name,
-                "LANGUAGE_PAIRS": "es-es,en-us;en-us,es-es",
-            },
-            layers=[lxml_lambda_layer, lambda_layer],
-        )
-        """
         docs_lambda_integration = apigateway.LambdaIntegration(
             docs_lambda_function,
             proxy=True,

@@ -42,7 +42,7 @@
     "tailwindcss-animate": "^1.0.5"
   },
   "scripts": {
-    "start": "REACT_APP_MODE=local PORT=4200 env-cmd -f .env.local react-scripts start",
+    "start": "REACT_APP_MODE=local PORT=4300 env-cmd -f .env.local react-scripts start",
     "start:android": "npx cap run android",
     "build": "env-cmd -f .env react-scripts build",
     "test": "react-scripts test",

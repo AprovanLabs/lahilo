@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Optional
 
 from .session import Session
-from aws.dynamodb import serialize, deserialize
+from lahilo.aws.dynamodb import serialize, deserialize
 
 import boto3
 

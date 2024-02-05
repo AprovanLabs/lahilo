@@ -9,9 +9,11 @@ COPY server/poetry.lock ${LAMBDA_TASK_ROOT}/poetry.lock
 RUN poetry config virtualenvs.create false
 RUN cd ${LAMBDA_TASK_ROOT} && poetry install
 
-COPY server/lahilo ${LAMBDA_TASK_ROOT}
+COPY server/lahilo ${LAMBDA_TASK_ROOT}/lahilo
 
 # Setup language packs
-RUN python3 ${LAMBDA_TASK_ROOT}/prepare.py --skip-dictionaries
+RUN rm -rf ${LAMBDA_TASK_ROOT}/lahilo/data \
+    && cd ${LAMBDA_TASK_ROOT} \
+    && python3 -m lahilo.prepare --skip-dictionaries
 
-CMD ["app.handler"]
+CMD ["lahilo.app.handler"]

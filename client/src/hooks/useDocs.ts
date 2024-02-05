@@ -1,5 +1,5 @@
-import { get } from '../utils/http'
-import { useQuery } from '@tanstack/react-query'
+import { query } from '../utils/http'
+import useCursorQuery from './useCursorQuery'
 
 export type DocumentMetadata = {
   id: string
@@ -22,22 +22,49 @@ const useDocs = ({
   group?: 'public' | 'users' | 'orgs'
   groupId?: string
 } = {}) => {
-  const { data: docs, isLoading: isDocsLoading } = useQuery<
-    DocumentMetadata[]
-  >(['docs', fromLang, toLang, group, groupId], () =>
-    get(`docs`, {
-      params: {
-        fromLang,
-        toLang,
-        ...(group ? { group } : {}),
-        ...(groupId ? { groupId } : {}),
-      },
-    }),
+  const {
+    data: docs,
+    isRefetching: isDocsLoading,
+    isLoading: isNextDocsLoading,
+    isNext,
+    isPrev,
+    next,
+    prev,
+  } = useCursorQuery<DocumentMetadata[]>(
+    ['docs', fromLang, toLang, group, groupId],
+    (cursor?: string) =>
+      query(`docs`, {
+        params: {
+          fromLang,
+          toLang,
+          limit: 10,
+          ...(group && { group }),
+          ...(groupId && { groupId }),
+          ...(cursor && { cursor }),
+        },
+        headers: cursor && {
+          'X-Cursor': cursor,
+        },
+      }).then((response) =>
+        Promise.all([
+          response.json() as Promise<DocumentMetadata[]>,
+          Promise.resolve(
+            (response.headers as Headers)?.get(
+              'X-Cursor',
+            ) ?? undefined,
+          ),
+        ]),
+      ),
   )
 
   return {
     docs,
     isLoading: isDocsLoading,
+    isNextLoading: isNextDocsLoading,
+    isNext,
+    isPrev,
+    next,
+    prev,
   }
 }
 

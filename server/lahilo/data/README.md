@@ -22,7 +22,8 @@ lang=<lang_id>
 └── variant=<variant_id>
     └── document_id=<document_id>
         ├── document.epub
-        ├── meta.json
+        ├── info=metadata
+        │   └── meta.json
         ├── section_type=chapter
         │   └── section_id=<section_id>
         └── to_lang=<lang_id>
@@ -41,14 +42,34 @@ _e.g. `users:b4f6e7f4-7b2f-4b31-8ec1-540a5a62ec32:0f0f722f-4333-4d99-8b02-c65829
 
 ```sql
 CREATE TABLE documents (
-    id VARCHAR PRIMARY KEY,
-    group_id VARCHAR NOT NULL,
-    document_id VARCHAR NOT NULL,
-    lang VARCHAR(4),
-    variant VARCHAR(4),
-    title TEXT NOT NULL,
-    "description" TEXT,
-    "author" TEXT
+  id string,
+  title string,
+  author string,
+  description string,
+  url string,
+  format string,
+  file_name string,
+  subjects array<string>,
+  difficulty int,
+  num_chapters int,
+  license string,
+  popularity int,
+  index array<
+    struct<
+      chapter_num:int,
+      num_characters:int,
+      title:string
+    >
+  >,
+  to_langs array<string>,
+
+  -- Partitions
+  group string,
+  group_id string,
+  lang string,
+  variant string,
+  document_id string,
+  info string,
 );
 ```
 
@@ -64,3 +85,9 @@ CREATE TABLE document_translations (
     "mapping" JSONB NOT NULL
 );
 ```
+
+## Syncing with S3
+
+This 'data' bucket is a partial mirror of the S3 bucket. If loading documents into S3 direction, the [sync-s3-documents.sh](./scripts/sync-s3-documents.sh) script uses a checkpoint file (.CHECKPOINT) to keep track of the last synced document time and number of documents synced. Only 'new' documents on the file system are copied.
+
+While this sounds like a stripped-down version of `aws s3 sync`, this alternative path is required due to an issue with special characters in S3 file prefixes. The ':' character must be aliased to '%3A' when copying to the S3 bucket (https://stackoverflow.com/a/58811465). The files show up with a ':' in the S3 console/Athena, but may now be properly queried via Athena/Presto.

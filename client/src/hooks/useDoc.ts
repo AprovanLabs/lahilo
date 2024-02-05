@@ -257,7 +257,6 @@ const useDoc = ({
 
   const handleSetPageNum = useCallback(
     (newPageNum: number) => {
-      console.log('new', newPageNum, maxNumPages)
       if (newPageNum <= 0) return
 
       if (newPageNum > maxNumPages) {
@@ -277,13 +276,10 @@ const useDoc = ({
     delta: number,
   ) => number | undefined = useCallback(
     (delta: number) => {
-      console.log('d', delta, chapter, doc)
       if (!chapter || !doc) return
 
       const newPageNum = (pageNum ?? 0) + delta
       handleSetPageNum(newPageNum)
-
-      console.log('ah', newPageNum)
 
       return calculateCharacterNum(
         doc,
@@ -299,7 +295,6 @@ const useDoc = ({
       numCharactersPerPage,
     ],
   )
-  console.log('ahgh', pageNum)
 
   const onChapterNumChange = useCallback(
     (chapterNum: number) => {

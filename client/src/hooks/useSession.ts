@@ -30,7 +30,7 @@ export const useLatestSession = ({
 }:
   | { fromLang?: string; toLang?: string }
   | undefined = {}) => {
-  const { isLoggedIn, isLoading: isAuthLoading } = useAuth()
+  useAuth()
   const { data: latestSession, isLoading } =
     useQuery<Session>(
       ['session', 'latest'],

@@ -2,7 +2,7 @@ from typing import List, Tuple, Union, Optional
 
 from pydantic import BaseModel, Field, Extra
 
-from language import Vocab
+from lahilo.language import Vocab
 
 
 class Session(
