@@ -188,7 +188,6 @@ const Reader = ({
 
   const handleVocabCheck = useCallback(
     (event: any, word: Word, vocab?: Vocab[]) => {
-      console.log('vocab', word, vocab)
       setVocabEl(event.target)
       handleDefineVocab(word)
     },

@@ -49,7 +49,7 @@ const Docs: React.FC<{
                 )
               }
             >
-              <div className="relative mb-4 block rounded border-b-2 bg-slate-50 px-4 pb-4 pt-4 transition-all ease-in-out hover:bg-slate-200">
+              <div className="relative mb-4 block rounded border-b-2 bg-slate-50 px-4 pb-4 pt-4 transition-all ease-in-out hover:bg-slate-200 hover:cursor-pointer">
                 <h3>{title}</h3>
                 <p className="text-slate-500">{author}</p>
                 <div className="absolute right-2 mt-2 flex gap-2">

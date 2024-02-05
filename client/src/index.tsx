@@ -41,9 +41,10 @@ Amplify.configure({
   Auth: {
     region: process.env.REACT_APP_AWS_REGION,
     userPoolId: process.env.REACT_APP_USER_POOL_ID,
-    userPoolWebClientId: process.env.REACT_APP_SC_CLIENT_ID,
+    userPoolWebClientId:
+      process.env.REACT_APP_COGNITO_CLIENT_ID,
     oauth: {
-      domain: `${process.env.REACT_APP_SC_DOMAIN_NAME}.auth.${process.env.REACT_APP_AWS_REGION}.amazoncognito.com`,
+      domain: `${process.env.REACT_APP_COGNITO_DOMAIN_NAME}.auth.${process.env.REACT_APP_AWS_REGION}.amazoncognito.com`,
       scope: ['openid', 'aws.cognito.signin.user.admin'],
       redirectSignIn: process.env.REACT_APP_UI_URL,
       redirectSignOut: process.env.REACT_APP_UI_URL,
