@@ -176,8 +176,8 @@ async def get_docs(
             groups=[
                 ("public", None),
                 ("user", user.id),
-                *([("orgs", org_id) for org_id in user.groups]),
-            ],
+            ]
+            + [("orgs", org_id) for org_id in user.groups],
             from_lang=from_lang,
             to_lang=to_lang,
             cursor=cursor,

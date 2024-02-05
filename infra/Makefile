@@ -116,10 +116,13 @@ install:
 
 .PHONY: sync
 sync:
-	./scripts/sync-s3-documents.sh \
-		-p "${ORG_ID}-lahilo-${ENVIRONMENT}-data-${AWS_DEFAULT_REGION}/documents" \
-		-f "../server/lahilo/data/documents" \
-		-c "../server/lahilo/data/.CHECKPOINT"
+	( \
+		cd ../server/lahilo/data \
+		&& ./scripts/sync-s3-documents.sh \
+			-b "${ORG_ID}-lahilo-${ENVIRONMENT}-data-${AWS_DEFAULT_REGION}" \
+			-f "documents" \
+			-c ".CHECKPOINT" \
+	)
 
 	aws athena start-query-execution \
 		--query-string "MSCK REPAIR TABLE documents" \

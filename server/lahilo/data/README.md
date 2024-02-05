@@ -88,6 +88,6 @@ CREATE TABLE document_translations (
 
 ## Syncing with S3
 
-This 'data' bucket is a partial mirror of the S3 bucket. If loading documents into S3 direction, the [sync-s3-documents.sh](../../../infra/scripts/sync-s3-documents.sh) script uses a checkpoint file (.CHECKPOINT) to keep track of the last synced document time and number of documents synced. Only 'new' documents on the file system are copied.
+This 'data' bucket is a partial mirror of the S3 bucket. If loading documents into S3 direction, the [sync-s3-documents.sh](./scripts/sync-s3-documents.sh) script uses a checkpoint file (.CHECKPOINT) to keep track of the last synced document time and number of documents synced. Only 'new' documents on the file system are copied.
 
 While this sounds like a stripped-down version of `aws s3 sync`, this alternative path is required due to an issue with special characters in S3 file prefixes. The ':' character must be aliased to '%3A' when copying to the S3 bucket (https://stackoverflow.com/a/58811465). The files show up with a ':' in the S3 console/Athena, but may now be properly queried via Athena/Presto.
