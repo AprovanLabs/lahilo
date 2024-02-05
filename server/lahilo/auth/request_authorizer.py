@@ -1,12 +1,8 @@
 from typing import Optional
 
-from fastapi import Request
-
-from lahilo.aws.lambda_requests import (
-    get_cognito_sub_from_request,
-    get_cognito_groups_from_request,
-)
 from lahilo.documents.document import get_group_and_group_id_from_document_id
+
+from .user import User
 
 
 def _parse_document_id(document_id: str):
@@ -18,23 +14,22 @@ def _parse_document_id(document_id: str):
 class RequestAuthorizer:
     @staticmethod
     def authorize_document_request(
-        request: Request,
+        user: User,
         *,
         document_id: Optional[str] = None,
         group: Optional[str] = None,
         group_id: Optional[str] = None,
     ):
-        user_id = get_cognito_sub_from_request(request.scope)
         if (group is None or group_id is None) and document_id:
             group, group_id, *_ = _parse_document_id(document_id)
 
         if not group or group in ["public"]:
             return
 
-        if group == "user" and group_id != user_id:
-            raise Exception("Unauthorized")
+        if group == "user" and group_id != user.id:
+            raise Exception("Unauthorized. User does not own document")
 
-        if group == "orgs" and group_id not in get_cognito_groups_from_request(
-            request.scope
-        ):
-            raise Exception("Unauthorized")
+        if group == "orgs" and group_id not in user.groups:
+            raise Exception(
+                "Unauthorized. User is not in the document group",
+            )

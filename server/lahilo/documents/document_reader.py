@@ -2,12 +2,14 @@ from pathlib import Path
 import os
 from functools import lru_cache
 from tempfile import TemporaryDirectory
-from typing import ClassVar, List, Optional
+from typing import ClassVar, List, Tuple, Optional
 import json
 from glob import glob
 import logging
 import urllib.request
 import io
+import gzip
+
 
 from .document import (
     DocumentParser,
@@ -51,6 +53,7 @@ class DocumentMetadataFile(PartitionedFile):
     lang: Optional[str]
     variant: Optional[str]
     document_id: Optional[str]
+    info = "metadata"
 
 
 class MappingFile(PartitionedFile):
@@ -113,6 +116,8 @@ class DocumentReader:
         group_id: str,
         lang: str,
         to_lang: Optional[str] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
     ):
         raise NotImplementedError()
 
@@ -120,12 +125,17 @@ class DocumentReader:
 class LocalDocumentReader(DocumentReader):
     document_dir: str
 
-    def __init__(self, document_dir: str = None):
+    def __init__(
+        self,
+        document_dir: str = None,
+        filter: str = None,
+    ):
         self.document_dir = (
             Path(f"{str(document_dir).removesuffix('/')}/")
             if document_dir
             else Path(__file__).parent.absolute() / "../data/documents"
         )
+        self._filter = filter
 
     def download(self, url: str, *, document_id: str, lang: str) -> bool:
         """Download document from url and save to local file system"""
@@ -217,7 +227,7 @@ class LocalDocumentReader(DocumentReader):
                 document_id=document_id,
             ).path()
         ) as f:
-            document_metadata = json.load(f)[0]
+            document_metadata = json.load(f)
 
         if to_lang is None:
             return document_metadata
@@ -235,7 +245,7 @@ class LocalDocumentReader(DocumentReader):
                 to_variant=to_variant,
             ).path()
         ) as f:
-            document_mapping = json.load(f)[0].get("mapping", {})
+            document_mapping = json.load(f).get("mapping", {})
 
         return {**document_metadata, "mapping": document_mapping}
 
@@ -290,7 +300,9 @@ class LocalDocumentReader(DocumentReader):
         group_id: Optional[str] = None,
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
-    ) -> List[Document]:
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
         lang_, variant, *_ = [None, None] if lang is None else [*lang.split("-"), None]
 
         document_glob = (
@@ -307,21 +319,40 @@ class LocalDocumentReader(DocumentReader):
             docs = []
 
             for path in glob(str(document_glob)):
-                with open(path, "r") as f:
-                    docs.append(Document(**json.load(f)[0]))
+                if self._filter and self._filter not in path:
+                    continue
 
-            return docs
+                with open(path, "r") as f:
+                    docs.append(Document(**json.load(f)))
+
+            # Use cursor as 'offset' to skip documents
+            if cursor:
+                docs = docs[int(cursor) :]
+
+            if not limit:
+                return [docs, str(len(docs))]
+
+            return [
+                docs[:limit],
+                str(limit) if cursor is None else str((limit) + int(cursor)),
+            ]
         except Exception as e:
             logging.error(f"Error reading {document_glob}: {e}")
-            return []
+            return [[], None]
 
 
 class AwsDocumentReader(DocumentReader):
     bucket: str
     s3_prefix: str
 
-    def __init__(self, bucket, s3_prefix: str = "documents"):
+    def __init__(
+        self,
+        bucket,
+        sql_client,
+        s3_prefix: str = "documents",
+    ):
         self.bucket = bucket
+        self.sql_client = sql_client
         self.s3_prefix = s3_prefix.rstrip("/") + "/"
 
     @property
@@ -381,7 +412,12 @@ class AwsDocumentReader(DocumentReader):
         try:
             buf = io.BytesIO()
             self.bucket.download_fileobj(Key=s3_key, Fileobj=buf)
-            return buf.getvalue().decode("utf-8")
+
+            try:
+                return gzip.decompress(buf.getvalue()).decode("utf-8")
+            except Exception:
+                return buf.getvalue().decode("utf-8")
+
         except Exception as e:
             raise Exception(f"{s3_key}: {e}")
 
@@ -413,7 +449,13 @@ class AwsDocumentReader(DocumentReader):
         logging.info(f"Reading metadata from {s3_path}")
 
         document_metadata = (
-            wr.s3.read_json(s3_path).iloc[0].replace([np.nan], [None]).to_dict()
+            wr.s3.read_json(
+                s3_path,
+                lines=True,
+            )
+            .iloc[0]
+            .replace([np.nan], [None])
+            .to_dict()
         )
 
         if to_lang is None or document_metadata is None:
@@ -435,6 +477,7 @@ class AwsDocumentReader(DocumentReader):
                 ).path(),
                 dtype=False,
                 orient="columns",
+                lines=True,
             )
             .replace([np.nan], [None])
             .iloc[0]
@@ -449,36 +492,91 @@ class AwsDocumentReader(DocumentReader):
         group_id: Optional[str] = None,
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
-    ) -> List[Document]:
-        lang_, variant, *_ = [None, None] if lang is None else [*lang.split("-"), None]
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
+        lang, variant, *_ = get_lang_and_variant_from_lang(lang)
+        to_lang, to_variant = None, None
 
-        s3_path = (
-            self._s3_path
-            + DocumentMetadataFile(
-                lang=lang_,
-                variant=variant,
-                group=group,
-                group_id=group_id,
-            ).path()
-        )
+        if to_lang is not None:
+            to_lang, to_variant = get_lang_and_variant_from_lang(to_lang)
+
+        query = """
+        SELECT
+            id,
+            title,
+            author,
+            description,
+            url,
+            "format",
+            file_name,
+            difficulty,
+            num_chapters,
+            license,
+            popularity,
+            "group",
+            group_id,
+            lang,
+            variant,
+            document_id,
+            info,
+            CAST(subjects AS JSON) AS subjects,
+            CAST("index" AS JSON) AS "index",
+            CAST(to_langs AS JSON) AS to_langs
+        FROM documents
+        """
+        predicates = []
+        for col in [
+            "group",
+            "group_id",
+            "lang",
+            "variant",
+            "to_lang",
+            "to_variant",
+        ]:
+            if locals().get(col) is None:
+                continue
+
+            predicates.append(f'"{col}" = :{col}')
+
+        predicates = " AND ".join(predicates)
+
+        if predicates:
+            query += f" WHERE {predicates}"
 
         try:
-            docs = (
-                wr.s3.read_json(s3_path)
-                .replace([np.nan], [None])
-                .to_dict(orient="records")
+            [docs, cursor] = self.sql_client.execute(
+                query,
+                params={
+                    "group": group,
+                    "group_id": group_id,
+                    "lang": lang,
+                    "variant": variant,
+                    "to_lang": to_variant,
+                    "to_variant": to_variant,
+                },
+                limit=limit,
+                cursor=cursor,
             )
 
-            if docs is None:
-                return docs
+            if docs is None or len(docs) == 0:
+                return [docs, None]
+
+            docs = [
+                {
+                    **doc,
+                    "subjects": json.loads(doc.get("subjects")),
+                    "index": json.loads(doc.get("index")),
+                    "to_langs": json.loads(doc.get("to_langs")),
+                }
+                for doc in docs
+            ]
 
             return [
-                Document(**doc)
-                for doc in docs
-                # TODO: Improve filtering to  just target books with the to_lang
-                if doc.get("lang") == lang
-                and (to_lang is None or to_lang in doc.get("to_langs", []))
+                [Document(**doc) for doc in docs],
+                cursor,
             ]
+
         except Exception as e:
-            logging.error(f"Error reading {s3_path}: {e}")
-            return []
+            logging.error(f"Error reading {e}")
+            return [[], None]

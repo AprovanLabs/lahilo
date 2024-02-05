@@ -1,8 +1,18 @@
 from typing import List, Optional, Tuple, Mapping
 from functools import lru_cache
+from itertools import chain
 
-from .document import DocumentOverview
+
+from .document import Document, DocumentOverview
 from .document_reader import DocumentReader, LocalDocumentReader
+
+
+def combine_cursors(*cursors: str) -> str:
+    return ",".join(cursors)
+
+
+def split_cursors(cursor: str) -> List[str]:
+    return cursor.split(",")
 
 
 class DocumentService:
@@ -36,10 +46,6 @@ class DocumentService:
             lang=from_lang,
         )
 
-        import logging
-
-        logging.info("HERE %s: %s", document_id, document.index)
-
         return DocumentOverview(**document.dict())
 
     def get_docs(
@@ -48,12 +54,45 @@ class DocumentService:
         group_id: Optional[str] = "demo",
         lang: Optional[str] = None,
         to_lang: Optional[str] = None,
-    ):
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
         return self._document_reader.get_all(
             group=group,
             group_id=group_id,
             lang=lang,
             to_lang=to_lang,
+            cursor=cursor,
+            limit=limit,
+        )
+
+    def query(
+        self: str,
+        groups: List[str],
+        from_lang: Optional[str] = None,
+        to_lang: Optional[str] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Tuple[List[Document], str]:
+        cursors = split_cursors(cursor) if cursor else [] * len(groups)
+        group_docs = [
+            self.get_docs(
+                group,
+                group_id,
+                lang=from_lang,
+                cursor=c,
+                limit=limit,
+            )
+            or []
+            for (group, group_id), c in zip(groups, cursors)
+        ]
+
+        cursor = combine_cursors(*[d[1] for d in group_docs if d])
+        group_docs = [d[0] for d in group_docs if d]
+
+        return (
+            list(chain.from_iterable([d for d in (group_docs or []) if d])),
+            cursor,
         )
 
     def get_chapter(

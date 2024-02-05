@@ -22,7 +22,8 @@ lang=<lang_id>
 └── variant=<variant_id>
     └── document_id=<document_id>
         ├── document.epub
-        ├── meta.json
+        ├── info=metadata
+        │   └── meta.json
         ├── section_type=chapter
         │   └── section_id=<section_id>
         └── to_lang=<lang_id>

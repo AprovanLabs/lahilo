@@ -9,6 +9,22 @@ python src/main.py --num-pages 1
 python src/match.py --input-pattern "source=*/lang=es-es/group=public/group_id=public-domain/document_id=public:public-domain:pg67092/index.json"
 ```
 
+## Process
+
+```sh
+# Find new index entries
+scraper$> make scrape
+# Match to other languages
+scraper$> make match
+# Combine all index entries across languages
+scraper$> make combine
+```
+
+```sh
+# Import all books and place them in the 'review' section
+server$> make import-review
+```
+
 ## APIs
 
 ### Project Gutenberg Scraper
