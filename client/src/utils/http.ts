@@ -27,10 +27,9 @@ const getHeaders = async () => {
 
 const getIsLoggedIn = async () => {
   try {
-    return (await Auth.currentSession()
-      .then(() => true)
-      .catch(() => false)) as any
-  } catch (enabled) {
+    await Auth.currentSession()
+    return true
+  } catch {
     return false
   }
 }
@@ -44,7 +43,6 @@ const parseSearchParams = (params: Record<string, any>) =>
   new URLSearchParams(
     Object.entries(params || {}).reduce(
       (p, [key, value]) => {
-        if (value === undefined) return p
         if (value == null) return p
 
         p[key] = `${value}`
