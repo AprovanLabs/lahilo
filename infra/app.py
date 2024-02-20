@@ -71,6 +71,7 @@ class LahiloStack(Stack):
             self,
             f"{id}-Db",
             bucket=data_bucket,
+            table=table,
         )
 
         web = Web(

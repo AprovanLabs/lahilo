@@ -9,6 +9,7 @@ import logging
 import urllib.request
 import io
 import gzip
+from pydantic import BaseModel, Field
 
 
 from .document import (
@@ -21,6 +22,15 @@ from .partitioned_file import PartitionedFile
 
 import awswrangler as wr
 import numpy as np
+
+
+class SessionDoument(Document):
+    class Session(BaseModel, allow_population_by_field_name=True):
+        character_num: int = Field(alias="characterNum")
+        num_vocab: int = Field(alias="numVocab")
+        lang: str
+
+    sessions: Optional[List[Session]] = Field(default_factory=list)
 
 
 class DocumentFile(PartitionedFile):
@@ -355,27 +365,89 @@ class LocalDocumentReader(DocumentReader):
 class AwsDocumentReader(DocumentReader):
     _BASE_DOCS_QUERY = """
     SELECT
-        id,
-        title,
-        author,
-        description,
-        url,
-        "format",
-        file_name,
-        difficulty,
-        num_chapters,
-        license,
-        popularity,
-        "group",
-        group_id,
-        lang,
-        variant,
-        document_id,
-        info,
-        CAST(subjects AS JSON) AS subjects,
-        CAST("index" AS JSON) AS "index",
-        CAST(to_langs AS JSON) AS to_langs
+      id,
+      title,
+      author,
+      description,
+      url,
+      "format",
+      file_name,
+      difficulty,
+      num_chapters,
+      license,
+      popularity,
+      "group",
+      group_id,
+      lang,
+      variant,
+      document_id,
+      info,
+      CAST(subjects AS JSON) AS subjects,
+      CAST("index" AS JSON) AS "index",
+      CAST(to_langs AS JSON) AS to_langs
     FROM documents
+    """
+    _BASE_DOCS_QUERY_WITH_SESSIONS = """
+    WITH sessions AS (
+      SELECT
+        document_id,
+        from_lang,
+        to_lang,
+        character_num,
+        CARDINALITY(vocab) AS num_vocab
+      FROM sessions
+      WHERE
+        pk = 'session#' || :user_id
+        AND sk
+          BETWEEN 'from_lang#' || :lang || '-' || :variant || '#to_lang#' || :to_lang || '#0'
+          AND 'from_lang#' || :lang || '-' || :variant || '#to_lang#' || :to_lang || '#z'
+    ),
+    documents_with_sessions AS (
+      SELECT
+        d.*,
+        CASE
+          WHEN s.character_num IS NOT NULL
+          THEN CAST(
+            MAP(
+              ARRAY [ 'character_num', 'num_vocab', 'lang' ],
+              ARRAY [
+                CAST(s.character_num AS JSON),
+                CAST(s.num_vocab AS JSON),
+                CAST(s.to_lang AS JSON)
+              ]
+            ) AS JSON
+          )
+          ELSE NULL
+        END AS "session"
+      FROM documents d
+      LEFT JOIN sessions s
+        ON d.document_id = s.document_id
+        AND d.lang = SPLIT_PART(s.from_lang, '-', 1)
+        AND d.variant = SPLIT_PART(s.from_lang, '-', 2)
+    )
+    SELECT
+      id,
+      MIN(title) AS title,
+      MIN(author) AS author,
+      MIN(description) AS description,
+      MIN(url) AS url,
+      MIN("format") AS "format",
+      MIN(file_name) AS file_name,
+      MIN(difficulty) AS difficulty,
+      MIN(num_chapters) AS num_chapters,
+      MIN(license) AS license,
+      MIN(popularity) AS popularity,
+      MIN("group") AS "group",
+      MIN(group_id) AS group_id,
+      MIN(lang) AS lang,
+      MIN(variant) AS variant,
+      MIN(document_id) AS document_id,
+      MIN(info) AS info,
+      CAST(MIN(subjects) AS JSON) AS subjects,
+      CAST(MIN("index") AS JSON) AS "index",
+      CAST(MIN(to_langs) AS JSON) AS to_langs,
+      FILTER(ARRAY_AGG("session"), e -> e IS NOT NULL) AS "sessions"
+    FROM documents_with_sessions dws
     """
 
     bucket: str
@@ -482,8 +554,6 @@ class AwsDocumentReader(DocumentReader):
             ).path()
         )
 
-        logging.info(f"Reading metadata from {s3_path}")
-
         document_metadata = (
             wr.s3.read_json(
                 s3_path,
@@ -547,17 +617,25 @@ class AwsDocumentReader(DocumentReader):
         groups: Optional[List[Tuple[str, str]]] = None,
         cursor: Optional[str] = None,
         limit: Optional[int] = None,
-    ) -> Tuple[List[Document], str]:
+    ) -> Tuple[List[SessionDoument], str]:
         lang, variant, *_ = get_lang_and_variant_from_lang(lang)
 
         if groups is None:
             groups = []
 
-        query = self._BASE_DOCS_QUERY
+        user_id = next(
+            iter([group_id for group, group_id in groups if group == "user"]),
+            None,
+        )
+
+        query = (
+            self._BASE_DOCS_QUERY_WITH_SESSIONS if user_id else self._BASE_DOCS_QUERY
+        )
         params = {
             "lang": lang,
             "variant": variant,
             "to_lang": to_lang,
+            "user_id": user_id,
         }
 
         # Primary language filters
@@ -606,6 +684,9 @@ class AwsDocumentReader(DocumentReader):
         if predicates:
             query += f" WHERE {' AND '.join(predicates)}"
 
+        if user_id:
+            query += " GROUP BY id ORDER BY CARDINALITY(sessions) DESC"
+
         try:
             [docs, cursor] = self.sql_client.execute(
                 query,
@@ -620,6 +701,7 @@ class AwsDocumentReader(DocumentReader):
             docs = [
                 {
                     **doc,
+                    "sessions": json.loads(doc.get("sessions")),
                     "subjects": json.loads(doc.get("subjects")),
                     "index": json.loads(doc.get("index")),
                     "to_langs": json.loads(doc.get("to_langs")),
@@ -628,7 +710,7 @@ class AwsDocumentReader(DocumentReader):
             ]
 
             return [
-                [Document(**doc) for doc in docs],
+                [SessionDoument(**doc) for doc in docs],
                 cursor,
             ]
 

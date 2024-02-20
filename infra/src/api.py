@@ -298,6 +298,8 @@ class Api(Construct):
                     f"arn:aws:glue:{stack.region}:{stack.account}:catalog",
                     f"arn:aws:glue:{stack.region}:{stack.account}"
                     f":database/{db.database_name}",
+                    f"arn:aws:glue:{stack.region}:{stack.account}"
+                    f":database/{db.dynamodb_database.database_input.name}",
                     f"arn:aws:glue:{stack.region}:{stack.account}",
                     f"arn:aws:glue:{stack.region}:{stack.account}"
                     f":table/database"

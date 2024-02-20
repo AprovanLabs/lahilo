@@ -12,7 +12,7 @@ class SessionService:
     Store reading session info
 
     PK: session:<user_id>
-    SK: <doc_id>:<from_lang>:<to_lang>
+    SK: from_lang:<from_lang>:to_lang:<to_lang>:document_id:<doc_id>
     """
 
     dynamodb_client: boto3.client
@@ -26,7 +26,7 @@ class SessionService:
         self,
         user_id: str,
     ):
-        return ":".join(["session", user_id])
+        return "#".join(["session", user_id])
 
     def _sk(
         self,
@@ -34,14 +34,14 @@ class SessionService:
         from_lang: str,
         to_lang: str,
     ):
-        return ":".join(
+        return "#".join(
             [
-                "document_id",
-                document_id,
                 "from_lang",
                 from_lang,
                 "to_lang",
                 to_lang,
+                "document_id",
+                document_id,
             ]
         )
 

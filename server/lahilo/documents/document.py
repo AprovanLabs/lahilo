@@ -161,6 +161,9 @@ def parse_section(
     for nav_link, nav_label in reversed(nav_entries):
         elements = soup.select(f"#{nav_link}")
 
+        if len(elements) == 0:
+            elements = soup.find_all(recursive=False)
+
         if elements is None or len(elements) == 0:
             continue
 
@@ -288,13 +291,16 @@ class EpubDocumentParser:
 
             # Parse document as single chapter
             if section_id not in nav_index:
-                chapters.append(parse_section_single(section))
+                cleaned = parse_section_single(section)
+                if cleaned is not None:
+                    chapters.append(cleaned)
                 continue
 
-            for chapter, chapter_title in parse_section(
+            subsections = parse_section(
                 section,
                 nav_index.get(section_id),
-            ):
+            )
+            for chapter, chapter_title in subsections:
                 chapters.append((chapter, chapter_title))
 
         if start_chapter:
