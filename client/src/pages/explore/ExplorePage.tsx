@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 import { useLatestSession } from 'src/hooks/useSession'
-import SimpleLayout from '../../layouts/SimpleLayout'
+import SimpleLayout from 'src/layouts/SimpleLayout'
 import Docs from 'src/components/Docs'
 import { useEffect, useState } from 'react'
 import { LanguageCode } from 'src/models/language'

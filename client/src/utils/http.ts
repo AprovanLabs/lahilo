@@ -17,11 +17,7 @@ const getHeaders = async () => {
   return {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${token}`,
-    ...(MODE === 'local'
-      ? {
-          'X-User-Id': sub,
-        }
-      : {}),
+    ...(MODE === 'local' ? { 'X-User-Id': sub } : {}),
   }
 }
 
@@ -54,11 +50,11 @@ const parseSearchParams = (params: Record<string, any>) =>
 
 const query = async (url: string, rest: any = {}) => {
   const apiUrl = await getApiUrl()
-  const { params, method, body, headers, ...options } = rest
+  const { params, body, headers, ...options } = rest
 
   const defaultHeaders = await getHeaders()
 
-  const response = await fetch(
+  return await fetch(
     `${apiUrl}/${url}?${parseSearchParams(
       params,
     ).toString()}`,
@@ -71,8 +67,6 @@ const query = async (url: string, rest: any = {}) => {
       ...options,
     },
   )
-
-  return response
 }
 
 const get = async (url: string, rest: any = {}) =>

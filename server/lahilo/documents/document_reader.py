@@ -701,7 +701,7 @@ class AwsDocumentReader(DocumentReader):
             docs = [
                 {
                     **doc,
-                    "sessions": json.loads(doc.get("sessions")),
+                    "sessions": json.loads(doc.get("sessions", "[]")),
                     "subjects": json.loads(doc.get("subjects")),
                     "index": json.loads(doc.get("index")),
                     "to_langs": json.loads(doc.get("to_langs")),

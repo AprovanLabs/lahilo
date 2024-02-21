@@ -16,7 +16,6 @@ def get_cognito_username_from_request(scope) -> str:
     cognito_username = claims.get("cognito:username")
 
     if cognito_username:
-        logging.info("Cognito username '%s'", cognito_username)
         return cognito_username
 
     return None
