@@ -140,11 +140,14 @@ const useSession = () => {
             .filter(
               (x: Vocab | []) => (x as [])?.length !== 0,
             )
-            .map(({ word, characterNum }) => [
-              word.token,
-              word.clean,
-              characterNum,
-            ]),
+            .map(
+              ({ word, characterNum, numEncounters }) => [
+                word.token,
+                word.clean,
+                characterNum,
+                numEncounters || 1,
+              ],
+            ),
         },
         {
           params: {

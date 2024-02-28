@@ -15,33 +15,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import Button from 'src/components/Button'
 import { cn } from 'src/utils'
 
-const DemoDisclaimer = () => (
-  <section className="align-center relative mt-8 mb-4 flex justify-center gap-4 rounded-sm bg-yellow-200 p-4">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="lucide lucide-construction"
-    >
-      <rect x="2" y="6" width="20" height="8" rx="1"></rect>
-      <path d="M17 14v7"></path>
-      <path d="M7 14v7"></path>
-      <path d="M17 3v3"></path>
-      <path d="M7 3v3"></path>
-      <path d="M10 14 2.3 6.3"></path>
-      <path d="m14 6 7.7 7.7"></path>
-      <path d="m8 6 8 8"></path>
-    </svg>
-    <pre>Demo </pre>
-  </section>
-)
-
 const ExplorePage = () => {
   const {
     latestSession,
@@ -119,7 +92,9 @@ const ExplorePage = () => {
         <section className="mb-4 w-full max-w-sm justify-center">
           {docs && (
             <Docs
+              session={latestSession}
               docs={docs}
+              orgs={orgs}
               fromLang={fromLang}
               toLang={toLang}
               onNavigate={(p: string) =>
@@ -143,8 +118,6 @@ const ExplorePage = () => {
           >
             <Spinner />
           </div>
-
-          {!isLoading && !isLoggedIn && <DemoDisclaimer />}
 
           <div className="mt-8 flex justify-evenly">
             <Button

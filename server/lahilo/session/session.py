@@ -15,6 +15,7 @@ class Session(
     to_lang: str = Field(alias="toLang")
     character_num: Optional[int] = Field(alias="characterNum")
     vocab: Union[
+        List[Tuple[str, str, int, int]],
         List[Tuple[str, str, int]],
         List[Vocab],
     ] = Field(default_factory=list)

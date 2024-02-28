@@ -5,6 +5,7 @@ import CloseButton from 'src/components/CloseButton'
 import { PlusIcon } from 'lucide-react'
 
 type VocabTooltipProps = {
+  isSelected?: boolean
   track?: HTMLElement | undefined
   isLoading: boolean
   vocab?: Vocab
@@ -18,6 +19,7 @@ const VocabTooltip = ({
   onClose,
   onAdd,
   track,
+  isSelected = false,
 }: VocabTooltipProps) => {
   const [lastPosition, setLastPosition] = useState<
     | {
@@ -77,14 +79,16 @@ const VocabTooltip = ({
         className="absolute right-2 bottom-full"
         onClick={() => !isNoDefinition && onAdd()}
       >
-        <div
-          className={`flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md  bg-[rgb(143,231,138)] font-extrabold text-black shadow-md transition ease-in-out hover:translate-y-1 hover:opacity-80 ${
-            isNoDefinition &&
-            'pointer-events-none opacity-50'
-          }`}
-        >
-          <PlusIcon />
-        </div>
+        {!isSelected && (
+          <div
+            className={`flex h-8 w-8 cursor-pointer select-none items-center justify-center rounded-md  bg-[rgb(143,231,138)] font-extrabold text-black shadow-md transition ease-in-out hover:translate-y-1 hover:opacity-80 ${
+              isNoDefinition &&
+              'pointer-events-none opacity-50'
+            }`}
+          >
+            <PlusIcon />
+          </div>
+        )}
       </div>
 
       {/* Content */}
@@ -94,11 +98,19 @@ const VocabTooltip = ({
         }`}
       >
         {track && (
-          <div className="max-h-32 overflow-y-auto">
-            <DefinitionText
-              vocab={vocab}
-              isLoading={isLoading}
-            />
+          <div className="flex flex-col gap-4">
+            <div className="max-h-32 overflow-y-auto">
+              <DefinitionText
+                vocab={vocab}
+                isLoading={isLoading}
+              />
+            </div>
+            {!!(vocab?.numEncounters || 0) && (
+              <span className="text-xs">
+                Seen {vocab?.numEncounters} time
+                {vocab!.numEncounters! > 1 && 's'}
+              </span>
+            )}
           </div>
         )}
       </div>

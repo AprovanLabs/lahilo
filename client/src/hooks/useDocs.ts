@@ -6,7 +6,7 @@ export type DocumentMetadata = {
   title: string
   author: string
   lang: string
-  group: string
+  group: 'users' | 'orgs' | 'public'
   groupId: string
   toLangs?: string[]
 }
@@ -42,9 +42,7 @@ const useDocs = ({
           ...(groupId && { groupId }),
           ...(cursor && { cursor }),
         },
-        headers: cursor && {
-          'X-Cursor': cursor,
-        },
+        headers: cursor && { 'X-Cursor': cursor },
       }).then((response) =>
         Promise.all([
           response.json() as Promise<DocumentMetadata[]>,

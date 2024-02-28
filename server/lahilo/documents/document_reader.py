@@ -24,7 +24,7 @@ import awswrangler as wr
 import numpy as np
 
 
-class SessionDoument(Document):
+class SessionDocument(Document):
     class Session(BaseModel, allow_population_by_field_name=True):
         character_num: int = Field(alias="characterNum")
         num_vocab: int = Field(alias="numVocab")
@@ -617,7 +617,7 @@ class AwsDocumentReader(DocumentReader):
         groups: Optional[List[Tuple[str, str]]] = None,
         cursor: Optional[str] = None,
         limit: Optional[int] = None,
-    ) -> Tuple[List[SessionDoument], str]:
+    ) -> Tuple[List[SessionDocument], str]:
         lang, variant, *_ = get_lang_and_variant_from_lang(lang)
 
         if groups is None:
@@ -710,7 +710,7 @@ class AwsDocumentReader(DocumentReader):
             ]
 
             return [
-                [SessionDoument(**doc) for doc in docs],
+                [SessionDocument(**doc) for doc in docs],
                 cursor,
             ]
 

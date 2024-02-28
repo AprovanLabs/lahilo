@@ -181,9 +181,29 @@ const Reader = ({
         characterNum === undefined
       )
         return
-      save({ characterNum })
+
+      const wordCounts = (words || []).reduce(
+        (acc, word) => {
+          acc[word.clean] = acc[word.clean]
+            ? acc[word.clean] + 1
+            : 1
+          return acc
+        },
+        {} as Record<string, number>,
+      )
+
+      save({
+        characterNum,
+        vocab: (session.vocab || []).map((v) => {
+          const count = wordCounts[v.word.clean] ?? 0
+          return {
+            ...v,
+            numEncounters: (v.numEncounters || 1) + count,
+          }
+        }),
+      })
     },
-    [onPageNumChange, save],
+    [onPageNumChange, save, session.vocab, words],
   )
 
   const handleVocabCheck = useCallback(
@@ -260,6 +280,11 @@ const Reader = ({
 
       {/* Tooltip */}
       <VocabTooltip
+        isSelected={
+          !!vocab?.find(
+            (v) => v.word.token === vocabWord?.word.token,
+          )
+        }
         track={vocabEl}
         vocab={vocabWord}
         isLoading={isVocabLoading}
@@ -271,6 +296,7 @@ const Reader = ({
               ({
                 ...vocabWord,
                 characterNum,
+                numEncounters: 1,
               } as Vocab),
           )
         }
