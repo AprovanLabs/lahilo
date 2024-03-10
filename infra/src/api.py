@@ -293,19 +293,24 @@ class Api(Construct):
                     "glue:GetPartitions",
                     "glue:CreateTable",
                     "glue:DeleteTable",
+                    "lambda:InvokeFunction",
+                    "athena:GetDataCatalog",
                 ],
                 resources=[
                     f"arn:aws:glue:{stack.region}:{stack.account}:catalog",
                     f"arn:aws:glue:{stack.region}:{stack.account}"
                     f":database/{db.database_name}",
-                    f"arn:aws:glue:{stack.region}:{stack.account}",
                     f"arn:aws:glue:{stack.region}:{stack.account}"
-                    f":table/database"
+                    f":database/{db.dynamodb_database.database_input.name}",
                     f"arn:aws:glue:{stack.region}:{stack.account}"
-                    f":table/database/default/*",
+                    f":table/*/*",
+    				f"arn:aws:lambda:{stack.region}:{stack.account}"
+                    f":function:{db.dynamodb_database.database_input.name}",
+                    f"arn:aws:athena:{stack.region}:{stack.account}"
+                    f":datacatalog/{db.dynamodb_database.database_input.name}",
                 ],
             )
-        )
+        )w
 
         definition_lambda_function = self._create_lambda_function(
             "DefinitionLambda",

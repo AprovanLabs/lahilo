@@ -240,7 +240,7 @@ class DocumentImportService:
                 "id": document_id,
                 "num_chapters": doc.num_chapters,
             }
-            meta_f.write(json.dumps([meta]))
+            meta_f.write(json.dumps(meta))
 
     def _write_mapping(
         self,
@@ -271,7 +271,7 @@ class DocumentImportService:
             mapping = {
                 "mapping": mapping,
             }
-            mapping_f.write(json.dumps([mapping]))
+            mapping_f.write(json.dumps(mapping))
 
     def _read_all(
         self,

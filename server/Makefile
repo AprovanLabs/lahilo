@@ -24,6 +24,10 @@ import:
 import-review:
 	python3 -m lahilo.import --review --two-or-more --disable-download
 
+.PHONY: import-mapping
+import-mapping:
+	python3 -m lahilo.import --mapping --two-or-more --disable-download --filter=kool
+
 .PHONY: import-mistakes
 import-mistakes:
 	python3 -m lahilo.import --mistakes

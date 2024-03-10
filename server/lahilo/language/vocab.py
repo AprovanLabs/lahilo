@@ -19,3 +19,4 @@ class Vocab(
     lang: str
     character_num: int = Field(alias="characterNum")
     definitions: List[Definition] = Field(default_factory=list)
+    num_encounters: int = Field(alias="numEncounters", default=0)

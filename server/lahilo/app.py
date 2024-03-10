@@ -325,6 +325,7 @@ async def get_session(
                     ),
                     character_num=v[2],
                     definitions=ds.translate(v[1]) or [],
+                    num_encounters=v[3] if len(v) > 3 else 1,
                 )
             )
             for v in session.vocab
@@ -377,6 +378,7 @@ async def update_session(
                         v.word.token,
                         v.word.clean,
                         v.character_num,
+                        v.num_encounters,
                     )
                 )
                 for v in session.vocab

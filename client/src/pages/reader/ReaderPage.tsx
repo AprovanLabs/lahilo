@@ -181,9 +181,29 @@ const Reader = ({
         characterNum === undefined
       )
         return
-      save({ characterNum })
+
+      const wordCounts = (words || []).reduce(
+        (acc, word) => {
+          acc[word.clean] = acc[word.clean]
+            ? acc[word.clean] + 1
+            : 1
+          return acc
+        },
+        {} as Record<string, number>,
+      )
+
+      save({
+        characterNum,
+        vocab: (session.vocab || []).map((v) => {
+          const count = wordCounts[v.word.clean] ?? 0
+          return {
+            ...v,
+            numEncounters: (v.numEncounters || 1) + count,
+          }
+        }),
+      })
     },
-    [onPageNumChange, save],
+    [onPageNumChange, save, session.vocab, words],
   )
 
   const handleVocabCheck = useCallback(
@@ -216,7 +236,7 @@ const Reader = ({
       <div className="display-none sm:display-block absolute left-1/4 top-1/2 -ml-8 transition ease-in-out hover:-translate-x-2 sm:z-50 lg:left-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
         <PageTurner
           onClick={() =>
-            !isTranslation && onPageNumChange(-1)
+            !isTranslation && handlePageNumChange(-1)
           }
         >
           ←
@@ -226,7 +246,7 @@ const Reader = ({
       <div className="display-none sm:display-block absolute right-1/4 top-1/2 -mr-8 transition ease-in-out hover:translate-x-2 sm:z-50 lg:right-[25%] lg:top-[calc(50%-3rem)] lg:cursor-pointer lg:p-12">
         <PageTurner
           onClick={() =>
-            !isTranslation && onPageNumChange(1)
+            !isTranslation && handlePageNumChange(1)
           }
         >
           →
@@ -246,7 +266,7 @@ const Reader = ({
           toLang={session.toLang}
           pageNum={pageNum}
           characterNum={characterNum}
-          onPageNumChange={onPageNumChange}
+          onPageNumChange={handlePageNumChange}
           onWordClick={handleDefine}
           onVocabCheck={handleVocabCheck}
           onFlip={handleFlip}
@@ -260,6 +280,11 @@ const Reader = ({
 
       {/* Tooltip */}
       <VocabTooltip
+        isSelected={
+          !!vocab?.find(
+            (v) => v.word.token === vocabWord?.word.token,
+          )
+        }
         track={vocabEl}
         vocab={vocabWord}
         isLoading={isVocabLoading}
@@ -271,6 +296,7 @@ const Reader = ({
               ({
                 ...vocabWord,
                 characterNum,
+                numEncounters: 1,
               } as Vocab),
           )
         }
@@ -335,10 +361,7 @@ const ReaderPage = () => {
     defineWord({
       fromLang: session?.fromLang,
       toLang: session?.toLang,
-      word: {
-        token: 'lahilo',
-        clean: 'lahilo',
-      },
+      word: { token: 'lahilo', clean: 'lahilo' },
     })
   }, [session?.fromLang, session?.toLang])
 

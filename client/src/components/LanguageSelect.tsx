@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import Tag from './Tag'
 import {
   Select,
@@ -26,12 +27,13 @@ const LanguageSelect = ({
   <Select value={lang} {...props}>
     <SelectTrigger className="w-[180px]">
       <Tag
-        className="py-1 px-6 text-[14px]"
+        className="inline-flex items-center gap-1 py-1 pr-6 pl-4 text-[14px]"
         style={{
           color,
           backgroundColor,
         }}
       >
+        <ChevronDown size={16} />
         <SelectValue />
       </Tag>
     </SelectTrigger>

@@ -7,6 +7,7 @@ export type Vocab = {
   lang: string
   characterNum?: number
   definitions?: Definition[]
+  numEncounters?: number
 }
 
 export const defineWord = async ({
@@ -84,6 +85,15 @@ const useVocab = ({
     (word: Word) => {
       if (!word) return
 
+      const existing = vocab?.find(
+        ({ word: w }) => w.token === word.token,
+      )
+
+      if (existing) {
+        setVocabWord(existing)
+        return
+      }
+
       setLoading(true)
       defineWord({ fromLang, toLang, word })
         .then((vw) => {
@@ -95,7 +105,7 @@ const useVocab = ({
           setVocabWord(undefined)
         })
     },
-    [fromLang, toLang],
+    [vocab, fromLang, toLang],
   )
 
   return {

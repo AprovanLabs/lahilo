@@ -21,7 +21,7 @@ const VocabSheet = ({
     )}
     {vocab.map((vocab) => (
       <div
-        className="relative max-h-64 overflow-y-auto rounded-lg p-4 shadow-inner ring-2 ring-slate-900/5"
+        className="relative max-h-32 overflow-y-auto rounded-lg p-4 shadow-inner ring-2 ring-slate-900/5 "
         key={vocab.word.clean}
       >
         <Button
@@ -30,7 +30,15 @@ const VocabSheet = ({
         >
           Remove
         </Button>
-        <DefinitionText vocab={vocab} />
+        <div className="max-h-32">
+          <DefinitionText vocab={vocab} />
+          {!!(vocab?.numEncounters || 0) && (
+            <span className="py-4 text-xs">
+              Seen {vocab?.numEncounters} time
+              {vocab!.numEncounters! > 1 && 's'}
+            </span>
+          )}
+        </div>
       </div>
     ))}
   </Modal>

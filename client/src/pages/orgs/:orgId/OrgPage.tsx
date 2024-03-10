@@ -10,6 +10,7 @@ import { useParams } from 'react-router-dom'
 import useOrg from 'src/hooks/useOrg'
 import OrgBanner from 'src/components/OrgBanner'
 import { Clipboard, ClipboardCheck } from 'lucide-react'
+import { cn } from 'src/utils'
 
 const Copyable = ({
   text,
@@ -60,7 +61,7 @@ const OrgPage = () => {
     setFromLang(latestSession?.fromLang)
   }, [latestSession])
 
-  const { docs, isLoading } = useDocs({
+  const { docs, isNextLoading, isLoading } = useDocs({
     fromLang,
     toLang,
     group: 'orgs',
@@ -114,6 +115,16 @@ const OrgPage = () => {
           )}
         </section>
       )}
+
+      <div
+        className={cn(
+          'mx-auto mb-4 w-fit transition-all ease-in-out',
+          !isNextLoading && 'h-0 opacity-0',
+          isNextLoading && 'h-4 opacity-100',
+        )}
+      >
+        <Spinner />
+      </div>
     </SimpleLayout>
   )
 }

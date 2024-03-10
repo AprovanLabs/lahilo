@@ -11,11 +11,8 @@ const useCursor = (key: string) => {
     [],
   )
 
-  const [cursor, setCursor] = useState<string | undefined>()
-  const [nextCursor, setNextCursor] =
-    useState<typeof cursor>()
-  const [prevCursor, setPrevCursor] =
-    useState<typeof cursor>()
+  const [index, setIndex] = useState<number>(0)
+  const [numCursors, setNumCursors] = useState<number>(0)
 
   const handleAddToIndex = useCallback(
     (delta: number) => {
@@ -27,13 +24,11 @@ const useCursor = (key: string) => {
 
       const newIndex = Math.min(
         Math.max(index + delta, 0),
-        cursors?.length - 1,
+        cursors?.length,
       )
-      cursorsMap.set(key, [cursors, newIndex])
 
-      setCursor(cursors?.[newIndex])
-      setNextCursor(cursors?.[newIndex + 1])
-      setPrevCursor(cursors?.[newIndex - 1])
+      cursorsMap.set(key, [cursors, newIndex])
+      setIndex(newIndex)
     },
     [key, cursorsMap],
   )
@@ -43,11 +38,9 @@ const useCursor = (key: string) => {
       cursorsMap.set(key, [[], 0])
     }
 
-    const [cursors, index] = cursorsMap.get(key)!
-
-    setCursor(cursors?.[index])
-    setNextCursor(cursors?.[index + 1])
-    setPrevCursor(cursors?.[index - 1])
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const [_, index] = cursorsMap.get(key)!
+    setIndex(index)
   }, [key, cursorsMap])
 
   const add = useCallback(
@@ -59,20 +52,35 @@ const useCursor = (key: string) => {
       const [cursors] = cursorsMap.get(key)!
 
       if (!newCursor) {
-        setNextCursor(undefined)
         return
       }
 
       cursors.push(newCursor)
-      setNextCursor(newCursor)
+      setNumCursors(cursors.length)
     },
     [cursorsMap, key],
   )
 
+  const { cursor, nextCursor } = useMemo(() => {
+    if (!cursorsMap.has(key) || numCursors === 0) {
+      return {}
+    }
+
+    const [cursors] = cursorsMap.get(key)!
+
+    const cursor = cursors[index - 1]
+    const nextCursor = cursors[index]
+
+    return {
+      cursor,
+      nextCursor,
+    }
+  }, [cursorsMap, key, index, numCursors])
+
   return {
     cursor,
     isNext: !!nextCursor,
-    isPrev: !!prevCursor,
+    isPrev: index > 0,
     next: () => handleAddToIndex(1),
     prev: () => handleAddToIndex(-1),
     add,

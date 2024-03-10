@@ -12,7 +12,7 @@ class SessionService:
     Store reading session info
 
     PK: session:<user_id>
-    SK: <doc_id>:<from_lang>:<to_lang>
+    SK: from_lang:<from_lang>:to_lang:<to_lang>:document_id:<doc_id>
     """
 
     dynamodb_client: boto3.client
@@ -26,7 +26,7 @@ class SessionService:
         self,
         user_id: str,
     ):
-        return ":".join(["session", user_id])
+        return "#".join(["session", user_id])
 
     def _sk(
         self,
@@ -34,14 +34,14 @@ class SessionService:
         from_lang: str,
         to_lang: str,
     ):
-        return ":".join(
+        return "#".join(
             [
-                "document_id",
-                document_id,
                 "from_lang",
                 from_lang,
                 "to_lang",
                 to_lang,
+                "document_id",
+                document_id,
             ]
         )
 
@@ -93,7 +93,7 @@ class SessionService:
                             "document_id",
                             "from_lang",
                             "to_lang",
-                            "last_updated",
+                            "character_num",
                         }
                     ),
                     "last_updated": str(datetime.now()),
@@ -108,44 +108,31 @@ class SessionService:
         from_lang: str,
         to_lang: str,
     ):
-        self.dynamodb_client.put_item(
-            Item={
-                **self._key(user_id),
-                "document_id": document_id,
-                "from_lang": from_lang,
-                "to_lang": to_lang,
-                "last_updated": str(datetime.now()),
-            },
-        )
-
-        session = self.get_session(
-            user_id=user_id,
+        pk, sk = self._key(
+            user_id,
             document_id=document_id,
             from_lang=from_lang,
             to_lang=to_lang,
         )
 
-        if session:
-            return session
-
-        response = self.dynamodb_client.put_item(
-            TableName=self.table_name,
+        self.dynamodb_client.put_item(
             Item={
-                **self.__key(
-                    user_id=user_id,
-                    document_id=document_id,
-                    from_lang=from_lang,
-                    to_lang=to_lang,
-                ),
+                "PK": pk,
+                "SK": sk,
+                "document_id": document_id,
+                "from_lang": from_lang,
+                "to_lang": to_lang,
                 "last_updated": str(datetime.now()),
-                "num_characters": 0,
+                "character_num": 1,
             },
         )
 
-        if not response.get("Item"):
-            return None
-
-        return Session(**response.get("Item"))
+        return self.get_session(
+            user_id=user_id,
+            document_id=document_id,
+            from_lang=from_lang,
+            to_lang=to_lang,
+        )
 
     def get_latest_session(self, user_id: str) -> Optional[str]:
         pk, sk = self._key(user_id)
