@@ -67,11 +67,14 @@ jobs:
             --keystorepass "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" \
             --keystorealiaspass "${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
             --androidreleasetype AAB \
+            --flavor full \
             android
 
       - name: Rename release bundle
         working-directory: ./client
-        run: mv android/app/build/outputs/bundle/app-release-signed.aab android/app/release/lahilo.aab
+        run: |
+          mkdir -p android/app/release \
+          && mv android/app/build/outputs/bundle/fullRelease/app-full-release-signed.aab android/app/release/lahilo.aab
 
       - name: Upload app and release bundle
         uses: actions/upload-artifact@v2
