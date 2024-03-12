@@ -42,7 +42,7 @@ jobs:
 
       - name: Build
         working-directory: ./client
-        run: npm run build:android && npx cap sync
+        run: npm run build:android
 
       # https://developer.android.com/studio/publish/app-signing
       - name: Decrypt keystore
@@ -55,21 +55,21 @@ jobs:
       - name: Build Android release app
         working-directory: ./client
         run: |
-          npx cap build --androidreleasetype AAB android
+          mkdir -p android/app/build/outputs/bundle/release \
+            && ln -s android/app/build/outputs/bundle/Release \
+            android/app/build/outputs/bundle/release
 
-          ls -la android/app/release
-
-          jarsigner \
-            ./android/app/release/app-release.aab \
-            -verbose -sigalg SHA1withRSA -digestalg SHA1 \
-            -keystore ../keystore/release-keystore.jks \
-            -storepass ${{ secrets.RELEASE_KEYSTORE_PASSWORD }} \
-            -keypass ${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }} \
-            "${{ secrets.RELEASE_KEYSTORE_ALIAS }}"
+          npx cap build \
+            --keystorealias "${{ secrets.RELEASE_KEYSTORE_ALIAS }}" \
+            --keystorepath ../keystore/release-keystore.jks \
+            --keystorepass "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" \
+            --keystorealiaspass "${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
+            --androidreleasetype AAB \
+            android
 
       - name: Rename release bundle
         working-directory: ./client
-        run: mv android/app/release/app-release.aab android/app/release/lahilo.aab
+        run: mv android/app/build/outputs/bundle/app-release-signed.aab android/app/release/lahilo.aab
 
       - name: Upload app and release bundle
         uses: actions/upload-artifact@v2
