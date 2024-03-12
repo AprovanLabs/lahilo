@@ -55,9 +55,11 @@ jobs:
       - name: Build Android release app
         working-directory: ./client
         run: |
-          mkdir -p android/app/build/outputs/bundle/release \
-            && ln -s android/app/build/outputs/bundle/Release \
-            android/app/build/outputs/bundle/release
+          rm -rf android/app/build/outputs \
+          && mkdir -p android/app/build/outputs/bundle/Release \
+          && ln -s \
+            "${{ github.workspace }}/client/android/app/build/outputs/bundle/Release" \
+            "${{ github.workspace }}/client/android/app/build/outputs/bundle/release"
 
           npx cap build \
             --keystorealias "${{ secrets.RELEASE_KEYSTORE_ALIAS }}" \
