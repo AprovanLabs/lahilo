@@ -26,7 +26,12 @@ jobs:
 
       - name: Add Android platform
         working-directory: ./client
-        run: npx cap add android
+        # Move any files in 'android' to temporary folder and copy back
+        run: |
+          mkdir -p /tmp/android \
+          && mv android /tmp/android \
+          && npx cap add android \
+          && mv -f /tmp/android/* android
 
       - name: Generate .env file
         working-directory: ./client
@@ -42,7 +47,7 @@ jobs:
 
       - name: Build
         working-directory: ./client
-        run: npm run build:android
+        run: npm run build:android && npm run sync
 
       # https://developer.android.com/studio/publish/app-signing
       - name: Decrypt keystore
@@ -55,20 +60,23 @@ jobs:
       - name: Build Android release app
         working-directory: ./client
         run: |
-          rm -rf android/app/build/outputs \
-          && mkdir -p android/app/build/outputs/bundle/Release \
-          && ln -s \
-            "${{ github.workspace }}/client/android/app/build/outputs/bundle/Release" \
-            "${{ github.workspace }}/client/android/app/build/outputs/bundle/release"
-
           npx cap build \
-            --keystorealias "${{ secrets.RELEASE_KEYSTORE_ALIAS }}" \
-            --keystorepath ../keystore/release-keystore.jks \
-            --keystorepass "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" \
-            --keystorealiaspass "${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
-            --androidreleasetype AAB \
-            --flavor full \
-            android
+          --keystorealias "${{ secrets.RELEASE_KEYSTORE_ALIAS }}" \
+          --keystorepath ../keystore/release-keystore.jks \
+          --keystorepass "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" \
+          --keystorealiaspass "${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
+          --androidreleasetype AAB \
+          --flavor full \
+          android
+
+        # Bug in the Ionic Capacitor 'build' command that outputs to 'release'
+        # dir and signs a 'Release' dir
+
+        # rm -rf android/app/build/outputs \
+        # && mkdir -p android/app/build/outputs/bundle/Release \
+        # && ln -s \
+        #   "${{ github.workspace }}/client/android/app/build/outputs/bundle/Release" \
+        #   "${{ github.workspace }}/client/android/app/build/outputs/bundle/release"
 
       - name: Rename release bundle
         working-directory: ./client
