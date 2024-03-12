@@ -54,7 +54,7 @@ jobs:
       - name: Build Android Release App
         working-directory: ./client
         run: |
-          npx ionic capacitor build android \
+          npm install -g @ionic/cli && ionic capacitor build android \
             --prod \
             --keystorealias=upload \
             --keystorepath=.github/release/release-keystore.jks \
