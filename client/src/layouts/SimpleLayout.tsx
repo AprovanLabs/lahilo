@@ -11,7 +11,7 @@ const DemoBanner = ({
 }) => (
   <section className="align-center relative flex flex-col justify-center gap-4 rounded-sm bg-yellow-200 py-8 px-4">
     <div className="mx-auto max-w-lg font-mono text-sm text-yellow-600">
-      Viewing demo version of Lahilo.{' '}
+      Viewing the demo version of Lahilo.{' '}
       <span
         className="border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
         onClick={onSignUp}
@@ -25,7 +25,7 @@ const DemoBanner = ({
       >
         create an account
       </span>{' '}
-      to access hundreds of books and save your progress,
+      to access hundreds of books and save your progress.
     </div>
   </section>
 )
