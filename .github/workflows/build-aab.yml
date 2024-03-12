@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   build:
-    name: Build app
+    name: Build AAB
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -42,7 +42,7 @@ jobs:
 
       - name: Build
         working-directory: ./client
-        run: npm run build && npx cap sync
+        run: npm run build:android && npx cap sync
 
       # https://developer.android.com/studio/publish/app-signing
       - name: Decrypt Keystore
@@ -54,13 +54,13 @@ jobs:
       - name: Build Android Release App
         working-directory: ./client
         run: |
-          npm install -g @ionic/cli && ionic capacitor build android \
-            --prod \
+          npx cap build \
             --keystorealias=upload \
             --keystorepath=.github/release/release-keystore.jks \
             --keystorepass="${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" \
             --keystorealiaspass="${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
-            --androidreleasetype=AAB
+            --androidreleasetype=AAB \
+            android
 
       - name: Rename release bundle
         working-directory: ./client
