@@ -2,7 +2,7 @@ import { cn } from 'src/utils'
 import useAuth from '../hooks/useAuth'
 import logo from '../logo.svg'
 import { Link } from 'react-router-dom'
-import { FEEDBACK_FORM_URL } from 'src/constants'
+import { FEEDBACK_FORM_URL, IS_WEB } from 'src/constants'
 
 const DemoBanner = ({
   onSignUp,
@@ -96,14 +96,16 @@ const SimpleLayout: React.FC<
               >
                 Tutorial
               </Link>
-              <Link
-                className="flex items-center border-b border-b-transparent text-sm transition-all ease-in-out hover:border-b hover:border-b-slate-500"
-                to={`/tutorials/install-app?returnTo=${encodeURIComponent(
-                  window.location.pathname,
-                )}`}
-              >
-                Install as an App
-              </Link>
+              {IS_WEB && (
+                <Link
+                  className="flex items-center border-b border-b-transparent text-sm transition-all ease-in-out hover:border-b hover:border-b-slate-500"
+                  to={`/tutorials/install-app?returnTo=${encodeURIComponent(
+                    window.location.pathname,
+                  )}`}
+                >
+                  Install as an App
+                </Link>
+              )}
             </div>
 
             <Link
