@@ -10,7 +10,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v2
 
-      - name: Setup java
+      - name: Setup Java
         uses: actions/setup-java@v1
         with:
           java-version: '17'
@@ -19,18 +19,6 @@ jobs:
         uses: actions/setup-node@v1
         with:
           node-version: 20.x
-
-      # https://developer.android.com/studio/publish/app-signing
-      - name: Decrypt Keystore
-        run: |
-          mkdir -p .github/release && echo "${{ vars.RELEASE_KEYSTORE }}" > .github/release/release-keystore.jks.asc
-
-          gpg --quiet --armor --batch --yes --decrypt --passphrase="${{ vars.RELEASE_KEYSTORE_PASSPHRASE }}" --output .github/release/release-keystore.jks .github/release/release-keystore.jks.asc
-
-          cat .github/release/release-keystore.jks.asc
-          echo "RELEASE_KEYSTORE_PASSPHRASE=${{ vars.RELEASE_KEYSTORE_PASSPHRASE }}"
-          echo "RELEASE_KEYSTORE_ALIAS_PASSWORD=${{ vars.RELEASE_KEYSTORE_ALIAS_PASSWORD }}"
-          echo "RELEASE_KEYSTORE_PASSWORD=${{ vars.RELEASE_KEYSTORE_PASSWORD }}"
 
       - name: Install app dependencies
         working-directory: ./client
@@ -56,16 +44,28 @@ jobs:
         working-directory: ./client
         run: npm run build:android && npx cap sync
 
+      # https://developer.android.com/studio/publish/app-signing
+      - name: Decrypt keystore
+        working-directory: ./client
+        run: |
+          mkdir -p ./keystore && echo "${{ secrets.RELEASE_KEYSTORE }}" > ./keystore/release-keystore.jks.asc
+
+          gpg --quiet --armor --batch --yes --decrypt --passphrase="${{ secrets.RELEASE_KEYSTORE_PASSPHRASE }}" --output ./keystore/release-keystore.jks ./keystore/release-keystore.jks.asc
+
       - name: Build Android release app
         working-directory: ./client
         run: |
-          npx cap build \
-            --keystorealias=upload \
-            --keystorepath=../../.github/release/release-keystore.jks \
-            --keystorepass="${{ vars.RELEASE_KEYSTORE_PASSWORD }}" \
-            --keystorealiaspass="${{ vars.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
-            --androidreleasetype=AAB \
-            android
+          npx cap build --androidreleasetype AAB android
+
+          ls -la android/app/release
+
+          jarsigner \
+            ./android/app/release/app-release.aab \
+            -verbose -sigalg SHA1withRSA -digestalg SHA1 \
+            -keystore ../keystore/release-keystore.jks \
+            -storepass ${{ secrets.RELEASE_KEYSTORE_PASSWORD }} \
+            -keypass ${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }} \
+            "${{ secrets.RELEASE_KEYSTORE_ALIAS }}"
 
       - name: Rename release bundle
         working-directory: ./client
