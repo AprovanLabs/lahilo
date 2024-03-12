@@ -57,32 +57,30 @@ jobs:
 
           gpg --quiet --armor --batch --yes --decrypt --passphrase="${{ secrets.RELEASE_KEYSTORE_PASSPHRASE }}" --output ./keystore/release-keystore.jks ./keystore/release-keystore.jks.asc
 
+      # Bug in the Ionic Capacitor 'build' command that outputs to 'release'
+      # dir and signs a 'Release' dir
       - name: Build Android release app
         working-directory: ./client
         run: |
+          rm -rf android/app/build/outputs/bundle \
+          && mkdir -p android/app/build/outputs/bundle/Release \
+          && ln -s \
+            "${{ github.workspace }}/client/android/app/build/outputs/bundle/Release" \
+            "${{ github.workspace }}/client/android/app/build/outputs/bundle/release"
+
           npx cap build \
           --keystorealias "${{ secrets.RELEASE_KEYSTORE_ALIAS }}" \
           --keystorepath ../keystore/release-keystore.jks \
           --keystorepass "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" \
           --keystorealiaspass "${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}" \
           --androidreleasetype AAB \
-          --flavor full \
           android
-
-        # Bug in the Ionic Capacitor 'build' command that outputs to 'release'
-        # dir and signs a 'Release' dir
-
-        # rm -rf android/app/build/outputs \
-        # && mkdir -p android/app/build/outputs/bundle/Release \
-        # && ln -s \
-        #   "${{ github.workspace }}/client/android/app/build/outputs/bundle/Release" \
-        #   "${{ github.workspace }}/client/android/app/build/outputs/bundle/release"
 
       - name: Rename release bundle
         working-directory: ./client
         run: |
           mkdir -p android/app/release \
-          && mv android/app/build/outputs/bundle/fullRelease/app-full-release-signed.aab android/app/release/lahilo.aab
+          && mv android/app/build/outputs/bundle/release/app-release-signed.aab android/app/release/lahilo.aab
 
       - name: Upload app and release bundle
         uses: actions/upload-artifact@v2
