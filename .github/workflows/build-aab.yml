@@ -26,12 +26,13 @@ jobs:
 
       - name: Add Android platform
         working-directory: ./client
-        # Move any files in 'android' to temporary folder and copy back
+        # Move any files in 'android' to temporary folder
         run: |
-          mkdir -p /tmp/android \
-          && mv android /tmp/android \
+          mkdir -p /tmp \
+          && mv android/ /tmp/android \
+          && rm -rf android \
           && npx cap add android \
-          && mv -f /tmp/android/* android
+          && cp -r /tmp/android .
 
       - name: Generate .env file
         working-directory: ./client

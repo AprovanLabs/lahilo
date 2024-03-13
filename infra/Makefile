@@ -133,5 +133,5 @@ sync:
 act:
 	( \
 		cd .. \
-		&& act push --secret-file infra/.env --var-file infra/.env \
+		&& act pull_request --secret-file infra/.env --var-file infra/.env \
 	)
