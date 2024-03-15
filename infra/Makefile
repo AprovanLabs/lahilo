@@ -128,3 +128,10 @@ sync:
 		--query-string "MSCK REPAIR TABLE documents" \
 		--work-group "lahilo-production-db" \
 		--query-execution-context Database=lahilo-${ENVIRONMENT},Catalog=AwsDataCatalog &> /dev/null
+
+.PHONY: act
+act:
+	( \
+		cd .. \
+		&& act pull_request --secret-file infra/.env --var-file infra/.env \
+	)

@@ -7,8 +7,10 @@
   },
   "version": "0.1.0",
   "dependencies": {
-    "@capacitor/android": "4.8.1",
-    "@capacitor/core": "^4.8.0",
+    "@capacitor/android": "^5.0.0",
+    "@capacitor/app": "5.0.7",
+    "@capacitor/browser": "5.2.0",
+    "@capacitor/core": "^5.0.0",
     "@radix-ui/react-select": "^1.2.1",
     "@radix-ui/react-tabs": "1.0.4",
     "@tanstack/react-query": "^4.29.5",
@@ -33,7 +35,9 @@
     "web-vitals": "^2.1.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^4.8.0",
+    "@capacitor/assets": "3.0.4",
+    "@capacitor/cli": "^5.0.0",
+    "@tailwindcss/typography": "0.5.10",
     "autoprefixer": "^10.4.12",
     "env-cmd": "^10.1.0",
     "postcss": "^8.4.18",
@@ -44,11 +48,14 @@
   },
   "scripts": {
     "start": "REACT_APP_MODE=local PORT=4300 env-cmd -f .env.local react-scripts start",
+    "build": "export REACT_APP_UI_URL=https://lahilo.aprovan.com && env-cmd -f .env react-scripts build",
     "start:android": "npx cap run android",
-    "build": "env-cmd -f .env react-scripts build",
+    "build:android": "export REACT_APP_UI_URL=com.aprovan.lahilo://lahilo.aprovan.com && env-cmd -f .env react-scripts build && npx cap copy",
+    "reload:android": "npm run build:android && npm run start:android",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "sync": "npx cap sync"
+    "sync": "npx cap sync",
+    "assets": "npx capacitor-assets generate"
   },
   "eslintConfig": {
     "extends": [

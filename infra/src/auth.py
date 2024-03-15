@@ -79,8 +79,20 @@ class Auth(Construct):
                     cognito.OAuthScope.COGNITO_ADMIN,
                 ],
                 # TODO: Include local only in development environment
-                callback_urls=[callback_url, "http://localhost:4300"],
-                logout_urls=[logout_url, "http://localhost:4300"],
+                callback_urls=[
+                    callback_url,
+                    "http://localhost",
+                    "capacitor://localhost",
+                    "com.aprovan.lahilo://lahilo.aprovan.com",
+                    "http://localhost:4300",
+                ],
+                logout_urls=[
+                    logout_url,
+                    "http://localhost",
+                    "capacitor://localhost",
+                    "com.aprovan.lahilo://lahilo.aprovan.com",
+                    "http://localhost:4300",
+                ],
             ),
         )
 

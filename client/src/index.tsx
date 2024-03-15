@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useContext, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import {
   Route,
@@ -12,18 +12,22 @@ import {
   QueryClientProvider,
   useQueryClient,
 } from '@tanstack/react-query'
-import { Amplify } from 'aws-amplify'
 
 import ReaderPage from './pages/reader/ReaderPage'
 import ExplorePage from './pages/explore/ExplorePage'
 import { useLatestSession } from './hooks/useSession'
-import useAuth from './hooks/useAuth'
 import * as serviceWorkerRegistration from './serviceWorkerRegistration'
 import './index.css'
 import OrgPage from './pages/orgs/:orgId/OrgPage'
 import OrgSignUpPage from './pages/orgs/:orgId/signUp'
 import ReaderTutorial from './pages/tutorials/reader/ReaderTutorial'
 import InstallAppTutorial from './pages/tutorials/installApp/InstallAppTutorial'
+import AuthProvider, {
+  AuthContext,
+} from './providers/AuthProvider'
+import Spinner from './components/Spinner'
+import RequestAndroidAccountDeletionPage from './pages/account/request-android-account-deletion'
+import PrivacyPolicyPage from './pages/account/privacy-policy'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,24 +35,7 @@ const queryClient = new QueryClient({
       staleTime: Infinity,
       refetchOnMount: false,
       refetchOnWindowFocus: false,
-      retry: 2,
-      // retry: false,
-    },
-  },
-})
-
-Amplify.configure({
-  Auth: {
-    region: process.env.REACT_APP_AWS_REGION,
-    userPoolId: process.env.REACT_APP_USER_POOL_ID,
-    userPoolWebClientId:
-      process.env.REACT_APP_COGNITO_CLIENT_ID,
-    oauth: {
-      domain: `${process.env.REACT_APP_COGNITO_DOMAIN_NAME}.auth.${process.env.REACT_APP_AWS_REGION}.amazoncognito.com`,
-      scope: ['openid', 'aws.cognito.signin.user.admin'],
-      redirectSignIn: process.env.REACT_APP_UI_URL,
-      redirectSignOut: process.env.REACT_APP_UI_URL,
-      responseType: 'code',
+      retry: false,
     },
   },
 })
@@ -59,7 +46,7 @@ const root = ReactDOM.createRoot(
 
 const App = () => {
   const { latestSession } = useLatestSession()
-  const { isLoading } = useAuth()
+  const { isLoading } = useContext(AuthContext)
   const { pathname } = useLocation()
   const queryClient = useQueryClient()
 
@@ -69,10 +56,27 @@ const App = () => {
     queryClient.invalidateQueries(['session'])
   }, [pathname, queryClient])
 
-  if (isLoading) return <div></div>
+  if (isLoading) {
+    return (
+      <div className="min-h-4 mx-auto mb-4 flex min-h-screen items-center justify-center">
+        <Spinner />
+      </div>
+    )
+  }
 
   return (
     <Routes>
+      <Route path="account">
+        <Route
+          path="privacy-policy"
+          element={<PrivacyPolicyPage />}
+        />
+        <Route
+          path="request-android-account-deletion"
+          element={<RequestAndroidAccountDeletionPage />}
+        />
+      </Route>
+
       <Route
         path="/reader/:documentId"
         element={<ReaderPage />}
@@ -116,11 +120,13 @@ const App = () => {
 
 root.render(
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
+    <AuthProvider>
       <BrowserRouter>
-        <App />
+        <QueryClientProvider client={queryClient}>
+          <App />
+        </QueryClientProvider>
       </BrowserRouter>
-    </QueryClientProvider>
+    </AuthProvider>
   </React.StrictMode>,
 )
 
