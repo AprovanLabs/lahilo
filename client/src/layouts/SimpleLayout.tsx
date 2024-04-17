@@ -13,14 +13,14 @@ const DemoBanner = ({
     <div className="mx-auto max-w-lg font-mono text-sm text-yellow-600">
       Viewing the demo version of Lahilo.{' '}
       <span
-        className="border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
+        className="hover:cursor-pointer border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
         onClick={onSignUp}
       >
         Sign in
       </span>{' '}
       or{' '}
       <span
-        className="border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
+        className="hover:cursor-pointer border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
         onClick={onSignUp}
       >
         create an account
@@ -106,6 +106,15 @@ const SimpleLayout: React.FC<
                   Install as an App
                 </Link>
               )}
+            </div>
+
+            <div className="pt-4">
+              <Link
+                to="/account/privacy-policy"
+                className="text-xs text-slate-400 border-b border-b-transparent transition-all ease-in-out hover:border-b-slate-400 hover:cursor-pointer text-left"
+              >
+                Privacy Policy
+              </Link>
             </div>
 
             <Link

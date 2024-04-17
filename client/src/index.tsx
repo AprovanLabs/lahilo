@@ -82,7 +82,7 @@ const App = () => {
         element={<ReaderPage />}
       />
 
-      <Route path="/explore" element={<ExplorePage />} />
+      <Route path="/" element={<ExplorePage />} />
 
       {latestSession?.documentId && (
         <Route
@@ -112,7 +112,7 @@ const App = () => {
       </Route>
       <Route
         path="*"
-        element={<Navigate to={'/explore'} />}
+        element={<Navigate to={'/'} />}
       />
     </Routes>
   )

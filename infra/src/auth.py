@@ -1,11 +1,14 @@
+from typing import Optional
+
 from constructs import Construct
 from aws_cdk import (
     Stack,
     Duration,
     RemovalPolicy,
     aws_cognito as cognito,
+    aws_lambda as lambda_,
 )
-from core.constants import environment
+from core.constants import environment, infra_root_dir
 
 
 class Auth(Construct):
@@ -20,6 +23,8 @@ class Auth(Construct):
         id: str,
         callback_url: str,
         logout_url: str,
+        google_client_id: Optional[str] = None,
+        google_client_secret: Optional[str] = None,
     ) -> None:
         super().__init__(scope, id)
 
@@ -40,6 +45,9 @@ class Auth(Construct):
                 username=False,
                 email=True,
             ),
+            # Cannot be update after creation. See below post sign-up trigger
+            # as a workaround to block case-sensitive emails
+            # sign_in_case_sensitive=True,
             auto_verify=cognito.AutoVerifiedAttrs(
                 email=True,
             ),
@@ -53,15 +61,15 @@ class Auth(Construct):
             ),
             self_sign_up_enabled=True,
             user_verification=cognito.UserVerificationConfig(
-                email_subject="Verify your email for Lahilo",
-                email_body="""Thanks for signing up to to Lahilo! Verify account by clicking on {##Verify Email##}
+                email_subject="Verify Your Email for Lahilo",
+                email_body="""Thanks for signing up for Lahilo! Verify account by clicking on {##Verify Email##}
                 """,
                 email_style=cognito.VerificationEmailStyle.LINK,
             ),
             user_invitation=cognito.UserInvitationConfig(
-                email_subject="Invite to Lahilo",
+                email_subject="Invite to Join Lahilo",
                 email_body="""Hello {username},
-                
+
                 You've been invited to join Lahilo! Your temporary password is {####}
                 """,
             ),
@@ -96,6 +104,19 @@ class Auth(Construct):
             ),
         )
 
+        self.cognito_user_pool.add_trigger(
+            cognito.UserPoolOperation.PRE_SIGN_UP,
+            fn=lambda_.Function(
+                self,
+                "PreSignUpTrigger",
+                runtime=lambda_.Runtime.PYTHON_3_8,
+                handler="app.lambda_handler",
+                code=lambda_.Code.from_asset(
+                    f"{infra_root_dir}/lambdas/auth/pre_sign_up_trigger",
+                ),
+            ),
+        )
+
         self.domain_name = f"lahilo-{environment}"
         cognito_domain = cognito.CognitoDomainOptions(
             domain_prefix=self.domain_name,
@@ -108,3 +129,16 @@ class Auth(Construct):
         self.sign_in_url = f"""
         https://{self.domain_name}.auth.{stack.region}.amazoncognito.com
         """
+
+        if google_client_id and google_client_secret:
+            cognito.UserPoolIdentityProviderGoogle(
+                self,
+                "GoogleProvider",
+                user_pool=self.cognito_user_pool,
+                client_id=google_client_id,
+                client_secret=google_client_secret,
+                attribute_mapping=cognito.AttributeMapping(
+                    email=cognito.ProviderAttribute.GOOGLE_EMAIL,
+                ),
+                scopes=["email"],
+            )

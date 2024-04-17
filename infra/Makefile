@@ -127,7 +127,7 @@ sync:
 	aws athena start-query-execution \
 		--query-string "MSCK REPAIR TABLE documents" \
 		--work-group "lahilo-production-db" \
-		--query-execution-context Database=lahilo-${ENVIRONMENT},Catalog=AwsDataCatalog &> /dev/null
+		--query-execution-context Database=lahilo_${ENVIRONMENT},Catalog=AwsDataCatalog &> /dev/null
 
 .PHONY: act
 act:

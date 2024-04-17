@@ -35,6 +35,8 @@ class LahiloStack(Stack):
                 type=dynamodb.AttributeType.STRING,
             ),
             removal_policy=RemovalPolicy.DESTROY,
+            read_capacity=1,
+            write_capacity=1,
         )
 
         table.add_global_secondary_index(
@@ -88,6 +90,8 @@ class LahiloStack(Stack):
         auth = Auth(
             self,
             f"{id}-Auth",
+            google_client_id=os.getenv("GOOGLE_CLIENT_ID"),
+            google_client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
             callback_url=web.callback_url,
             logout_url=web.logout_url,
         )
