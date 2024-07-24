@@ -23,6 +23,14 @@ image-lahilo:
 		&& docker push ${IMAGE_URI} \
 	)
 
+.PHONY:
+push-to-dockerhub:
+	$(eval IMAGE_URI=$(shell echo "$(AWS_ACCOUNT_ID).dkr.ecr.$(AWS_DEFAULT_REGION).amazonaws.com/lahilo-$(ENVIRONMENT)/app:latest"))
+
+	docker tag ${IMAGE_URI} aprovan/lahilo:latest
+	echo ${DOCKERHUB_TOKEN} | docker login --username aprovan --password-stdin
+	docker push aprovan/lahilo:latest
+
 .PHONY: image
 image: image-lahilo
 
