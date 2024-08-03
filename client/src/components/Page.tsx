@@ -74,7 +74,7 @@ const Page = ({
   )
 
   return (
-    <div className="relative flex h-full flex-col justify-between bg-white px-12 pt-8">
+    <div className="flex h-full flex-col justify-between bg-white px-12 pt-8">
       <div className="relative h-full max-h-[90%] overflow-hidden">
         {!document && !isLoading && (
           <div className="w-full text-center">

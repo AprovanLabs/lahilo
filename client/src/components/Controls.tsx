@@ -59,7 +59,7 @@ const Controls = ({
   const [toLangId, toVariant] = toLang.split('-')
 
   return (
-    <div className="grid grid-cols-3 justify-items-center py-4">
+    <div className="absolute bottom-0 left-0 grid w-full grid-cols-3 justify-items-center py-4">
       <Control
         onClick={onVocab}
         tag={
