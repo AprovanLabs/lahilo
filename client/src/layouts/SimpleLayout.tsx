@@ -9,18 +9,18 @@ const DemoBanner = ({
 }: {
   onSignUp: () => void
 }) => (
-  <section className="align-center relative flex flex-col justify-center gap-4 rounded-sm bg-yellow-200 py-8 px-4">
-    <div className="mx-auto max-w-lg font-mono text-sm text-yellow-600">
+  <section className="align-center relative flex flex-col justify-center gap-4 rounded-sm bg-yellow-200 px-4 py-8">
+    <div className="mx-auto max-w-lg pt-16 font-mono text-sm text-yellow-600">
       Viewing the demo version of Lahilo.{' '}
       <span
-        className="hover:cursor-pointer border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
+        className="border-b-[0.125rem] border-b-yellow-600 hover:cursor-pointer hover:opacity-80"
         onClick={onSignUp}
       >
         Sign in
       </span>{' '}
       or{' '}
       <span
-        className="hover:cursor-pointer border-b-[0.125rem] border-b-yellow-600 hover:opacity-80"
+        className="border-b-[0.125rem] border-b-yellow-600 hover:cursor-pointer hover:opacity-80"
         onClick={onSignUp}
       >
         create an account
@@ -49,7 +49,7 @@ const SimpleLayout: React.FC<
       )}
       <div
         className={cn(
-          'absolute flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-white p-0 md:bg-white',
+          'absolute relative mt-12 flex h-full max-h-[100vh] min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-white p-0 md:bg-white',
           className,
         )}
       >
@@ -111,7 +111,7 @@ const SimpleLayout: React.FC<
             <div className="pt-4">
               <Link
                 to="/account/privacy-policy"
-                className="text-xs text-slate-400 border-b border-b-transparent transition-all ease-in-out hover:border-b-slate-400 hover:cursor-pointer text-left"
+                className="border-b border-b-transparent text-left text-xs text-slate-400 transition-all ease-in-out hover:cursor-pointer hover:border-b-slate-400"
               >
                 Privacy Policy
               </Link>
@@ -122,7 +122,7 @@ const SimpleLayout: React.FC<
               target="_blank"
               className="w-full"
             >
-              <p className="mt-4 flex w-full justify-center gap-2 rounded-t-sm border-2 border-slate-50 border-b-transparent bg-slate-50 px-4 pt-4 pb-3 text-center text-sm text-slate-500 transition-all ease-in-out hover:gap-4 hover:border-2 hover:border-slate-500 hover:border-b-transparent hover:text-slate-600">
+              <p className="my-4 flex w-full justify-center gap-2 rounded-t-sm border-2 border-slate-50 border-b-transparent bg-slate-50 px-4 pt-4 pb-3 text-center text-sm text-slate-500 transition-all ease-in-out hover:gap-4 hover:border-2 hover:border-slate-500 hover:border-b-transparent hover:text-slate-600">
                 <span>Submit Feedback</span>→
               </p>
             </Link>

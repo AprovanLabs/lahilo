@@ -253,7 +253,7 @@ const Reader = ({
         </PageTurner>
       </div>
 
-      <main className="relative max-h-full w-full max-w-full flex-grow overflow-hidden rounded-xl sm:max-h-[45rem] sm:max-w-sm">
+      <main className="relative h-full max-h-full w-full max-w-full flex-grow overflow-hidden rounded-xl sm:max-h-[45rem] sm:max-w-sm">
         <Page
           lang={lang}
           isLoading={isDocLoading}

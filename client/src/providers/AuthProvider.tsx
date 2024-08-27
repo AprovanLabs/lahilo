@@ -38,12 +38,28 @@ const handleRedirectCallback = (url: string) => {
   }
 
   const queryParams = `code=${code}&state=${state}`
-
-  window.location.replace(
-    Capacitor.getPlatform() === 'android'
-      ? `http://localhost/?${queryParams}`
-      : `capacitor://localhost/?${queryParams}`,
+  console.log(
+    'redirect',
+    window.location.host,
+    window.location.protocol,
+    window.location.search,
   )
+
+  if (Capacitor.getPlatform() === 'android') {
+    window.location.replace(
+      `http://localhost/?${queryParams}`,
+    )
+    return
+  }
+
+  if (Capacitor.getPlatform() === 'ios') {
+    window.history.replaceState(
+      null,
+      'Lahilo',
+      `com.aprovan.lahilo://localhost/?${queryParams}`,
+    )
+    window.location.reload()
+  }
 }
 
 Amplify.configure({
@@ -60,7 +76,7 @@ Amplify.configure({
       responseType: 'code',
       urlOpener: async (url: string): Promise<void> =>
         Browser.open({
-          url: url,
+          url,
           windowName: Capacitor.isNativePlatform()
             ? '_blank'
             : '_self',
@@ -303,20 +319,17 @@ const AuthProvider: React.FC<PropsWithChildren> = ({
   }, [setContext, loadExistingUser, code])
 
   useEffect(() => {
-    CapApp.addListener(
-      'appUrlOpen',
-      async ({ url, ...rest }) => {
-        if (
-          url.includes('state') &&
-          (url.includes('code') || url.includes('error'))
-        ) {
-          setContext({ isLoading: true })
-          handleRedirectCallback(url)
-        }
-        // No-op on Android
-        await Browser.close()
-      },
-    )
+    CapApp.addListener('appUrlOpen', async ({ url }) => {
+      if (
+        url.includes('state') &&
+        (url.includes('code') || url.includes('error'))
+      ) {
+        setContext({ isLoading: true })
+        handleRedirectCallback(url)
+      }
+
+      return Browser.close()
+    })
   }, [])
 
   return (
