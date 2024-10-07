@@ -1,9 +1,19 @@
 from typing import List, Optional, Tuple, Mapping
-from functools import lru_cache
 
+from lahilo.util.cache import lru_cache_with_ttl
+from pydantic import BaseModel, Field, Extra
 
 from .document import Document, DocumentOverview
 from .document_reader import DocumentReader, LocalDocumentReader
+
+
+class Translation(
+    BaseModel,
+    extra=Extra.ignore,
+    allow_population_by_field_name=True,
+):
+    original: str
+    translated: Optional[str]
 
 
 class DocumentService:
@@ -25,6 +35,7 @@ class DocumentService:
             for document_id, lang in preload:
                 self._documents.get(document_id=document_id, lang=lang)
 
+    @lru_cache_with_ttl(ttl=60)
     def get_overview(
         self,
         *,
@@ -39,6 +50,7 @@ class DocumentService:
 
         return DocumentOverview(**document.dict())
 
+    @lru_cache_with_ttl(ttl=60)
     def get_docs(
         self,
         group: Optional[str] = "public",
@@ -59,7 +71,8 @@ class DocumentService:
 
     def query(
         self: str,
-        groups: List[str],
+        groups: List[Tuple[str, str]],
+        difficulty: Optional[str] = None,
         from_lang: Optional[str] = None,
         to_lang: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -71,8 +84,10 @@ class DocumentService:
             to_lang=to_lang,
             cursor=cursor,
             limit=limit,
+            difficulty=difficulty,
         )
 
+    @lru_cache_with_ttl(ttl=60, maxsize=50)
     def get_chapter(
         self,
         *,
@@ -101,14 +116,14 @@ class DocumentService:
                 chapter_num=translated_chapter_num,
             )
 
-            return (
-                chapter,
-                translated_chapter,
+            return Translation(
+                original=chapter,
+                translated=translated_chapter,
             )
         except Exception:
-            return (chapter, "")
+            return Translation(original=chapter)
 
-    @lru_cache(maxsize=None)
+    @lru_cache_with_ttl(ttl=60, maxsize=50)
     def _get_chapter_mapping(
         self,
         *,
@@ -122,6 +137,7 @@ class DocumentService:
             to_lang=to_lang,
         ).get("mapping", {})
 
+    @lru_cache_with_ttl(ttl=60, maxsize=50)
     def get_chapter_num(
         self,
         *,

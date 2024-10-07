@@ -8,7 +8,9 @@ export type DocumentMetadata = {
   lang: string
   group: 'users' | 'orgs' | 'public'
   groupId: string
-  toLangs?: string[]
+  toLangs?: string[],
+  difficulty: 0 | 1 | 2,
+  numChapters: number,
 }
 
 const useDocs = ({
@@ -16,11 +18,13 @@ const useDocs = ({
   toLang,
   group,
   groupId,
+  difficulty,
 }: {
   fromLang?: string
   toLang?: string
   group?: 'public' | 'users' | 'orgs'
-  groupId?: string
+  groupId?: string,
+  difficulty?: '0' | '1' | '2',
 } = {}) => {
   const {
     data: docs,
@@ -31,13 +35,19 @@ const useDocs = ({
     next,
     prev,
   } = useCursorQuery<DocumentMetadata[]>(
-    ['docs', fromLang, toLang, group, groupId],
+    ['docs', fromLang, toLang, group, groupId, difficulty],
     (cursor?: string) =>
       query(`docs`, {
         params: {
           fromLang,
           toLang,
           limit: 10,
+          ...(
+              difficulty !== undefined
+              && difficulty !== null
+              && (difficulty as string) !== ''
+              && { difficulty }
+          ),
           ...(group && { group }),
           ...(groupId && { groupId }),
           ...(cursor && { cursor }),

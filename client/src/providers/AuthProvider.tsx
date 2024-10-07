@@ -38,13 +38,6 @@ const handleRedirectCallback = (url: string) => {
   }
 
   const queryParams = `code=${code}&state=${state}`
-  console.log(
-    'redirect',
-    window.location.host,
-    window.location.protocol,
-    window.location.search,
-  )
-
   if (Capacitor.getPlatform() === 'android') {
     window.location.replace(
       `http://localhost/?${queryParams}`,

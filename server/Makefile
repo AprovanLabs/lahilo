@@ -7,7 +7,7 @@ start:
 
 .PHONY: start-local
 start-local:
-	(cd lahilo && uvicorn app:app --host 0.0.0.0 --port 10000 --reload)
+	(cd lahilo && GUNICORN_CMD_ARGS="--keep-alive 0" uvicorn app:app --host 0.0.0.0 --port 10000 --reload)
 
 .PHONY: install
 install:
@@ -15,6 +15,10 @@ install:
 	poetry install
 
 	(cd lahilo && python3 prepare.py)
+
+.PHONY: bulk
+bulk:
+	python3 -m lahilo.bulk
 
 .PHONY: import
 import:

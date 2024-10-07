@@ -3,6 +3,7 @@ import useAuth from '../hooks/useAuth'
 import logo from '../logo.svg'
 import { Link } from 'react-router-dom'
 import { FEEDBACK_FORM_URL, IS_WEB } from 'src/constants'
+import { LibraryIcon } from 'lucide-react'
 
 const DemoBanner = ({
   onSignUp,
@@ -75,10 +76,10 @@ const SimpleLayout: React.FC<
               Logout
             </button>
           )}
-          <Link to="/explore">
-            <button className="absolute top-4 left-4 text-slate-800 transition-all ease-out hover:text-slate-600">
-              Explore
-            </button>
+          <Link to="/">
+            <div className="absolute top-4 left-4 text-slate-800 transition-all ease-out hover:text-slate-600">
+              <LibraryIcon />
+            </div>
           </Link>
         </header>
 

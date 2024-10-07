@@ -96,7 +96,7 @@ const Tutorial = ({
             navigate(
               returnTo
                 ? decodeURIComponent(returnTo)
-                : '/explore',
+                : '/',
             )
           }
         >

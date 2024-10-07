@@ -143,3 +143,6 @@ act:
 		cd .. \
 		&& act pull_request --secret-file infra/.env --var-file infra/.env \
 	)
+
+.env:
+	echo "" > .env

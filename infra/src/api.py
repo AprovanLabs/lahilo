@@ -72,7 +72,7 @@ class Api(Construct):
         self._add_methods(
             sessions_resource,
             session_lambda_integration,
-            ["PUT"],
+            ["GET", "PUT"],
             **kwargs,
         )
 

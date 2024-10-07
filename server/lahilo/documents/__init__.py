@@ -6,7 +6,7 @@ from .document import (
     get_lang_and_variant_from_lang,
     get_group_and_group_id_from_document_id,
 )
-from .document_service import DocumentService
+from .document_service import DocumentService, Translation
 from .document_reader import (
     DocumentReader,
     LocalDocumentReader,
@@ -32,6 +32,7 @@ __all__ = [
     "DocumentIndexFile",
     "DocumentExcerptFile",
     "DocumentMetadataFile",
+    "Translation",
     "MappingFile",
     "get_lang_and_variant_from_lang",
     "get_group_and_group_id_from_document_id",

@@ -2,6 +2,8 @@
 
 ## Getting Started
 
+See https://realpython.com/intro-to-pyenv/#installing-pyenv
+
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate

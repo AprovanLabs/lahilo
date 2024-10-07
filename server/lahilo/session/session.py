@@ -3,7 +3,7 @@ from typing import List, Tuple, Union, Optional
 from pydantic import BaseModel, Field, Extra
 
 from lahilo.language import Vocab
-
+from lahilo.documents import DocumentOverview
 
 class Session(
     BaseModel,
@@ -19,3 +19,6 @@ class Session(
         List[Tuple[str, str, int]],
         List[Vocab],
     ] = Field(default_factory=list)
+
+class DocumentSession(DocumentOverview, Session):
+    pass

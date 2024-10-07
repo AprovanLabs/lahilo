@@ -109,7 +109,7 @@ class Auth(Construct):
             fn=lambda_.Function(
                 self,
                 "PreSignUpTrigger",
-                runtime=lambda_.Runtime.PYTHON_3_8,
+                runtime=lambda_.Runtime.PYTHON_3_9,
                 handler="app.lambda_handler",
                 code=lambda_.Code.from_asset(
                     f"{infra_root_dir}/lambdas/auth/pre_sign_up_trigger",

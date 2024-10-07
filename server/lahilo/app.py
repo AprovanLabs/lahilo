@@ -7,7 +7,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 import uvicorn
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, parse_obj_as
 import boto3
 
 from lahilo.language import DictionaryFactory, Vocab, Word
@@ -15,8 +15,9 @@ from lahilo.documents import (
     AwsDocumentReader,
     DocumentService,
     DocumentOverview,
+    Translation,
 )
-from lahilo.session import Session, SessionService
+from lahilo.session import Session, SessionService, DocumentSession
 from lahilo.auth import CurrentUserService, LocalCurrentUserService
 from lahilo.aws import AthenaClient
 from lahilo.group import OrgService
@@ -138,6 +139,7 @@ async def get_docs(
     limit: Optional[int] = Query(default=20),
 ) -> List[DocumentOverview]:
     group_id = request.query_params.get("groupId")
+    difficulty = request.query_params.get("difficulty")
     cursor = request.headers.get(CURSOR_HEADER_NAME)
 
     user = current_user_service.get_current_user_from_request(request)
@@ -157,11 +159,12 @@ async def get_docs(
 
         return [d.dict(by_alias=True, exclude={"index", "license"}) for d in docs]
 
-    current_user_service.authorize_document_request(
-        user,
-        group=group,
-        group_id=group_id,
-    )
+    if group or group_id:
+        current_user_service.authorize_document_request(
+            user,
+            group=group,
+            group_id=group_id,
+        )
 
     docs, cursor = (
         document_service.get_docs(
@@ -171,16 +174,14 @@ async def get_docs(
             cursor=cursor,
             limit=limit,
         )
+
         if group_id
         else document_service.query(
-            groups=[
-                ("public", None),
-                ("user", user.id),
-            ]
-            + [("orgs", org_id) for org_id in user.groups],
+            groups=[("public", None)],
             from_lang=from_lang,
             to_lang=to_lang,
             cursor=cursor,
+            difficulty=difficulty,
             limit=limit,
         )
     )
@@ -192,8 +193,24 @@ async def get_docs(
     return [d.dict(by_alias=True, exclude={"index", "license"}) for d in docs]
 
 
+@app.get("/users/sessions")
+async def get_user_sessions(request: Request, response: Response) -> List[DocumentSession]:
+    from_lang = request.query_params.get("fromLang")
+    to_lang = request.query_params.get("toLang")
+    user = current_user_service.get_current_user_from_request(request)
+
+    sessions = session_service.get_sessions(
+        user_id=user.id,
+        from_lang=from_lang,
+        to_lang=to_lang,
+    )
+
+    return [s.dict(by_alias=True) for s in sessions]
+
+
 class DocumentResponse(BaseModel):
     original: str
+    native_translated: Optional[str] = Field(alias="nativeTranslated")
     translated: Optional[str]
 
 
@@ -204,25 +221,19 @@ async def get_chapter(
     request: Request,
     from_lang: str = Query(alias="fromLang"),
     to_lang: str = Query(alias="toLang"),
-) -> DocumentResponse:
+) -> Translation:
     user = current_user_service.get_current_user_from_request(request)
     current_user_service.authorize_document_request(
         user,
         document_id=document_id,
     )
 
-    original_chapter, translated_chapter = document_service.get_chapter(
+    return document_service.get_chapter(
         document_id=document_id,
         from_lang=from_lang,
         to_lang=to_lang,
         chapter_num=chapter_num,
     )
-
-    return DocumentResponse(
-        original=original_chapter,
-        translated=translated_chapter,
-    )
-
 
 @app.get("/definitions/{word}")
 async def get_definition(
@@ -339,52 +350,51 @@ async def get_session(
     }
 
 
-@app.post("/users/sessions/documents/{document_id}")
-async def start_session(
-    document_id: str,
-    request: Request,
-    from_lang: str = Query(alias="fromLang"),
-    to_lang: str = Query(alias="toLang"),
-):
-    user = current_user_service.get_current_user_from_request(request)
-    return session_service.start_session(
-        user.id,
-        document_id=document_id,
-        from_lang=from_lang,
-        to_lang=to_lang,
-    )
-
-
 @app.put("/users/sessions/documents/{document_id}")
 async def update_session(
     document_id: str,
     request: Request,
-    session: Session,
-):
+) -> DocumentSession:
+    session = await request.json()
     user = current_user_service.get_current_user_from_request(request)
+
+    # Load document metadata on session creation
+    if session.get("id") is None:
+        document_overview = document_service.get_overview(
+            document_id=session.get("documentId"),
+            from_lang=session.get("fromLang"),
+            to_lang=session.get("toLang"),
+        )
+
+        if document_overview is None:
+            raise ValueError("Invalid document")
+
+        session = { **document_overview.dict(), **session }
+        session = parse_obj_as(DocumentSession, session)
+    else:
+        session = parse_obj_as(DocumentSession, session)
 
     if session.document_id != document_id:
         raise Exception("Cannot update session for a different document")
 
-    return session_service.update_session(
-        user.id,
-        Session(
-            **session.dict(by_alias=True, exclude={"vocab"}),
-            vocab=[
-                (
-                    v
-                    if isinstance(v, tuple)
-                    else (
-                        v.word.token,
-                        v.word.clean,
-                        v.character_num,
-                        v.num_encounters,
-                    )
+    session = DocumentSession(
+        **session.dict(by_alias=True, exclude={"vocab"}),
+        vocab=[
+            (
+                v
+                if isinstance(v, tuple)
+                else (
+                    v.word.token,
+                    v.word.clean,
+                    v.character_num,
+                    v.num_encounters,
                 )
-                for v in session.vocab
-            ],
-        ),
+            )
+            for v in session.vocab
+        ],
     )
+    session_service.update_session(user.id, session)
+    return session
 
 
 handler = Mangum(app, lifespan="off")

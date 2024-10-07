@@ -20,6 +20,23 @@ import useOrg, {
 } from 'src/hooks/useOrg'
 import OrgBanner from 'src/components/OrgBanner'
 import { Tabs, TabsContent } from 'src/components/ui/Tabs'
+import { DocumentSession } from 'src/hooks/useSessions'
+
+const DEMO_SESSION: DocumentSession = {
+  id: 'public:demo:don_quixote_volume1',
+  documentId: 'public:demo:don_quixote_volume1',
+  title: 'Don Quixote Volume 1',
+  author: 'Miguel de Cervantes',
+  lang: 'es-es',
+  group: 'public',
+  groupId: 'demo',
+  toLangs: ['en-us'],
+  characterNum: 1,
+  fromLang: LanguageCode.SpanishSpain,
+  toLang: LanguageCode.EnglishUs,
+  difficulty: 2,
+  numChapters: 25,
+};
 
 const Options = ({
   doc,
@@ -331,12 +348,7 @@ const Reader = ({
 const DemoReader = () => {
   const { searchParamSession } = useSession()
 
-  const [demoSession, setDemoSession] = useState<Session>({
-    documentId: 'public:demo:don_quixote_volume1',
-    characterNum: 1,
-    fromLang: LanguageCode.SpanishSpain,
-    toLang: LanguageCode.EnglishUs,
-  })
+  const [demoSession, setDemoSession] = useState<Session>(DEMO_SESSION);
 
   const demoSave = useCallback((s: Partial<Session>) => {
     setDemoSession((ds) => ({ ...ds, ...s }))

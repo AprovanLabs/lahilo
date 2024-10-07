@@ -67,8 +67,7 @@ const Docs: React.FC<{
           return (
             <div
               key={`${id}-${lang}-${index}`}
-              onClick={() =>
-                handleNavigate(
+              onClick={() => handleNavigate(
                   `/reader/${id}?fromLang=${fromLang}&toLang=${toLang}&documentId=${id}`,
                 )
               }

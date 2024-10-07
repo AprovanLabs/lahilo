@@ -10,7 +10,7 @@ const OrgSignUpPage = () => {
   useEffect(() => {
     post(`orgs/${orgId}/sign-up`, {}, { params: { code } })
       .then(() => navigate(`/orgs/${orgId}`))
-      .catch(() => navigate('/explore'))
+      .catch(() => navigate('/'))
   }, [orgId, code, navigate])
 
   return (

@@ -155,7 +155,9 @@ const useSession = () => {
             toLang: s?.toLang,
           },
         },
-      ),
+      )
+      .then((response) => response.json())
+      .then((body) => setSession(body))
   )
 
   const save = useCallback(

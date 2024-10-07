@@ -6,11 +6,9 @@ const config: CapacitorConfig = {
   webDir: 'build',
   server: {
     iosScheme: 'com.aprovan.lahilo',
-    hostname: 'localhost',
   },
   cordova: {
     preferences: {
-      AndroidLaunchMode: 'singleTask',
       ScrollEnabled: 'false',
       'android-minSdkVersion': '24',
       'android-compileSdkVersion': '34',

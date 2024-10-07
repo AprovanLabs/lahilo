@@ -87,7 +87,7 @@ jobs:
           && mv android/app/build/outputs/bundle/release/app-release-signed.aab android/app/release/lahilo.aab
 
       - name: Upload app and release bundle
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: lahilo
           path: client/android/app/release/
