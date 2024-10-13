@@ -55,10 +55,11 @@
     "build:android": "export REACT_APP_UI_URL=com.aprovan.lahilo://lahilo.aprovan.com && env-cmd -f .env react-scripts build && npx cap copy",
     "build:ios": "export REACT_APP_UI_URL=com.aprovan.lahilo://lahilo.aprovan.com && env-cmd -f .env react-scripts build && npx cap copy",
     "reload:android": "npm run build:android && npm run start:android",
+    "sync:android": "npx cap sync android",
     "reload:ios": "npm run build:ios && npm run start:ios",
+    "sync:ios": "npx cap sync ios",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "sync": "npx cap sync",
     "assets": "npx capacitor-assets generate"
   },
   "eslintConfig": {

@@ -117,4 +117,4 @@ class Db(Construct):
                 "SpillBucket": bucket.bucket_name,
                 "SpillPrefix": self.athena_s3_prefix,
             },
-        ).add_depends_on(dynamodb_catalog)
+        ).add_dependency(dynamodb_catalog)

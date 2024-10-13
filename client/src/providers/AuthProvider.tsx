@@ -40,7 +40,7 @@ const handleRedirectCallback = (url: string) => {
   const queryParams = `code=${code}&state=${state}`
   if (Capacitor.getPlatform() === 'android') {
     window.location.replace(
-      `http://localhost/?${queryParams}`,
+      `https://localhost/?${queryParams}`,
     )
     return
   }
@@ -63,7 +63,12 @@ Amplify.configure({
       process.env.REACT_APP_COGNITO_CLIENT_ID,
     oauth: {
       domain: `${process.env.REACT_APP_COGNITO_DOMAIN_NAME}.auth.${process.env.REACT_APP_AWS_REGION}.amazoncognito.com`,
-      scope: ['openid', 'aws.cognito.signin.user.admin'],
+      scope: [
+        'openid',
+        'aws.cognito.signin.user.admin',
+        'profile',
+        'email',
+      ],
       redirectSignIn: process.env.REACT_APP_UI_URL,
       redirectSignOut: process.env.REACT_APP_UI_URL,
       responseType: 'code',
@@ -317,10 +322,10 @@ const AuthProvider: React.FC<PropsWithChildren> = ({
         url.includes('state') &&
         (url.includes('code') || url.includes('error'))
       ) {
-        setContext({ isLoading: true })
         handleRedirectCallback(url)
       }
 
+      setContext({ isLoading: true })
       return Browser.close()
     })
   }, [])

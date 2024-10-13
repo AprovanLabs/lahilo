@@ -51,7 +51,7 @@ jobs:
 
       - name: Build
         working-directory: ./client
-        run: npx capacitor-assets generate && npm run build:android && npm run sync
+        run: npx capacitor-assets generate && npm run build:android && npm run sync:android
 
       # https://developer.android.com/studio/publish/app-signing
       - name: Decrypt keystore

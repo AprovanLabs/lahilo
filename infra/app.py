@@ -76,15 +76,17 @@ class LahiloStack(Stack):
             table=table,
         )
 
+        certificate = certificatemanager.Certificate.from_certificate_arn(
+            self,
+            "Certificate",
+            certificate_arn=os.getenv("CERTIFICATE_ARN"),
+        )
+        domain_name = os.getenv("DOMAIN_NAME")
         web = Web(
             self,
             f"{id}-Web",
-            domain_name=os.getenv("DOMAIN_NAME"),
-            certificate=certificatemanager.Certificate.from_certificate_arn(
-                self,
-                "Certificate",
-                certificate_arn=os.getenv("CERTIFICATE_ARN"),
-            ),
+            domain_name=domain_name,
+            certificate=certificate,
         )
 
         auth = Auth(
@@ -94,6 +96,8 @@ class LahiloStack(Stack):
             google_client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
             callback_url=web.callback_url,
             logout_url=web.logout_url,
+            domain_name=domain_name,
+            certificate=certificate,
         )
 
         Api(

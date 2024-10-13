@@ -50,7 +50,7 @@ class SessionsTable(Construct):
                 ),
             ),
         )
-        self.glue_table.add_depends_on(dynamodb_database)
+        self.glue_table.add_dependency(dynamodb_database)
 
         view_template = {
             "catalog": glue_database.catalog_id,
@@ -105,4 +105,4 @@ class SessionsTable(Construct):
                     ],
                 ),
             ),
-        ).add_depends_on(self.glue_table)
+        ).add_dependency(self.glue_table)

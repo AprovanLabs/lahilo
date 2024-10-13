@@ -17,7 +17,6 @@
 
 .legalText-customizable {}
 
-/* Remove text */
 .textDescription-customizable {
     color: black;
     font-size: 0px;
@@ -41,6 +40,6 @@
 }
 
 .submitButton-customizable:hover {
-    background-color: \#69b864;
+    background-color: \#6eb46a;
     color: black;
 }

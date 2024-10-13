@@ -22,7 +22,6 @@ const config: CapacitorConfig = {
       AndroidPersistentFileLocation: 'Compatibility',
       APPCENTER_ANALYTICS_ENABLE_IN_JS: 'false',
       'windows-target-version': '10.0',
-      URL_SCHEME: 'com.aprovan.lahilo://',
     },
   },
 }

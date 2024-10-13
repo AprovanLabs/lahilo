@@ -58,7 +58,7 @@ const App = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-4 mx-auto mb-4 flex min-h-screen items-center justify-center">
+      <div className="mx-auto mb-4 flex min-h-screen items-center justify-center">
         <Spinner />
       </div>
     )
@@ -110,10 +110,7 @@ const App = () => {
           element={<InstallAppTutorial />}
         />
       </Route>
-      <Route
-        path="*"
-        element={<Navigate to={'/'} />}
-      />
+      <Route path="*" element={<Navigate to={'/'} />} />
     </Routes>
   )
 }

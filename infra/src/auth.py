@@ -7,6 +7,9 @@ from aws_cdk import (
     RemovalPolicy,
     aws_cognito as cognito,
     aws_lambda as lambda_,
+    aws_certificatemanager as certificatemanager,
+    aws_route53 as route53,
+    aws_route53_targets as targets,
 )
 from core.constants import environment, infra_root_dir
 
@@ -23,6 +26,8 @@ class Auth(Construct):
         id: str,
         callback_url: str,
         logout_url: str,
+        domain_name: str,
+        certificate: certificatemanager.Certificate,
         google_client_id: Optional[str] = None,
         google_client_secret: Optional[str] = None,
     ) -> None:
@@ -78,18 +83,47 @@ class Auth(Construct):
             ),
         )
 
+        auth_domain = f"auth-{domain_name}"
+        user_pool_auth_domain = self.cognito_user_pool.add_domain(
+            "AuthDomain",
+            custom_domain=cognito.CustomDomainOptions(
+                domain_name=auth_domain,
+                certificate=certificate,
+            ),
+        )
+
+        root_domain = ".".join(auth_domain.split(".")[-2:])
+        zone = route53.HostedZone.from_lookup(
+            self,
+            "AuthHostedZone",
+            domain_name=root_domain,
+        )
+        route53.ARecord(
+            self,
+            "AuthAliasRecord",
+            zone=zone,
+            target=route53.RecordTarget.from_alias(
+                targets.UserPoolDomainTarget(user_pool_auth_domain),
+            ),
+            record_name=auth_domain,
+            comment=f"Cognito custom domain for {auth_domain}",
+        )
+
         self.user_pool_client = self.cognito_user_pool.add_client(
             id.lower(),
             o_auth=cognito.OAuthSettings(
                 flows=cognito.OAuthFlows(authorization_code_grant=True),
                 scopes=[
                     cognito.OAuthScope.OPENID,
+                    cognito.OAuthScope.PROFILE,
+                    cognito.OAuthScope.EMAIL,
                     cognito.OAuthScope.COGNITO_ADMIN,
                 ],
                 # TODO: Include local only in development environment
                 callback_urls=[
                     callback_url,
                     "http://localhost",
+                    "https://localhost",
                     "capacitor://localhost",
                     "com.aprovan.lahilo://lahilo.aprovan.com",
                     "http://localhost:4300",
@@ -97,11 +131,16 @@ class Auth(Construct):
                 logout_urls=[
                     logout_url,
                     "http://localhost",
+                    "https://localhost",
                     "capacitor://localhost",
                     "com.aprovan.lahilo://lahilo.aprovan.com",
                     "http://localhost:4300",
                 ],
             ),
+            supported_identity_providers=[
+                cognito.UserPoolClientIdentityProvider.COGNITO,
+                cognito.UserPoolClientIdentityProvider.GOOGLE,
+            ],
         )
 
         self.cognito_user_pool.add_trigger(
@@ -142,3 +181,13 @@ class Auth(Construct):
                 ),
                 scopes=["email"],
             )
+
+        # cfn_user_pool_client: cognito.CfnUserPoolClient = (
+        #     self.user_pool_client.node.default_child
+        # )
+        # cfn_user_pool_client.analytics_configuration = (
+        #     cognito.CfnUserPoolClient.AnalyticsConfigurationProperty(
+        #         application_arn=pinpoint_app.attr_arn,
+        #         user_data_shared=False,
+        #     )
+        # )
