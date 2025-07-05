@@ -11,8 +11,8 @@ const config: CapacitorConfig = {
     preferences: {
       ScrollEnabled: 'false',
       'android-minSdkVersion': '24',
-      'android-compileSdkVersion': '34',
-      'android-targetSdkVersion': '34',
+      'android-compileSdkVersion': '35',
+      'android-targetSdkVersion': '35',
       BackupWebStorage: 'none',
       SplashMaintainAspectRatio: 'true',
       FadeSplashScreenDuration: '300',
