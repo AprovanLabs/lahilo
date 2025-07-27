@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Lahilo',
   webDir: 'build',
   server: {
-    iosScheme: 'com.aprovan.lahilo',
+    iosScheme: 'app.aprovan.lahilo'
   },
   cordova: {
     preferences: {

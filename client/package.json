@@ -53,7 +53,7 @@
     "start:android": "npx cap run android",
     "start:ios": "npx cap run ios",
     "build:android": "export REACT_APP_UI_URL=com.aprovan.lahilo://lahilo.aprovan.com && env-cmd -f .env react-scripts build && npx cap copy",
-    "build:ios": "export REACT_APP_UI_URL=com.aprovan.lahilo://lahilo.aprovan.com && env-cmd -f .env react-scripts build && npx cap copy",
+    "build:ios": "export REACT_APP_UI_URL=https://lahilo.aprovan.com && export BUILD_SHA_PREFIX=`git rev-parse --verify HEAD | cut -c1-8` && npx capacitor-assets generate && export REACT_APP_UI_URL=https://lahilo.aprovan.com && env-cmd -f .env react-scripts build && npx cap copy",
     "reload:android": "npm run build:android && npm run start:android",
     "sync:android": "npx cap sync android",
     "reload:ios": "npm run build:ios && npm run start:ios",

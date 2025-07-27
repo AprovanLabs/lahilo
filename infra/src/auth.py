@@ -126,6 +126,7 @@ class Auth(Construct):
                     "https://localhost",
                     "capacitor://localhost",
                     "com.aprovan.lahilo://lahilo.aprovan.com",
+                    "app.aprovan.lahilo://lahilo.aprovan.com",
                     "http://localhost:4300",
                 ],
                 logout_urls=[
@@ -134,6 +135,7 @@ class Auth(Construct):
                     "https://localhost",
                     "capacitor://localhost",
                     "com.aprovan.lahilo://lahilo.aprovan.com",
+                    "app.aprovan.lahilo://lahilo.aprovan.com",
                     "http://localhost:4300",
                 ],
             ),

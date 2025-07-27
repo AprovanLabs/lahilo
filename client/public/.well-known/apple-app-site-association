@@ -1,11 +1,17 @@
 {
+  "activitycontinuation": {
+    "apps": [
+      "L372MAKSL2.app.aprovan.lahilo"
+    ]
+  },
   "applinks": {
     "apps": [],
     "details": [
       {
-        "appID": "X9YPASCWUG.com.aprovan.lahilo",
+        "appID": "L372MAKSL2.app.aprovan.lahilo",
         "paths": [
-          "*"
+          "*",
+          "/"
         ]
       }
     ]

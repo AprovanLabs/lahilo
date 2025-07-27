@@ -49,7 +49,7 @@ const handleRedirectCallback = (url: string) => {
     window.history.replaceState(
       null,
       'Lahilo',
-      `com.aprovan.lahilo://localhost/?${queryParams}`,
+      `app.aprovan.lahilo://localhost/?${queryParams}`,
     )
     window.location.reload()
   }
