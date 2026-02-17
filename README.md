@@ -1,6 +1,6 @@
 # ![Lahilo](client/public/logo-6x.png)
 
-Learn languages naturally with [lahilo](https://lahilo-web.onrender.com/)
+Learn languages naturally with [lahilo](https://lahilo.aprovan.com/)
 
 <br />
 
