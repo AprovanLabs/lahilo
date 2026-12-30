@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Organization",
+  "description": "A group of readers with its own collection. Stored as a Cognito user group.",
+  "type": "object",
+  "required": [
+    "name",
+    "description"
+  ],
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Cognito group name, also the groupId of its books."
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "primaryColor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Banner background. Defaults to purple in the app."
+    },
+    "secondaryColor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Banner text. Defaults to black in the app."
+    },
+    "imageUrl": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Image shown on the full banner."
+    },
+    "code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Code carried in the sign-up link."
+    }
+  }
+}

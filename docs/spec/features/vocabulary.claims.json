@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "id": "lookup",
+      "text": "Tapping a known word shows its definitions.",
+      "judged": "save-words"
+    },
+    {
+      "id": "unknown-word",
+      "text": "A word without a definition shows 'No definition available' and cannot be saved.",
+      "judged": "save-words"
+    },
+    {
+      "id": "newest-first",
+      "text": "A newly saved word appears at the top of the vocabulary list.",
+      "judged": "save-words"
+    },
+    {
+      "id": "highlight",
+      "text": "Every identical occurrence of a saved word in the book is highlighted.",
+      "judged": "save-words"
+    },
+    {
+      "id": "encounters",
+      "text": "Turning a page raises a saved word's count by its number of occurrences on the page being left.",
+      "judged": "save-words"
+    },
+    {
+      "id": "remove",
+      "text": "Removing a word takes it off the list and clears its highlighting.",
+      "judged": "save-words"
+    },
+    {
+      "id": "persist",
+      "text": "A signed-in reader's saved words are still there after reopening the book.",
+      "judged": "resume-reading"
+    }
+  ]
+}

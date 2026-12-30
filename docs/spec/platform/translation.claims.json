@@ -1,0 +1,34 @@
+{
+  "claims": [
+    {
+      "id": "supported-pairs",
+      "text": "Dictionaries are available only for es-es to en-us, fr-fr to en-us, and en-us to es-es.",
+      "judged": "check-dictionaries"
+    },
+    {
+      "id": "parse-entry",
+      "text": "A dictionary line is split into headword, part of speech, label, definition, and note.",
+      "judged": "check-dictionaries"
+    },
+    {
+      "id": "lemma-fallback",
+      "text": "When a word has no exact entry, lookup falls back to its lemma.",
+      "judged": "check-dictionaries"
+    },
+    {
+      "id": "similarity-order",
+      "text": "A matching translation scores higher than an unrelated passage.",
+      "judged": "check-alignment"
+    },
+    {
+      "id": "one-to-one",
+      "text": "Each chapter is mapped to at most one chapter of the other edition.",
+      "judged": "check-alignment"
+    },
+    {
+      "id": "no-crossing",
+      "text": "Mapped chapter pairs keep the same order in both editions.",
+      "judged": "check-alignment"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document",
+  "description": "Metadata for one edition of a book, as the API returns it. Stored files use the same fields in snake_case.",
+  "type": "object",
+  "required": [
+    "title",
+    "lang"
+  ],
+  "properties": {
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "public:demo:the_odyssey"
+      ],
+      "description": "group:groupId:name, shared by every edition of a work."
+    },
+    "group": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Access group, such as public or orgs."
+    },
+    "groupId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Collection within the group, such as demo, public-domain, or an organization id."
+    },
+    "title": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[a-z]{2}$",
+      "examples": [
+        "es-es",
+        "en-us",
+        "fr-fr"
+      ],
+      "description": "Language of this edition."
+    },
+    "numChapters": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "identifier": {
+      "description": "Raw identifier metadata from the EPUB."
+    },
+    "creator": {
+      "description": "Raw creator metadata from the EPUB."
+    },
+    "fileName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where the edition was downloaded from."
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "difficulty": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "enum": [
+        0,
+        1,
+        2,
+        null
+      ],
+      "description": "Level from 0 (lowest) to 2."
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Omitted from catalog listings."
+    },
+    "popularity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "enum": [
+        0,
+        1,
+        2,
+        null
+      ],
+      "description": "Level from 0 (lowest) to 2."
+    },
+    "index": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/indexEntry"
+      },
+      "description": "One entry per chapter. Omitted from catalog listings."
+    },
+    "toLangs": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}-[a-z]{2}$",
+        "examples": [
+          "es-es",
+          "en-us",
+          "fr-fr"
+        ]
+      },
+      "description": "Languages of the other editions."
+    }
+  },
+  "$defs": {
+    "indexEntry": {
+      "type": "object",
+      "required": [
+        "chapterNum",
+        "numCharacters"
+      ],
+      "properties": {
+        "chapterNum": {
+          "type": "integer",
+          "description": "Chapter number, starting at 1.",
+          "minimum": 1
+        },
+        "numCharacters": {
+          "type": "integer",
+          "description": "Length of the chapter text.",
+          "minimum": 0
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "chapter": {
+      "description": "Response of the chapter route.",
+      "type": "object",
+      "required": [
+        "original"
+      ],
+      "properties": {
+        "original": {
+          "type": "string"
+        },
+        "translated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Text of the matching chapter, or null when there is none."
+        }
+      }
+    },
+    "chapterMapping": {
+      "description": "Contents of a stored to_lang_meta.json file.",
+      "type": "object",
+      "required": [
+        "mapping"
+      ],
+      "properties": {
+        "mapping": {
+          "type": "object",
+          "description": "Chapter number in this edition to chapter number in the other.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

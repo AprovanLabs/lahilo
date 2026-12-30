@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reading session",
+  "description": "One reader's progress and vocabulary for a book and language pair. Listed sessions also carry the document fields.",
+  "type": "object",
+  "required": [
+    "documentId",
+    "fromLang",
+    "toLang"
+  ],
+  "properties": {
+    "documentId": {
+      "type": "string"
+    },
+    "fromLang": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[a-z]{2}$",
+      "examples": [
+        "es-es",
+        "en-us",
+        "fr-fr"
+      ],
+      "description": "Language being read."
+    },
+    "toLang": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[a-z]{2}$",
+      "examples": [
+        "es-es",
+        "en-us",
+        "fr-fr"
+      ],
+      "description": "Translation language."
+    },
+    "characterNum": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Position in characters from the start of the book."
+    },
+    "vocab": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/vocab"
+          },
+          {
+            "$ref": "#/$defs/compactVocab"
+          }
+        ]
+      },
+      "description": "Objects when a single session is read, compact arrays when saved or listed."
+    }
+  },
+  "$defs": {
+    "compactVocab": {
+      "type": "array",
+      "description": "Compact form: token, clean, characterNum, numEncounters.",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "vocab": {
+      "type": "object",
+      "required": [
+        "word",
+        "lang",
+        "characterNum"
+      ],
+      "properties": {
+        "word": {
+          "type": "object",
+          "required": [
+            "token",
+            "clean"
+          ],
+          "properties": {
+            "token": {
+              "type": "string",
+              "description": "The word exactly as printed."
+            },
+            "clean": {
+              "type": "string",
+              "description": "Lowercased, without surrounding punctuation."
+            }
+          }
+        },
+        "lang": {
+          "type": "string"
+        },
+        "characterNum": {
+          "type": "integer",
+          "description": "Position where the word was saved."
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "definition.schema.json"
+          }
+        },
+        "numEncounters": {
+          "type": "integer",
+          "description": "Times the reader has seen the word.",
+          "default": 0
+        }
+      }
+    }
+  }
+}

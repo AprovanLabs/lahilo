@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "default-languages",
+      "text": "With no saved session, Explore starts with Spanish as the original and English as the translation.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "remembers-languages",
+      "text": "With a saved session, Explore starts with the languages of the most recent session.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "distinct-languages",
+      "text": "The same language cannot be chosen as both original and translation.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "page-size",
+      "text": "The library loads at most ten books per page.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "translated-first",
+      "text": "Within a page, books with a translation in the chosen language are listed before books without one.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "no-duplicates",
+      "text": "A book under Continue reading does not also appear in the library list.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "beginner-filter",
+      "text": "For signed-in readers, the Beginner tab shows only books at the lowest difficulty level.",
+      "judged": "browse-library"
+    },
+    {
+      "id": "demo-only",
+      "text": "Visitors see only books from the demo collection.",
+      "judged": "visitor-access"
+    }
+  ]
+}

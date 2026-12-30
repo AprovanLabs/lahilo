@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "page-length",
+      "text": "Each page of original text holds about 425 characters and never splits a word.",
+      "judged": "read-a-book"
+    },
+    {
+      "id": "swipe-direction",
+      "text": "Swiping left moves to the next page and swiping right moves to the previous page.",
+      "judged": "read-a-book"
+    },
+    {
+      "id": "page-bounds",
+      "text": "The reader cannot move before the first page or after the last page.",
+      "judged": "read-a-book"
+    },
+    {
+      "id": "jump-to-page",
+      "text": "Typing a page number and leaving the field opens that page.",
+      "judged": "read-a-book"
+    },
+    {
+      "id": "translation-toggle",
+      "text": "The language switch shows the whole matching translated chapter and returns to the same page.",
+      "judged": "read-a-book"
+    },
+    {
+      "id": "no-translation",
+      "text": "The language switch is disabled when the chapter has no matching translation.",
+      "judged": "read-a-book"
+    },
+    {
+      "id": "resume",
+      "text": "A signed-in reader who turns a page and later reopens the book in the same language pair returns to that page.",
+      "judged": "resume-reading"
+    },
+    {
+      "id": "visitor-progress",
+      "text": "A visitor's progress is gone after reloading.",
+      "judged": "visitor-access"
+    }
+  ]
+}

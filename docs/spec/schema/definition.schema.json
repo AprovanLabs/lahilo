@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Definition",
+  "description": "One dictionary sense. A lookup returns a list of these, or null.",
+  "type": "object",
+  "required": [
+    "lemma",
+    "word",
+    "definition",
+    "partOfSpeech"
+  ],
+  "properties": {
+    "lemma": {
+      "type": "string",
+      "description": "Key the entry is indexed under."
+    },
+    "word": {
+      "type": "string",
+      "description": "Headword as the dictionary gives it, cleaned."
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lemmas of the words in the definition."
+    },
+    "definition": {
+      "type": "string"
+    },
+    "partOfSpeech": {
+      "type": "string",
+      "description": "Abbreviation from the source dictionary, such as prep, f, or v."
+    },
+    "more": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Usage or subject label."
+    },
+    "ie": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Clarifying note."
+    }
+  }
+}
