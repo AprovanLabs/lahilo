@@ -42,6 +42,14 @@ The install guide's swipe directions are reversed. The reading tutorial calls th
 
 The API reports version 1.0.0, the packages say 0.1.x, and the Android project and its build configuration disagree on the version.
 
+## Observed in a local run
+
+The translation view and the tutorials collapse in a desktop browser. The page layout lost its fixed height in August 2024, and both screens depend on it. Restoring the earlier positioning in the browser brought the translation text back.
+
+![The translation view showing no text and the tutorial squeezed into a thin frame](screenshots/collapsed-layout.png)
+
+Many of the chapter mappings stored with the sample books look wrong. The first book of the Spanish Odyssey, for example, has no English match, and the second is paired with an English title page.
+
 ## Likely defects
 
 These are inferred from reading the code and were not confirmed by running the app.
@@ -66,9 +74,15 @@ The manifest points to icon files that are not in the repository, and offline su
 
 The July 2025 iOS screenshots show a different reader, with two controls and an "Aa" icon, than the code in the repository produces.
 
+## About the screenshots and demos
+
+The screenshots show the unmodified client. A stand-in server supplied the sample books and dictionary entries from the repository, along with a made-up reader, reading progress, and organization. For that run, front matter was dropped, lines were joined into paragraphs, and chapters were paired by hand.
+
+The demos simplify the app. The reader demo has labeled controls and a fixed definition card, and its inflected words were matched to dictionary entries by hand.
+
 ## What these pages leave out
 
-These pages were written from the source code. The app and its tests were not run, and the live service and its catalog were not inspected. The native mobile projects, the research notebooks, the book texts, and most images were only skimmed.
+These pages were written from the source code. The client was run locally against a stand-in server to take screenshots. The real server and its tests were not run, and the live service and its catalog were not inspected. The native mobile projects, the research notebooks, the book texts, and most images were only skimmed.
 
 ## Open questions
 

@@ -8,6 +8,16 @@ tags: [lahilo]
 
 The reader shows a book's title and the current page number at the top, the text in the middle, and three controls at the bottom: vocabulary, the chapter list, and the language switch.
 
+![A page in the reader and the chapter list](../screenshots/reader.png)
+
+*Screenshot of the app running locally with sample data.*
+
+## Try it
+
+::Embed{of="projects/lahilo/demos/reader-demo.tsx"}
+
+The interactive demo runs in Workspace. Its source is [reader-demo.tsx](../../demos/reader-demo.tsx).
+
 ## What a person can do
 
 A reader turns pages by swiping or dragging sideways, or with the arrows beside the page. Moving left goes forward and moving right goes back.
@@ -43,6 +53,8 @@ Choosing a chapter closes the list and moves to that chapter.
 For a book from an organization, the organization's banner appears above the list.
 
 ## Translation view
+
+This section describes how the translation view is built to work. In the current code its text area collapses and shows nothing. See [Gaps](../gaps.md).
 
 The translation view shows the whole matching chapter as one scrolling column, with its paragraphs kept and the text dimmed. A "Translation View" label sits above it.
 

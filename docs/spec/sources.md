@@ -277,6 +277,28 @@ Paths are relative to the root of the AprovanLabs/lahilo repository at commit `d
 - `client/src/components/ui/Tabs.tsx`
 - `client/src/layouts/SimpleLayout.tsx`
 
+## Screenshots
+
+Captured from `client/` running locally, with text from `server/lahilo/data/documents/` and definitions from `server/lahilo/resources/es-en-enwiktionary.txt`.
+
+- `spec/screenshots/`
+
+## Demos
+
+[demos.md](../demos.md)
+
+- `client/src/hooks/useDoc.ts`
+- `client/src/hooks/useVocab.ts`
+- `client/src/pages/reader/ReaderPage.tsx`
+- `client/src/pages/explore/ExplorePage.tsx`
+- `client/src/components/Docs.tsx`
+- `server/lahilo/app.py`
+- `server/lahilo/documents/document_reader.py`
+- `server/lahilo/language/dictionary.py`
+- `server/lahilo/language/similarity.py`
+- `server/lahilo/resources/es-en-enwiktionary.txt`
+- `server/lahilo/data/documents/`
+
 ## Gaps
 
 [gaps.md](gaps.md)
@@ -304,6 +326,7 @@ Paths are relative to the root of the AprovanLabs/lahilo repository at commit `d
 - `client/public/manifest.json`
 - `client/screenshots/`
 - `client/src/index.tsx`
+- `client/src/layouts/SimpleLayout.tsx`
 - `client/src/models/language.ts`
 - `client/src/hooks/useDoc.ts`
 - `client/src/hooks/useSession.ts`

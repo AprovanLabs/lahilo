@@ -8,6 +8,18 @@ tags: [lahilo]
 
 The Explore screen is the app's home. The library icon at the top left of every main screen leads back to it.
 
+![The Explore screen for a signed-in reader and for a visitor](../screenshots/explore.png)
+
+*Screenshot of the app running locally with sample data.*
+
+## Try it
+
+This demo applies the catalog rules below to a made-up library.
+
+::Embed{of="projects/lahilo/demos/explore-demo.tsx"}
+
+The interactive demo runs in Workspace. Its source is [explore-demo.tsx](../../demos/explore-demo.tsx).
+
 ## What a person can do
 
 A reader picks an original language and a translation language, or swaps the two with the button between them.

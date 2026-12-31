@@ -16,6 +16,10 @@ Anyone can open the reading tutorial, the privacy policy, and the feedback form 
 
 ## Demo
 
+![The yellow demo banner above the Explore screen](../screenshots/visitor.png)
+
+*Screenshot of the app running locally with sample data.*
+
 Visitors see a yellow banner saying they are viewing the demo and inviting them to sign in or create an account to reach more books and save progress.
 
 Both links in the banner open the same sign-in page.
@@ -35,6 +39,8 @@ Passwords need at least six characters and have no other requirements.
 Signing in and signing out both clear data the app keeps in the browser.
 
 ## Tutorials
+
+This section describes how tutorials are built to work. In the current code the phone frame collapses and hides most of each step. See [Gaps](../gaps.md).
 
 Tutorials are sequences of screenshots inside a phone frame. Readers move with swipes or arrows.
 

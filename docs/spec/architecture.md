@@ -8,6 +8,8 @@ tags: [lahilo]
 
 Lahilo is a single-page client in front of a serverless Python API on AWS, fed by an offline pipeline that prepares books. See the [architecture diagram](architecture.excalidraw).
 
+::Embed{of="projects/lahilo/spec/architecture.excalidraw"}
+
 ## Parts
 
 | Part | Where | Owns |

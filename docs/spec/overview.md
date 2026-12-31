@@ -6,6 +6,10 @@ tags: [lahilo]
 
 # Overview
 
+![Concept art: a purple ship and a green ship rising from an open book](../design/concepts/concept-two-voyages.jpg)
+
+*Concept art. See more [concepts](../design/concepts.md).*
+
 ## The product
 
 Lahilo's tagline is "Learning languages naturally." The app teaches through reading real books in the language being learned.
@@ -15,6 +19,10 @@ The reader sees one short page of the book at a time. Tapping a word shows what 
 The tutorial explains the intended habit: save unfamiliar words, try to recall their meaning the next time they appear, and use context or the familiar-language chapter for help.
 
 Lahilo runs in a web browser and is packaged as an Android and an iOS app from the same code. The layout is a single narrow column sized for a phone.
+
+![The Explore screen, the reader, and a word lookup](screenshots/overview.png)
+
+*Screenshot of the app running locally with sample data.* You can also try the [demos](../demos.md).
 
 ## Who it serves
 

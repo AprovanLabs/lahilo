@@ -6,6 +6,16 @@ tags: [lahilo]
 
 # Vocabulary
 
+![Looking up a word and the list of saved words](../screenshots/vocabulary.png)
+
+*Screenshot of the app running locally with sample data.*
+
+## Try it
+
+::Embed{of="projects/lahilo/demos/reader-demo.tsx"}
+
+The interactive demo runs in Workspace. Its source is [reader-demo.tsx](../../demos/reader-demo.tsx).
+
 ## What a person can do
 
 A reader taps any word on the page to see its definitions in a card below it.

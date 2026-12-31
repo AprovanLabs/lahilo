@@ -8,6 +8,10 @@ tags: [lahilo]
 
 An organization is a group of readers with its own shelf of books.
 
+![An organization page with a banner and two books](../screenshots/organization.png)
+
+*Screenshot of the app running locally with a made-up organization.*
+
 ## What a person can do
 
 A member opens an organization from its banner on the [Explore screen](explore.md).

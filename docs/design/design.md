@@ -15,6 +15,8 @@ Lahilo looks like a page of a book on a phone: a single narrow white column, dar
 
 These values come from the client's stylesheet, Tailwind configuration, and components. The repository has no written design guidance, so the purposes given here are inferred from use.
 
+Exploratory illustrations and mockups are collected in [Concepts](concepts.md), including `@concepts/concept-two-voyages.jpg` and `@concepts/concept-side-by-side.png`.
+
 ## Colors
 
 ```yaml

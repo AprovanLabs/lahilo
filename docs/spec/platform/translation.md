@@ -46,6 +46,12 @@ An alternative mode compares embeddings from the multilingual Universal Sentence
 
 It starts from each chapter's best match and favors long runs of consecutive matches. Each chapter is used at most once, and pairs may not cross. When a chapter's best match conflicts, the next best valid one is taken. Chapters with no valid partner stay unmapped.
 
+This demo runs a port of that function on invented scores.
+
+::Embed{of="projects/lahilo/demos/alignment-demo.tsx"}
+
+The interactive demo runs in Workspace. Its source is [alignment-demo.tsx](../../demos/alignment-demo.tsx).
+
 ## Unused translation code
 
 `server/lahilo/translation/` holds an experimental two-way word translator and a wrapper around the `translate` package. The API uses neither.
