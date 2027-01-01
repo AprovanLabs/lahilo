@@ -1,0 +1,16 @@
+www
+out
+build
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+*.ipa
+*.aab
+*.apk
+*.xcarchive
+keystore.properties
+*service-account*.json
+play-*.json

@@ -1,0 +1,33 @@
+{
+  "name": "lahilo-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "scripts/build.sh sync",
+    "web": "scripts/build.sh web",
+    "ios": "scripts/build.sh ios-sim",
+    "ios:archive": "scripts/build.sh ios-archive",
+    "ios:upload": "scripts/build.sh ios-upload",
+    "android": "scripts/build.sh android-debug",
+    "android:release": "scripts/build.sh android-release",
+    "android:signed": "scripts/fetch-signed.sh",
+    "test": "node --test tests/*.test.mjs",
+    "tour": "node scripts/tour.mjs",
+    "icons": "node scripts/icons.mjs",
+    "artwork": "node scripts/artwork.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9",
+    "@capacitor/app": "^9",
+    "@capacitor/core": "^9",
+    "@capacitor/ios": "^9"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9"
+  }
+}
