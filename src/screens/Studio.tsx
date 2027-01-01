@@ -795,6 +795,7 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
             The provider may log or keep what it receives. Leave out anything private, such as students’ names or
             personal details.
           </p>
+          <p>By sending, you confirm that you have the right to share this text with an AI provider.</p>
           {excerpt.partial && (
             <p className="muted">
               This text is long, so only the beginning will be sent: {excerpt.count} of {excerpt.total} passages.
@@ -808,7 +809,7 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
               Keep on this device
             </button>
             <button type="button" className="btn primary" onClick={send}>
-              Send once
+              Confirm and send once
             </button>
           </div>
         </Modal>

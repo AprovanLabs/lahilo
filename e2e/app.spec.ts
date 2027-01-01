@@ -245,10 +245,10 @@ test('studio import, lesson approval, and assignment pack', async ({ page, brows
   await btn(page, 'Add to library').click();
   await expect(page.locator('.score')).toBeVisible();
   await btn(page, /Run in-depth review/).click();
-  await btn(page, 'Send once').click();
+  await btn(page, 'Confirm and send once').click();
   await expect(page.getByRole('heading', { name: 'In-depth review' })).toBeVisible();
   await btn(page, /Draft with AI/).click();
-  await btn(page, 'Send once').click();
+  await btn(page, 'Confirm and send once').click();
   await expect(page.getByText('Draft, needs approval')).toBeVisible();
   await btn(page, 'Approve lesson').click();
   await expect(page.getByText('Live', { exact: true })).toBeVisible();
@@ -396,6 +396,7 @@ test('AI on imported text asks for confirmation every time', async ({ page }) =>
   await btn(page, /Draft with AI/).click();
   await expect(dialog).toContainText('AI provider');
   await expect(dialog).toContainText('may log');
+  await expect(dialog).toContainText('you have the right to share this text');
   await btn(page, 'Keep on this device').click();
   await expect(dialog).toHaveCount(0);
   await btn(page, /Run in-depth review/).click();
@@ -405,7 +406,7 @@ test('AI on imported text asks for confirmation every time', async ({ page }) =>
 
   for (const n of [1, 2]) {
     await btn(page, /Draft with AI/).click();
-    await btn(page, 'Send once').click();
+    await btn(page, 'Confirm and send once').click();
     await expect(page.getByText('Demo model')).toBeVisible();
     expect(calls).toHaveLength(n);
     expect(calls[n - 1]).toMatchObject({ task: 'lesson', consent: true });
@@ -414,7 +415,7 @@ test('AI on imported text asks for confirmation every time', async ({ page }) =>
 
   await page.route('**/api/ai', (r) => r.fulfill({ status: 429, json: { error: 'AI budget used up.' } }));
   await btn(page, /Run in-depth review/).click();
-  await btn(page, 'Send once').click();
+  await btn(page, 'Confirm and send once').click();
   await expect(page.getByText('AI budget used up.')).toBeVisible();
   await expect(btn(page, /Run in-depth review/)).toBeEnabled();
 });

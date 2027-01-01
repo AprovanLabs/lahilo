@@ -50,7 +50,7 @@ Every feature has a fast path that runs on the device. AI is an optional second 
 
 `LAHILO_AI=fake` answers with a deterministic local model. `LAHILO_AI=live` calls OpenRouter only when an API key, an access code, a daily call limit, and a total budget are all set. By default, requests are rebuilt from built-in library text, so nothing a reader types or imports reaches the provider.
 
-`LAHILO_AI_IMPORTS=on` adds one opt-in exception: Studio can send imported text for an AI review or lesson draft. It uses the same access code and limits, caps each request at 8,000 characters per language, and asks the author to confirm every time. See `.env.example`.
+`LAHILO_AI_IMPORTS=on` adds one opt-in exception: Studio can send imported text for an AI review or lesson draft. It uses the same access code and limits, caps each request at 8,000 characters per language, and asks the author to confirm every time, including that they have the right to send the text. Before enabling it in live mode, get the owner's approval, use a dedicated capped key with credit, and check that key's prompt logging. See `.env.example`.
 
 ## Layout
 
