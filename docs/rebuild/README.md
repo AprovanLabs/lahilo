@@ -18,6 +18,8 @@ These pages describe the code at commit [b2ac9ca](https://github.com/AprovanLabs
 
 ## Reading order
 
+## Reading order
+
 1. [Overview](spec/overview.md)
 2. Features
    - [Getting started and the library](spec/features/library.md)
@@ -32,6 +34,7 @@ These pages describe the code at commit [b2ac9ca](https://github.com/AprovanLabs
    - [Content](spec/platform/content.md)
    - [Data](spec/platform/data.md)
    - [Deployment](spec/platform/deployment.md)
+   - [Mobile apps](spec/platform/mobile.md)
 5. [Decisions](decisions/README.md)
 6. [Design](design/design.md)
 7. [Gaps and deferred work](spec/gaps.md)
