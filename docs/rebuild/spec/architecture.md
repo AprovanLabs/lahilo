@@ -47,8 +47,8 @@ Routes live in the URL hash so any static host works: `#/`, `#/book/:id`, `#/rea
 | Lesson | Ranked key words and matching questions | Written comprehension questions |
 | Plan | Rules over progress | Coaching summary |
 
-The deep path runs only when asked. Each result is labeled with its origin: "On this device", "Demo model", or "AI".
+The deep path runs only when asked. It covers built-in books, and an operator can also allow it for audits and lessons on imported text, with confirmation each time. Each result is labeled with its origin: "On this device", "Demo model", or "AI".
 
 ## Tests
 
-Unit tests in `tests/` cover the core, the gate, and an audit of every book in every direction. Browser tests in `e2e/` run 17 scenarios at desktop and phone sizes against the production build with the stand-in model.
+Unit tests in `tests/` cover the core, the gate, and an audit of every book in every direction. Browser tests in `e2e/` run 20 scenarios at desktop and phone sizes against the production build with the stand-in model.

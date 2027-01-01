@@ -11,7 +11,8 @@ id: bebb3c0218
 ## Known limitations
 
 - Data lives in one browser. Clearing site data loses it unless a backup exists, and browser storage holds only a few megabytes of imports.
-- The live AI path has been tested only with stubs, and live AI cannot work on imported text.
+- The live AI path has been tested only with stubs.
+- AI for imported text is off unless the operator enables it, covers only audits and lesson drafts, and reads at most the first 8,000 characters per language.
 - On-device translation needs a browser with the Translator API. Voice quality varies by device.
 - Most Spanish–French dictionary entries are derived through English.
 - Level estimates and placement are rough heuristics calibrated on a small library.

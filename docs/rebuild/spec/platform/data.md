@@ -10,7 +10,7 @@ id: 3e41efce3a
 
 ## Reader data
 
-All reader data is one JSON document in the browser's `localStorage` under `lahilo.v1`. There are no accounts and no analytics.
+All reader data is one JSON document in the browser's `localStorage` under `lahilo.v1`. There are no accounts and no analytics. Imported text leaves the device only through export or through the opt-in, confirmed [AI path](ai.md#imported-text).
 
 | Field | Contents |
 | --- | --- |
@@ -38,4 +38,4 @@ Access goes through one `Storage` interface with `load`, `save`, and `clear` in 
 
 ## Server data
 
-Only live AI mode writes to disk. The SQLite file at `LAHILO_DB` has a `cache` table of answers and a `usage` table of day, model, task, and cost. Client addresses for rate limiting stay in memory.
+Only live AI mode writes to disk. The SQLite file at `LAHILO_DB` has a `cache` table of answers and a `usage` table of day, model, task, and cost. Answers about imported text are not cached. Client addresses for rate limiting stay in memory.

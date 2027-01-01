@@ -8,7 +8,7 @@ id: 891cf1a901
 
 # Studio
 
-Studio is where a reader or teacher prepares material. Everything runs in the browser.
+Studio is where a reader or teacher prepares material. Everything runs in the browser by default.
 
 ## Import
 
@@ -38,6 +38,10 @@ Drafts stay drafts until the author approves them. An approved lesson for a buil
 
 An imported text and its lesson export as a `.lahilo.json` reading pack, optionally with a sender, due date, and instructions. Opening the pack in another browser adds the book, and assigned books lead that reader's recommendations. Results are not sent back to the teacher.
 
-Live AI covers built-in books only, so imported text uses the local tools. See [AI assistance](../platform/ai.md).
+## AI for imported text
+
+Imported texts get an on-device quality check and lesson as soon as they are added. When the server operator has turned on AI for imports, **Run in-depth review** and **Draft with AI** also appear.
+
+Each use opens a confirmation saying the text will go to an AI provider and may be logged. **Send once** applies to that request only. For long texts, the confirmation says how many passages will be sent. If the request fails, the on-device results are unaffected. See [AI assistance](../platform/ai.md#imported-text).
 
 Source: `src/screens/Studio.tsx`, `src/core/analyze.ts`, `src/core/align.ts`.
