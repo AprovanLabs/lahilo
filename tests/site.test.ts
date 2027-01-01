@@ -29,9 +29,17 @@ describe('public site', () => {
     }
   });
 
+  it('keeps the privacy contact in one place', () => {
+    const page = fs.readFileSync('public/privacy.html', 'utf8');
+    expect(page.match(/mailto:/g)).toHaveLength(1);
+    expect(page).toContain('id="delete-account"');
+    expect(page).toContain('id="contact"');
+    expect(page).not.toMatch(/<script|(?:src|srcset)="https?:/);
+  });
+
   it('lists real pages in the sitemap', () => {
     expect(fs.readFileSync('public/robots.txt', 'utf8')).toContain(`${SITE}/sitemap.xml`);
     for (const [, loc] of fs.readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g))
-      if (loc !== `${SITE}/`) expect(exists(`${loc}index.html`), loc).toBe(true);
+      if (loc !== `${SITE}/`) expect(exists(`${loc}.html`), loc).toBe(true);
   });
 });

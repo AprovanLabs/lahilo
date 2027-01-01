@@ -2,7 +2,7 @@ import '@fontsource-variable/figtree';
 import '@fontsource-variable/literata';
 import './styles.css';
 import { BarChart3, BookOpen, Layers, PenLine, RotateCw, Settings } from 'lucide-react';
-import { Component, lazy, type ReactNode, Suspense, useEffect } from 'react';
+import { Component, type ComponentType, lazy, type ReactNode, Suspense, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadLexicon } from './app/data';
 import { store, Toasts, useRoute, useStore } from './app/store';
@@ -14,13 +14,31 @@ import { LibraryScreen } from './screens/Library';
 import { ReaderScreen } from './screens/Reader';
 import { Welcome } from './screens/Welcome';
 
-const CheckScreen = lazy(() => import('./screens/Check').then((m) => ({ default: m.CheckScreen })));
-const ReviewScreen = lazy(() => import('./screens/Review').then((m) => ({ default: m.ReviewScreen })));
-const WordsScreen = lazy(() => import('./screens/Words').then((m) => ({ default: m.WordsScreen })));
-const ProgressPage = lazy(() => import('./screens/ProgressPage').then((m) => ({ default: m.ProgressPage })));
-const StudioScreen = lazy(() => import('./screens/Studio').then((m) => ({ default: m.StudioScreen })));
-const PrivacyScreen = lazy(() => import('./screens/Privacy').then((m) => ({ default: m.PrivacyScreen })));
-const SettingsScreen = lazy(() => import('./screens/Settings').then((m) => ({ default: m.SettingsScreen })));
+const RELOADED = 'lahilo.reloaded';
+
+/** After a release, an open tab may ask for a chunk that no longer exists. Reload once to pick up the new build. */
+function screen<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) {
+  return lazy(() =>
+    load().catch((e) => {
+      try {
+        if (navigator.onLine && Date.now() - Number(sessionStorage.getItem(RELOADED) ?? 0) > 60_000) {
+          sessionStorage.setItem(RELOADED, String(Date.now()));
+          location.reload();
+          return new Promise<never>(() => {});
+        }
+      } catch {}
+      throw e;
+    }),
+  );
+}
+
+const CheckScreen = screen(() => import('./screens/Check').then((m) => ({ default: m.CheckScreen })));
+const ReviewScreen = screen(() => import('./screens/Review').then((m) => ({ default: m.ReviewScreen })));
+const WordsScreen = screen(() => import('./screens/Words').then((m) => ({ default: m.WordsScreen })));
+const ProgressPage = screen(() => import('./screens/ProgressPage').then((m) => ({ default: m.ProgressPage })));
+const StudioScreen = screen(() => import('./screens/Studio').then((m) => ({ default: m.StudioScreen })));
+const PrivacyScreen = screen(() => import('./screens/Privacy').then((m) => ({ default: m.PrivacyScreen })));
+const SettingsScreen = screen(() => import('./screens/Settings').then((m) => ({ default: m.SettingsScreen })));
 
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };

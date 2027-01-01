@@ -96,13 +96,6 @@ for (const [dir, kind] of [
 const rankOf = (b) => (ORDER.includes(b.meta.id) ? ORDER.indexOf(b.meta.id) : ORDER.length);
 books.sort((a, b) => rankOf(a) - rankOf(b));
 
-// App store listings for the earlier app may still point at this address.
-fs.mkdirSync(path.join(root, 'public/account/privacy-policy'), { recursive: true });
-fs.copyFileSync(
-  path.join(root, 'public/privacy/index.html'),
-  path.join(root, 'public/account/privacy-policy/index.html'),
-);
-
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(books.map((b) => b.meta)));

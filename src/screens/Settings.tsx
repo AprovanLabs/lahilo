@@ -1,6 +1,6 @@
 import { Download, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { getCode, setCode, useAi } from '../app/data';
+import { getCode, STATIC_HOST, setCode, useAi } from '../app/data';
 import { canSpeak, canTranslate, download, speak } from '../app/device';
 import { actions, store, useStore, useToast } from '../app/store';
 import { Field, Modal, Segmented, Toggle } from '../app/ui';
@@ -177,8 +177,8 @@ export function SettingsScreen() {
         <h2>AI assistance</h2>
         {ai.status.mode === 'off' && (
           <p className="muted">
-            AI assistance is off on this server. Lookups, explanations, quizzes, and lesson drafts all run on your
-            device.
+            {STATIC_HOST ? 'AI assistance isn’t available right now.' : 'AI assistance is off on this server.'} Lookups,
+            explanations, quizzes, and lesson drafts all run on your device.
           </p>
         )}
         {ai.status.mode === 'fake' && (
@@ -267,12 +267,13 @@ export function SettingsScreen() {
         <h2>Credits</h2>
         <p>
           Dictionary data comes from <a href="https://en.wiktionary.org">Wiktionary</a> via Matthias Buchmeier’s
-          extracts, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> and GFDL. Word
-          frequencies from <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (
+          extracts, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> and the{' '}
+          <a href="https://www.gnu.org/licenses/fdl-1.3.html">GFDL</a>. Word frequencies from{' '}
+          <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Word forms from{' '}
           <a href="https://github.com/michmech/lemmatization-lists">Lemmatization Lists</a> (
           <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). The compiled dictionaries are shared under
-          the same terms.
+          the same terms. See the <a href="/lexicon/ATTRIBUTION.md">full attribution</a>.
         </p>
         <p>
           Classic texts are in the public domain, mostly from Project Gutenberg. Graded stories were written for Lahilo.

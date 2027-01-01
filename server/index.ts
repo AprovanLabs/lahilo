@@ -29,7 +29,7 @@ if (dev) {
   const { createServer } = await import('vite');
   const vite = await createServer({ server: { middlewareMode: true, hmr: { server } }, appType: 'spa' });
   fallback = (req, res) => {
-    // Vite doesn't resolve directory indexes such as /privacy in public/.
+    // Vite doesn't resolve extensionless paths such as /privacy in public/.
     const [url, query] = (req.url ?? '/').split('?');
     const hit = url.length > 1 && !path.extname(url) ? findFile(root, url) : undefined;
     if (hit?.file.startsWith(root + path.sep))

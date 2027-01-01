@@ -2,7 +2,7 @@
 
 Learn Spanish, French, or English by reading. Tap any word for its meaning, keep the translation one tap away, and remember new words in the sentences where you met them.
 
-[lahilo.aprovan.com](https://lahilo.aprovan.com/) · [Privacy policy](https://lahilo.aprovan.com/privacy/)
+[lahilo.aprovan.com](https://lahilo.aprovan.com/) · [Privacy policy](https://lahilo.aprovan.com/privacy)
 
 - **Reader** with instant word lookup, side-by-side or line-by-line translation, pages that fit the screen, and read-aloud.
 - **Recall while you read.** Quick checks on page turns, a recall prompt before revealing saved words, and a short quiz after each chapter.
@@ -46,7 +46,12 @@ docker build -t lahilo .
 docker run -p 8080:8080 -v lahilo-data:/data lahilo
 ```
 
-Link previews and the canonical URL in `index.html`, `public/robots.txt`, and `public/sitemap.xml` point at `https://lahilo.aprovan.com`. The privacy policy is `public/privacy/index.html`, served at `/privacy/` and shown inside the app. The build also copies it to the earlier app's address, `/account/privacy-policy`.
+Link previews and the canonical URL in `index.html`, `public/robots.txt`, and `public/sitemap.xml` point at `https://lahilo.aprovan.com`. For a static deployment:
+
+- Build with `VITE_LAHILO_STATIC=1` to skip the AI status request.
+- `dist/version.json` records the commit from `LAHILO_COMMIT`, or from `git rev-parse HEAD` when that is unset.
+- The privacy policy is `public/privacy.html`, shown inside the app too. The contact address appears once, in its Contact section. Have the host serve it at `/privacy`, and at the earlier app's `/account/privacy-policy` and `/account/request-android-account-deletion`.
+- `e2e/static.spec.ts` checks the build on a host with no API and the expected Content Security Policy.
 
 ## AI assistance
 

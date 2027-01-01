@@ -102,16 +102,14 @@ export function apiHandler(gate: Gate, trustProxy = false) {
   };
 }
 
-/** The file for a path, using index.html for directories. Undefined when there is none. */
+/** The file for a path, also trying `<path>.html`. Undefined when there is none. */
 export function findFile(base: string, rel: string) {
-  let file = path.join(base, rel);
   try {
-    let stat = fs.statSync(file, { throwIfNoEntry: false });
-    if (stat?.isDirectory()) {
-      file = path.join(file, 'index.html');
-      stat = fs.statSync(file, { throwIfNoEntry: false });
+    for (const file of [path.join(base, rel), `${path.join(base, rel).replace(/[\\/]+$/, '')}.html`]) {
+      const stat = fs.statSync(file, { throwIfNoEntry: false });
+      if (stat?.isFile()) return { file, stat };
     }
-    return stat?.isFile() ? { file, stat } : undefined;
+    return undefined;
   } catch {
     // Invalid paths, such as ones with a null byte or an overlong name.
     return undefined;

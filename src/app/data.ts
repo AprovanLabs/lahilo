@@ -142,8 +142,11 @@ export function useLexicon(from: Lang, to: Lang, book?: BookMeta) {
 // ---------- AI ----------
 
 const OFF: AiStatus = { mode: 'off', needsCode: false, remaining: 0, imports: false };
+/** Set at build time for hosts with no API, so the app never asks for AI status. */
+export const STATIC_HOST = import.meta.env.VITE_LAHILO_STATIC === '1';
 let statusP: Promise<AiStatus> | undefined;
 function aiStatus(refresh = false) {
+  if (STATIC_HOST) return Promise.resolve(OFF);
   if (!statusP || refresh)
     statusP = fetch('/api/ai/status')
       .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : OFF))

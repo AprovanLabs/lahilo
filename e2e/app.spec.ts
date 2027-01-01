@@ -470,11 +470,30 @@ test('privacy policy is reachable before and after onboarding', async ({ page })
   await page.getByRole('link', { name: 'Read the privacy policy' }).click();
   await expect(page.getByRole('heading', { name: 'Contact' })).toBeVisible();
 
-  for (const p of ['/privacy', '/account/privacy-policy']) {
-    await page.goto(p);
-    await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
-    await noOverflow(page);
-  }
-  await page.goto('/account/request-android-account-deletion');
-  await expect(page.getByRole('heading', { name: 'Delete your Lahilo data' })).toBeVisible();
+  await page.getByRole('link', { name: 'email us' }).click();
+  await expect(page.getByRole('heading', { name: 'Contact' })).toBeInViewport();
+  expect(new URL(page.url()).hash).toBe('#/privacy');
+
+  await page.goto('/privacy');
+  await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
+  await noOverflow(page);
+});
+
+test('a screen that fails to load after a release reloads the app once', async ({ page }) => {
+  let loads = 0;
+  page.on('load', () => loads++);
+  let fail = true;
+  await page.route('**/assets/Settings-*.js', (r) => {
+    if (!fail) return r.continue();
+    fail = false;
+    return r.fulfill({ status: 404, body: '' });
+  });
+  await open(page, '/settings');
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  expect(loads).toBe(2);
+
+  await page.route('**/assets/Review-*.js', (r) => r.fulfill({ status: 404, body: '' }));
+  await page.goto('/#/review');
+  await expect(page.getByText('Something went wrong')).toBeVisible();
+  expect(loads).toBe(2);
 });

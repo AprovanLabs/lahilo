@@ -296,8 +296,8 @@ describe('http', () => {
     expect((await fetch(`${url}/..%2fpackage.json`)).status).toBe(403);
     expect((await fetch(`${url}/missing.json`)).status).toBe(404);
   });
-  it('serves directory pages and survives invalid paths', async () => {
-    for (const p of ['/privacy', '/privacy/', '/account/privacy-policy']) {
+  it('serves the privacy page and survives invalid paths', async () => {
+    for (const p of ['/privacy', '/privacy/', '/privacy.html']) {
       const r = await fetch(url + p);
       expect(r.headers.get('content-type')).toContain('text/html');
       expect(await r.text()).toContain('<h1>Privacy policy</h1>');

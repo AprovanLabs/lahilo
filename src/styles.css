@@ -2001,6 +2001,7 @@ blockquote p:first-child {
 }
 .prose > h2 {
   margin-top: 32px;
+  scroll-margin-top: 88px;
 }
 .prose ul {
   padding-left: 22px;
