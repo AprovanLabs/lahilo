@@ -20,6 +20,8 @@ const MIME: Record<string, string> = {
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -93,12 +95,27 @@ export function apiHandler(gate: Gate, trustProxy = false) {
       }
       send(res, 404, { error: 'Not found' });
     } catch (e) {
-      if (e instanceof GateError) return send(res, e.status, { error: e.message });
-      if (e instanceof Invalid) return send(res, e.status, { error: e.message });
+      if (e instanceof GateError || e instanceof Invalid) return send(res, e.status, { error: e.message });
       console.error(e);
       send(res, 500, { error: 'Server error' });
     }
   };
+}
+
+/** The file for a path, using index.html for directories. Undefined when there is none. */
+export function findFile(base: string, rel: string) {
+  let file = path.join(base, rel);
+  try {
+    let stat = fs.statSync(file, { throwIfNoEntry: false });
+    if (stat?.isDirectory()) {
+      file = path.join(file, 'index.html');
+      stat = fs.statSync(file, { throwIfNoEntry: false });
+    }
+    return stat?.isFile() ? { file, stat } : undefined;
+  } catch {
+    // Invalid paths, such as ones with a null byte or an overlong name.
+    return undefined;
+  }
 }
 
 export function staticHandler(root: string) {
@@ -112,14 +129,15 @@ export function staticHandler(root: string) {
     } catch {
       return send(res, 400, { error: 'Bad path' });
     }
-    let file = path.join(base, rel);
-    if (file !== base && !file.startsWith(base + path.sep)) return send(res, 403, { error: 'Forbidden' });
-    let stat = fs.statSync(file, { throwIfNoEntry: false });
-    if (!stat?.isFile()) {
+    const target = path.join(base, rel);
+    if (target !== base && !target.startsWith(base + path.sep)) return send(res, 403, { error: 'Forbidden' });
+    let found = findFile(base, rel);
+    if (!found) {
       if (path.extname(rel)) return send(res, 404, { error: 'Not found' });
-      file = path.join(base, 'index.html');
-      stat = fs.statSync(file);
+      found = findFile(base, 'index.html');
+      if (!found) return send(res, 404, { error: 'Not found' });
     }
+    const { file, stat } = found;
     const ext = path.extname(file);
     const etag = `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
     const headers: Record<string, string> = {
@@ -139,7 +157,7 @@ export function staticHandler(root: string) {
     }
     let body: Buffer;
     if (
-      ['.html', '.js', '.css', '.json', '.svg'].includes(ext) &&
+      ['.html', '.js', '.css', '.json', '.svg', '.txt', '.md', '.xml', '.webmanifest'].includes(ext) &&
       /\bgzip\b/.test(String(req.headers['accept-encoding']))
     ) {
       const k = file + etag;

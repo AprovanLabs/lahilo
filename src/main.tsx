@@ -19,6 +19,7 @@ const ReviewScreen = lazy(() => import('./screens/Review').then((m) => ({ defaul
 const WordsScreen = lazy(() => import('./screens/Words').then((m) => ({ default: m.WordsScreen })));
 const ProgressPage = lazy(() => import('./screens/ProgressPage').then((m) => ({ default: m.ProgressPage })));
 const StudioScreen = lazy(() => import('./screens/Studio').then((m) => ({ default: m.StudioScreen })));
+const PrivacyScreen = lazy(() => import('./screens/Privacy').then((m) => ({ default: m.PrivacyScreen })));
 const SettingsScreen = lazy(() => import('./screens/Settings').then((m) => ({ default: m.SettingsScreen })));
 
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -43,6 +44,16 @@ const NAV = [
   ['studio', '#/studio', 'Studio', PenLine],
 ] as const;
 
+const TITLES: Record<string, string> = {
+  ...Object.fromEntries(NAV.map(([k, , label]) => [k, label])),
+  home: 'Learn languages by reading',
+  book: 'Book',
+  read: 'Reading',
+  check: 'Chapter check',
+  settings: 'Settings',
+  privacy: 'Privacy policy',
+};
+
 function App() {
   const state = useStore();
   const route = useRoute();
@@ -54,13 +65,26 @@ function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [route.path]);
+  const page = onboarded || route.name === 'privacy' ? route.name : 'home';
+  useEffect(() => {
+    document.title = `lahilo · ${Object.hasOwn(TITLES, page) ? TITLES[page] : 'Page not found'}`;
+  }, [page]);
   useEffect(() => {
     if (!onboarded) return;
     const t = setTimeout(() => loadLexicon(learn, know).catch(() => {}), 1500);
     return () => clearTimeout(t);
   }, [onboarded, learn, know]);
 
-  if (!onboarded) return <Welcome />;
+  if (!onboarded)
+    return route.name === 'privacy' ? (
+      <Boundary key={route.path}>
+        <Suspense fallback={<Loading />}>
+          <PrivacyScreen />
+        </Suspense>
+      </Boundary>
+    ) : (
+      <Welcome />
+    );
   const due = myWords(state).filter((w) => isDue(w)).length;
   const { name, id, sub } = route;
   const screen =
@@ -82,6 +106,8 @@ function App() {
       <StudioScreen id={id} />
     ) : name === 'settings' ? (
       <SettingsScreen />
+    ) : name === 'privacy' ? (
+      <PrivacyScreen />
     ) : (
       <ErrorState title="Page not found" />
     );
@@ -92,7 +118,7 @@ function App() {
       <Suspense fallback={<Loading />}>{screen}</Suspense>
     </Boundary>
   );
-  if (name === 'read') return body;
+  if (name === 'read' && id) return body;
   const current = name === 'book' || name === 'check' ? 'home' : name;
   return (
     <div className="shell">

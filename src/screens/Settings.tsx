@@ -225,7 +225,10 @@ export function SettingsScreen() {
 
       <section className="panel stack">
         <h2>Your data</h2>
-        <p className="muted">Everything is stored in this browser. Export a backup to move to another device.</p>
+        <p className="muted">
+          Everything is stored in this browser. Export a backup to move to another device.{' '}
+          <a href="#/privacy">Read the privacy policy</a>
+        </p>
         <div className="row wrap">
           <button
             type="button"
@@ -265,8 +268,11 @@ export function SettingsScreen() {
         <p>
           Dictionary data comes from <a href="https://en.wiktionary.org">Wiktionary</a> via Matthias Buchmeier’s
           extracts, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> and GFDL. Word
-          frequencies from <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (CC BY-SA 4.0).
-          Word forms from <a href="https://github.com/michmech/lemmatization-lists">Lemmatization Lists</a> (ODbL).
+          frequencies from <a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> (
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Word forms from{' '}
+          <a href="https://github.com/michmech/lemmatization-lists">Lemmatization Lists</a> (
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>). The compiled dictionaries are shared under
+          the same terms.
         </p>
         <p>
           Classic texts are in the public domain, mostly from Project Gutenberg. Graded stories were written for Lahilo.
@@ -284,6 +290,7 @@ export function SettingsScreen() {
               type="button"
               className="btn danger solid"
               onClick={() => {
+                setCode('');
                 location.hash = '';
                 store.set(() => emptyState());
               }}

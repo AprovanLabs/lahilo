@@ -10,15 +10,15 @@ import { type Progress, progressKey } from '../core/state';
 import { fold } from '../core/text';
 import { type BookMeta, LANG_NAMES, type Lang, LEVELS, type Level } from '../core/types';
 
-export const bookHref = (b: BookMeta, to = 'book') => `#/${to}/${encodeURIComponent(b.id)}`;
+const bookHref = (b: BookMeta, to = 'book') => `#/${to}/${encodeURIComponent(b.id)}`;
 
-export function fraction(b: BookMeta, p?: Progress) {
+function fraction(b: BookMeta, p?: Progress) {
   if (!p) return 0;
   if (p.finished) return 1;
   return Math.min(0.95, (p.chapter + Math.min(0.9, 0.1 + p.passage / 30)) / Math.max(1, b.chapterCount));
 }
 
-export function BookCard({
+function BookCard({
   book,
   lang,
   know,
@@ -238,6 +238,11 @@ export function LibraryScreen() {
             ),
         )}
       </section>
+      <footer className="source muted">
+        <p>
+          <a href="#/privacy">Privacy policy</a>
+        </p>
+      </footer>
     </main>
   );
 }

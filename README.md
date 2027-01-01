@@ -2,6 +2,8 @@
 
 Learn Spanish, French, or English by reading. Tap any word for its meaning, keep the translation one tap away, and remember new words in the sentences where you met them.
 
+[lahilo.aprovan.com](https://lahilo.aprovan.com/) · [Privacy policy](https://lahilo.aprovan.com/privacy/)
+
 - **Reader** with instant word lookup, side-by-side or line-by-line translation, pages that fit the screen, and read-aloud.
 - **Recall while you read.** Quick checks on page turns, a recall prompt before revealing saved words, and a short quiz after each chapter.
 - **Spaced review** that moves from recognizing a word to filling a gap to typing it.
@@ -36,13 +38,15 @@ Set `PW_CHANNEL=chrome` to run browser tests with an installed Chrome.
 
 `pnpm build` writes a static site to `dist/` and a single-file server to `dist-server/`.
 
-- **Static:** serve `dist/` from any static host. Everything except optional AI assistance works.
+- **Static:** serve `dist/` from the root of any static host. Everything except optional AI assistance works.
 - **Server:** run `pnpm start`, or build the container:
 
 ```sh
 docker build -t lahilo .
-docker run -p 8080:8080 lahilo
+docker run -p 8080:8080 -v lahilo-data:/data lahilo
 ```
+
+Link previews and the canonical URL in `index.html`, `public/robots.txt`, and `public/sitemap.xml` point at `https://lahilo.aprovan.com`. The privacy policy is `public/privacy/index.html`, served at `/privacy/` and shown inside the app. The build also copies it to the earlier app's address, `/account/privacy-policy`.
 
 ## AI assistance
 
@@ -61,9 +65,10 @@ Every feature has a fast path that runs on the device. AI is an optional second 
 | `server`                 | Static hosting and the AI gate                                         |
 | `content`                | Books, lessons, and curated glossary                                   |
 | `data/lexicon`           | Compiled dictionaries                                                  |
+| `public`                 | Images, icons, and the privacy policy                                  |
 | `scripts`                | Content and dictionary builders                                        |
 | `tests`, `e2e`           | Unit and browser tests                                                 |
-| `docs`                   | Product documentation                                                  |
+| `docs`                   | Product documentation; see `docs/rebuild` for this version             |
 
 To add a book, drop a text file in `content/stories` or `content/classics` using the format described in `scripts/build-content.mjs`, add its lesson to `content/lessons.json`, and run `pnpm test`.
 

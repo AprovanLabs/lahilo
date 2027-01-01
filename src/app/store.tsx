@@ -33,7 +33,7 @@ function pickStorage(): Storage {
   }
 }
 
-export class Store {
+class Store {
   state: State;
   error?: string;
   private subs = new Set<() => void>();
@@ -70,7 +70,7 @@ window.addEventListener('storage', (e) => {
 
 export const useStore = () => useSyncExternalStore(store.subscribe, store.get);
 
-export type NewWord = { lang: Lang; to: Lang; lemma: string; gloss: string; pos: Pos; context?: Context };
+type NewWord = { lang: Lang; to: Lang; lemma: string; gloss: string; pos: Pos; context?: Context };
 
 export const actions = {
   settings: (patch: Partial<Settings>) => store.set((s) => ({ ...s, settings: { ...s.settings, ...patch } })),

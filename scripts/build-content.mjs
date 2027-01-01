@@ -92,7 +92,16 @@ for (const [dir, kind] of [
     if (f.endsWith('.txt')) books.push(parse(path.join(root, 'content', dir, f), kind));
   }
 }
-books.sort((a, b) => ORDER.indexOf(a.meta.id) - ORDER.indexOf(b.meta.id));
+// Books missing from ORDER go last.
+const rankOf = (b) => (ORDER.includes(b.meta.id) ? ORDER.indexOf(b.meta.id) : ORDER.length);
+books.sort((a, b) => rankOf(a) - rankOf(b));
+
+// App store listings for the earlier app may still point at this address.
+fs.mkdirSync(path.join(root, 'public/account/privacy-policy'), { recursive: true });
+fs.copyFileSync(
+  path.join(root, 'public/privacy/index.html'),
+  path.join(root, 'public/account/privacy-policy/index.html'),
+);
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -101,6 +110,7 @@ for (const b of books) fs.writeFileSync(path.join(out, `${b.meta.id}.json`), JSO
 
 // A small per-book lexicon shard so the first tap works before the full pack arrives.
 const lexDir = path.join(root, 'data/lexicon');
+fs.rmSync(path.join(root, 'public/lexicon'), { recursive: true, force: true });
 fs.mkdirSync(path.join(root, 'public/lexicon'), { recursive: true });
 fs.cpSync(lexDir, path.join(root, 'public/lexicon'), { recursive: true });
 const read = (n) => JSON.parse(fs.readFileSync(path.join(lexDir, `${n}.json`), 'utf8'));

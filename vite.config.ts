@@ -3,6 +3,6 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
-  build: isSsrBuild ? { copyPublicDir: false } : { chunkSizeWarningLimit: 800 },
+  build: isSsrBuild ? { copyPublicDir: false } : {},
   test: { include: ['tests/**/*.test.ts'] },
 }));

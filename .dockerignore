@@ -5,5 +5,7 @@ docs
 var
 .git
 .env
+.env.*
+.github
 test-results
 playwright-report

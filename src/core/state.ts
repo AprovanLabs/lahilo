@@ -201,7 +201,19 @@ export function parseState(v: unknown): State {
   if (!isLang(s.settings.know) || s.settings.know === s.settings.learn)
     s.settings.know = s.settings.learn === 'en' ? 'es' : 'en';
   if (!isLevel(s.settings.level)) s.settings.level = 'A2';
-  s.settings.fontSize = Math.min(30, Math.max(15, s.settings.fontSize));
+  const oneOf = <K extends 'view' | 'flow' | 'nudges' | 'theme'>(k: K, allowed: Settings[K][]) => {
+    if (!allowed.includes(s.settings[k])) s.settings[k] = defaultSettings[k];
+  };
+  oneOf('view', ['original', 'parallel', 'interlinear']);
+  oneOf('flow', ['pages', 'scroll']);
+  oneOf('nudges', ['off', 'gentle', 'active']);
+  oneOf('theme', ['light', 'dark']);
+  const clamp = (k: 'fontSize' | 'speechRate' | 'dailyGoal', lo: number, hi: number) => {
+    s.settings[k] = Math.min(hi, Math.max(lo, num(s.settings[k], defaultSettings[k])));
+  };
+  clamp('fontSize', 15, 30);
+  clamp('speechRate', 0.5, 1.3);
+  clamp('dailyGoal', 1, 240);
   if (isObj(v.words))
     for (const w of Object.values(v.words)) {
       if (!isObj(w) || !isLang(w.lang) || !isLang(w.to) || typeof w.lemma !== 'string' || typeof w.gloss !== 'string')
