@@ -16,6 +16,12 @@ export default defineConfig({
   webServer: {
     command: 'node dist-server/index.js',
     url: `http://127.0.0.1:${port}/api/health`,
-    env: { PORT: String(port), HOST: '127.0.0.1', LAHILO_AI: 'fake', LAHILO_AI_HOURLY_PER_CLIENT: '1000' },
+    env: {
+      PORT: String(port),
+      HOST: '127.0.0.1',
+      LAHILO_AI: 'fake',
+      LAHILO_AI_IMPORTS: 'on',
+      LAHILO_AI_HOURLY_PER_CLIENT: '1000',
+    },
   },
 });

@@ -17,6 +17,7 @@ Requires Node 24 and pnpm 9.
 pnpm install
 pnpm dev                      # http://localhost:5173
 LAHILO_AI=fake pnpm dev       # with the local stand-in model
+LAHILO_AI=fake LAHILO_AI_IMPORTS=on pnpm dev   # also for imported text
 ```
 
 ## Check it
@@ -47,7 +48,9 @@ docker run -p 8080:8080 lahilo
 
 Every feature has a fast path that runs on the device. AI is an optional second step that the reader asks for, and it is off by default.
 
-`LAHILO_AI=fake` answers with a deterministic local model. `LAHILO_AI=live` calls OpenRouter only when an API key, an access code, a daily call limit, and a total budget are all set. Live requests are rebuilt from built-in library text, so nothing a reader types or imports reaches the provider. See `.env.example`.
+`LAHILO_AI=fake` answers with a deterministic local model. `LAHILO_AI=live` calls OpenRouter only when an API key, an access code, a daily call limit, and a total budget are all set. By default, requests are rebuilt from built-in library text, so nothing a reader types or imports reaches the provider.
+
+`LAHILO_AI_IMPORTS=on` adds one opt-in exception: Studio can send imported text for an AI review or lesson draft. It uses the same access code and limits, caps each request at 8,000 characters per language, and asks the author to confirm every time. See `.env.example`.
 
 ## Layout
 

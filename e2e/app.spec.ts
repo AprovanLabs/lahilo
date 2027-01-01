@@ -29,8 +29,9 @@ const market = (extra = {}) =>
     extra,
   );
 
-async function open(page: Page, path = '/', settings = {}, words: { key: string }[] = []) {
+async function open(page: Page, path = '/', settings = {}, words: { key: string }[] = [], imports: unknown[] = []) {
   const state = {
+    imports,
     version: 1,
     settings: { onboarded: true, learn: 'es', know: 'en', level: 'A2', ...settings },
     words: Object.fromEntries(words.map((w) => [w.key, w])),
@@ -244,8 +245,10 @@ test('studio import, lesson approval, and assignment pack', async ({ page, brows
   await btn(page, 'Add to library').click();
   await expect(page.locator('.score')).toBeVisible();
   await btn(page, /Run in-depth review/).click();
+  await btn(page, 'Send once').click();
   await expect(page.getByRole('heading', { name: 'In-depth review' })).toBeVisible();
   await btn(page, /Draft with AI/).click();
+  await btn(page, 'Send once').click();
   await expect(page.getByText('Draft, needs approval')).toBeVisible();
   await btn(page, 'Approve lesson').click();
   await expect(page.getByText('Live', { exact: true })).toBeVisible();
@@ -349,4 +352,101 @@ test('error states and static hosting without a server', async ({ page }) => {
   await page.locator('.peek').first().click();
   await expect(btn(page, 'Break it down')).toBeVisible();
   await expect(btn(page, /Explain in depth/)).toHaveCount(0);
+});
+
+const imported = (n = 2) => ({
+  id: 'u-test',
+  kind: 'import',
+  level: 'A1',
+  langs: ['es', 'en'],
+  title: { es: 'Mi diario' },
+  words: { es: 20 },
+  chapters: [
+    {
+      title: { es: 'Uno' },
+      paragraphs: [
+        Array.from({ length: n }, () => [
+          {
+            es: 'Mi hermana compra queso en el mercado del pueblo.',
+            en: 'My sister buys cheese at the village market.',
+          },
+          { es: 'Después camina hasta la casa de su abuela.', en: 'Then she walks to her grandmother’s house.' },
+        ]).flat(),
+      ],
+    },
+  ],
+});
+
+function aiCalls(page: Page) {
+  const calls: any[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('/api/ai')) calls.push(r.postDataJSON());
+  });
+  return calls;
+}
+
+test('AI on imported text asks for confirmation every time', async ({ page }) => {
+  const calls = aiCalls(page);
+  await open(page, '/studio/u-test', {}, [], [imported()]);
+  await btn(page, 'Quick draft').click();
+  await expect(page.getByText('On this device', { exact: true })).toBeVisible();
+  await btn(page, 'Discard').click();
+
+  const dialog = page.getByRole('dialog');
+  await btn(page, /Draft with AI/).click();
+  await expect(dialog).toContainText('AI provider');
+  await expect(dialog).toContainText('may log');
+  await btn(page, 'Keep on this device').click();
+  await expect(dialog).toHaveCount(0);
+  await btn(page, /Run in-depth review/).click();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  expect(calls).toHaveLength(0);
+
+  for (const n of [1, 2]) {
+    await btn(page, /Draft with AI/).click();
+    await btn(page, 'Send once').click();
+    await expect(page.getByText('Demo model')).toBeVisible();
+    expect(calls).toHaveLength(n);
+    expect(calls[n - 1]).toMatchObject({ task: 'lesson', consent: true });
+    await btn(page, 'Discard').click();
+  }
+
+  await page.route('**/api/ai', (r) => r.fulfill({ status: 429, json: { error: 'AI budget used up.' } }));
+  await btn(page, /Run in-depth review/).click();
+  await btn(page, 'Send once').click();
+  await expect(page.getByText('AI budget used up.')).toBeVisible();
+  await expect(btn(page, /Run in-depth review/)).toBeEnabled();
+});
+
+test('long imports say only part will be sent', async ({ page }) => {
+  await open(page, '/studio/u-test', {}, [], [imported(50)]);
+  await btn(page, /Run in-depth review/).click();
+  await expect(page.getByRole('dialog')).toContainText('80 of 100 passages');
+});
+
+test('imported text stays out of reader AI and is off unless enabled', async ({ page }) => {
+  const calls = aiCalls(page);
+  const context = { text: 'Mi hermana compra queso en el mercado del pueblo.', form: 'queso', bookId: 'u-test' };
+  const w = saved('queso', 'cheese', '', '', { stage: 3, reviewed: old, context });
+  await open(page, '/read/u-test', {}, [w], [imported()]);
+  await page.locator('.peek').first().click();
+  await expect(btn(page, 'Break it down')).toBeVisible();
+  await expect(btn(page, /Explain in depth/)).toHaveCount(0);
+  await page.goto('/#/review');
+  await btn(page, 'Hint').click();
+  await expect(page.locator('.hint')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(calls).toHaveLength(0);
+
+  await page.route('**/api/ai/status', (r) =>
+    r.fulfill({ json: { mode: 'live', needsCode: false, remaining: 5, imports: false } }),
+  );
+  await page.goto('/#/studio/u-test');
+  await page.reload();
+  await expect(page.getByText('AI drafting is off for imported texts.')).toBeVisible();
+  await expect(btn(page, /Draft with AI/)).toHaveCount(0);
+  await expect(btn(page, /Run in-depth review/)).toHaveCount(0);
+  await page.goto('/#/studio/market');
+  await expect(btn(page, /Draft with AI/)).toBeVisible();
 });

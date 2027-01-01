@@ -4,7 +4,7 @@ import { POS_NAMES } from '../core/lexicon';
 import { blank, checkTyped, type Exercise, gradeFor, localHint, type Verdict } from '../core/quiz';
 import type { Grade } from '../core/srs';
 import type { Lang } from '../core/types';
-import { askAi, useAi } from './data';
+import { askAi, isBuiltIn, useAi } from './data';
 import { speak } from './device';
 import { store } from './store';
 import { Speak } from './ui';
@@ -66,6 +66,7 @@ export function ExerciseCard({ ex, lang, to, onDone, onAnswer, compact, nextLabe
     setHint(localHint(ex));
     if (ai.enabled && ctx?.bookId && (ex.kind === 'type' || ex.kind === 'recall')) {
       try {
+        if (!(await isBuiltIn(ctx.bookId))) return;
         const r = await askAi({
           task: 'hint',
           from: lang,

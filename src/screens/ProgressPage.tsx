@@ -43,7 +43,10 @@ export function ProgressPage() {
         input: {
           level,
           stats,
-          books: recommend(books, state)
+          books: recommend(
+            books.filter((b) => b.kind !== 'import'),
+            state,
+          )
             .slice(0, 8)
             .map((r) => ({ id: r.book.id, title: titleOf(r.book.title, learn), level: r.book.level })),
         },

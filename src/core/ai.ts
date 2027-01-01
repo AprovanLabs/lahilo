@@ -1,5 +1,6 @@
 import type { Audit, Explanation, Issue } from './analyze';
-import { isLang, isLevel, LANG_NAMES, type Lang, type Lesson, type Origin } from './types';
+import { flatten } from './book';
+import { type Book, isLang, isLevel, LANG_NAMES, type Lang, type Lesson, type Origin } from './types';
 
 export type AiTasks = {
   explain: { in: { text: string; translation?: string }; out: Explanation };
@@ -20,15 +21,96 @@ export type AiRequest<T extends AiTask = AiTask> = {
   from: Lang;
   to: Lang;
   bookId?: string;
+  /** The author confirmed that this one request may send imported text. */
+  consent?: true;
   input: AiTasks[T]['in'];
 };
 export type AiResponse<T extends AiTask = AiTask> = { origin: Origin; output: AiTasks[T]['out']; cached: boolean };
-export type AiStatus = { mode: 'off' | 'fake' | 'live'; needsCode: boolean; remaining: number; publicOnly: boolean };
+export type AiStatus = { mode: 'off' | 'fake' | 'live'; needsCode: boolean; remaining: number; imports: boolean };
+
+export type ImportTask = 'audit' | 'lesson';
+export const IMPORT_TASKS: AiTask[] = ['audit', 'lesson'];
+/** Caps on imported text per request. `chars` applies to each language separately. */
+export const IMPORT_LIMITS = { chars: 8000, passages: 80, passageChars: 1500 };
+
+/** The leading whole passages of an imported book that fit within IMPORT_LIMITS. */
+export function importExcerpt(book: Book, from: Lang, to: Lang, task: ImportTask) {
+  const all = flatten(book, from, to)
+    .map((p) => ({ a: p.text.trim(), b: p.tr?.trim() ?? '' }))
+    .filter((p) => p.a || p.b);
+  const max = task === 'audit' ? IMPORT_LIMITS.passages : Infinity;
+  const cap = task === 'audit' ? IMPORT_LIMITS.passageChars : IMPORT_LIMITS.chars - 1;
+  const picked: { a: string; b: string }[] = [];
+  let la = 0;
+  let lb = 0;
+  let clipped = false;
+  for (const p of all) {
+    const c = { a: p.a.slice(0, cap).trim(), b: p.b.slice(0, cap).trim() };
+    if (picked.length >= max || la + c.a.length + 1 > IMPORT_LIMITS.chars || lb + c.b.length + 1 > IMPORT_LIMITS.chars)
+      break;
+    if (c.a.length < p.a.length || c.b.length < p.b.length) clipped = true;
+    picked.push(c);
+    la += c.a.length + 1;
+    lb += c.b.length + 1;
+  }
+  const level = book.level;
+  const input: AiTasks[ImportTask]['in'] =
+    task === 'audit'
+      ? { level, passages: picked.map((p) => ({ a: p.a, b: p.b || undefined })) }
+      : {
+          level,
+          text: picked
+            .map((p) => p.a)
+            .join('\n')
+            .trim(),
+          translation:
+            picked
+              .map((p) => p.b)
+              .join('\n')
+              .trim() || undefined,
+        };
+  return {
+    input,
+    count: picked.length,
+    total: all.length,
+    partial: clipped || picked.length < all.length,
+    translated: picked.some((p) => p.b),
+  };
+}
+
+/** Why imported input is over the limits, if it is. Runs on raw input, before any trimming. */
+export function importTooLarge(task: AiTask, i: any): string | undefined {
+  const len = (v: unknown) => (typeof v === 'string' ? v.length : 0);
+  const { chars, passages, passageChars } = IMPORT_LIMITS;
+  let a = 0;
+  let b = 0;
+  if (task === 'audit') {
+    const ps: any[] = Array.isArray(i?.passages) ? i.passages : [];
+    if (ps.length > passages) return `Send at most ${passages} passages at a time.`;
+    for (const p of ps) {
+      if (len(p?.a) > passageChars || len(p?.b) > passageChars)
+        return `Each passage can have at most ${passageChars} characters.`;
+      a += len(p?.a);
+      b += len(p?.b);
+    }
+  } else {
+    a = len(i?.text);
+    b = len(i?.translation);
+  }
+  return a > chars || b > chars ? `Send at most ${chars} characters per language at a time.` : undefined;
+}
 
 const s = (v: unknown, max = 600) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const arr = (v: unknown, max: number): any[] => (Array.isArray(v) ? v.slice(0, max) : []);
 
-export class Invalid extends Error {}
+export class Invalid extends Error {
+  constructor(
+    message: string,
+    readonly status = 400,
+  ) {
+    super(message);
+  }
+}
 const need = <T>(v: T, ok: unknown, msg: string): T => {
   if (!ok) throw new Invalid(msg);
   return v;
@@ -41,7 +123,17 @@ export function parseRequest(v: any): AiRequest {
     'Invalid request',
   );
   const i = v.input;
-  const base = { task: v.task as AiTask, from: v.from as Lang, to: v.to as Lang, bookId: s(v.bookId, 80) || undefined };
+  const base: Omit<AiRequest, 'input'> = {
+    task: v.task as AiTask,
+    from: v.from as Lang,
+    to: v.to as Lang,
+    bookId: s(v.bookId, 80) || undefined,
+  };
+  if (v.consent === true) {
+    base.consent = true;
+    const big = importTooLarge(base.task, i);
+    if (big) throw new Invalid(big, 413);
+  }
   const text = (x: unknown, max = 1500) => need(s(x, max), s(x, max), 'Missing text');
   let input: AiTasks[AiTask]['in'];
   switch (base.task) {
@@ -59,7 +151,10 @@ export function parseRequest(v: any): AiRequest {
       input = { word: text(i.word, 60), answer: text(i.answer, 120), text: s(i.text, 800) };
       break;
     case 'audit': {
-      const passages = arr(i.passages, 80).map((p) => ({ a: s(p?.a, 800), b: s(p?.b, 800) || undefined }));
+      const passages = arr(i.passages, 80).map((p) => ({
+        a: s(p?.a, IMPORT_LIMITS.passageChars),
+        b: s(p?.b, IMPORT_LIMITS.passageChars) || undefined,
+      }));
       input = { passages: need(passages, passages.length, 'No passages'), level: isLevel(i.level) ? i.level : 'B1' };
       break;
     }

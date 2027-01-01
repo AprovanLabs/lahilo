@@ -141,7 +141,7 @@ export function useLexicon(from: Lang, to: Lang, book?: BookMeta) {
 
 // ---------- AI ----------
 
-const OFF: AiStatus = { mode: 'off', needsCode: false, remaining: 0, publicOnly: true };
+const OFF: AiStatus = { mode: 'off', needsCode: false, remaining: 0, imports: false };
 let statusP: Promise<AiStatus> | undefined;
 export function aiStatus(refresh = false) {
   if (!statusP || refresh)
@@ -159,10 +159,19 @@ export function useAi(book?: BookMeta) {
   useEffect(() => {
     aiStatus().then(setStatus);
   }, []);
-  const enabled =
-    status.mode !== 'off' && (!status.needsCode || !!getCode()) && !(status.publicOnly && book?.kind === 'import');
-  return { status, enabled, refresh: () => aiStatus(true).then(setStatus) };
+  const ready = status.mode !== 'off' && (!status.needsCode || !!getCode());
+  const imported = book?.kind === 'import';
+  return {
+    status,
+    /** AI on built-in text. */
+    enabled: ready && !imported,
+    /** AI on imported text, for Studio only and after confirmation. */
+    imports: ready && imported && !!status.imports,
+    refresh: () => aiStatus(true).then(setStatus),
+  };
 }
+
+export const isBuiltIn = async (id: string) => (await loadIndex()).some((b) => b.id === id);
 
 export async function askAi<T extends AiTask>(req: AiRequest<T>): Promise<AiResponse<T>> {
   const r = await fetch('/api/ai', {

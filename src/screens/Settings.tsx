@@ -192,6 +192,11 @@ export function SettingsScreen() {
             today.
           </p>
         )}
+        {ai.status.mode !== 'off' && ai.status.imports && (
+          <p className="muted">
+            Studio can also use AI on text you import. It asks before sending anything, every time.
+          </p>
+        )}
         {ai.status.needsCode && (
           <form
             className="row"

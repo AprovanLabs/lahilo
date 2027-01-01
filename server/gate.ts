@@ -1,6 +1,16 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import { type AiRequest, type AiResponse, type AiStatus, type AiTasks, Invalid, parseOutput } from '../src/core/ai';
+import {
+  type AiRequest,
+  type AiResponse,
+  type AiStatus,
+  type AiTasks,
+  IMPORT_TASKS,
+  Invalid,
+  importTooLarge,
+  parseOutput,
+  parseRequest,
+} from '../src/core/ai';
 import { flatten, titleOf } from '../src/core/book';
 import { normalize, words } from '../src/core/text';
 import type { Book } from '../src/core/types';
@@ -12,18 +22,20 @@ export type GateConfig = {
   dailyLimit: number;
   budgetUsd: number;
   perClientHourly: number;
-  publicOnly: boolean;
+  /** Allow confirmed audit and lesson requests on imported text. */
+  allowImports: boolean;
   warning?: string;
 };
 
 /** Paid AI stays off unless every guard is configured explicitly. */
 export function gateConfig(env: Record<string, string | undefined>, lexicons: LexiconSource): GateConfig {
-  const off: GateConfig = { dailyLimit: 0, budgetUsd: 0, perClientHourly: 0, publicOnly: true };
+  const off: GateConfig = { dailyLimit: 0, budgetUsd: 0, perClientHourly: 0, allowImports: false };
   const mode = env.LAHILO_AI ?? 'off';
   const dailyLimit = Math.floor(Number(env.LAHILO_AI_DAILY_LIMIT ?? 0)) || 0;
   const budgetUsd = Number(env.LAHILO_AI_BUDGET_USD ?? 0) || 0;
   const perClientHourly = Math.floor(Number(env.LAHILO_AI_HOURLY_PER_CLIENT ?? 20)) || 20;
   const code = env.LAHILO_AI_CODE || undefined;
+  const allowImports = env.LAHILO_AI_IMPORTS === 'on';
   if (mode === 'fake')
     return {
       model: fakeModel(lexicons, 350),
@@ -31,7 +43,7 @@ export function gateConfig(env: Record<string, string | undefined>, lexicons: Le
       dailyLimit: dailyLimit || 500,
       budgetUsd: 0,
       perClientHourly: perClientHourly * 10,
-      publicOnly: false,
+      allowImports,
     };
   if (mode !== 'live') return off;
   const missing = [
@@ -47,7 +59,7 @@ export function gateConfig(env: Record<string, string | undefined>, lexicons: Le
     dailyLimit,
     budgetUsd,
     perClientHourly,
-    publicOnly: true,
+    allowImports,
   };
 }
 
@@ -95,14 +107,14 @@ export class Gate {
 
   status(): AiStatus {
     const m = this.cfg.model;
-    if (!m) return { mode: 'off', needsCode: false, remaining: 0, publicOnly: true };
+    if (!m) return { mode: 'off', needsCode: false, remaining: 0, imports: false };
     const u = this.usage();
     const broke = m.origin === 'ai' && u.spent + RESERVE > this.cfg.budgetUsd;
     return {
       mode: m.origin === 'ai' ? 'live' : 'fake',
       needsCode: !!this.cfg.code,
       remaining: broke ? 0 : Math.max(0, this.cfg.dailyLimit - u.calls),
-      publicOnly: this.cfg.publicOnly,
+      imports: this.cfg.allowImports,
     };
   }
 
@@ -111,9 +123,13 @@ export class Gate {
     if (!m) throw new GateError(503, 'AI is turned off on this server.');
     if (this.cfg.code && !timingSafeEqual(sha(code ?? ''), sha(this.cfg.code)))
       throw new GateError(401, 'That access code is not valid.');
-    const req = this.cfg.publicOnly ? this.publicOnly(raw) : raw;
-    const key = sha(JSON.stringify([m.name, req])).toString('hex');
-    const hit = this.db.prepare('SELECT output FROM cache WHERE key = ?').get(key) as { output: string } | undefined;
+    const imported = raw.consent === true;
+    const req = imported ? this.imported(raw) : this.publicOnly(raw);
+    const key = sha(JSON.stringify([m.name, imported, req])).toString('hex');
+    // Answers about imported text can quote it, so they are never written to disk.
+    const hit = imported
+      ? undefined
+      : (this.db.prepare('SELECT output FROM cache WHERE key = ?').get(key) as { output: string } | undefined);
     if (hit) return { origin: m.origin, output: JSON.parse(hit.output), cached: true };
     const pending = this.inflight.get(key);
     if (pending) return pending;
@@ -129,16 +145,17 @@ export class Gate {
     // Reserve before calling so concurrent requests cannot overspend.
     const row = this.db
       .prepare('INSERT INTO usage (day, model, task, cost) VALUES (?, ?, ?, ?)')
-      .run(u.day, m.name, req.task, m.origin === 'ai' ? RESERVE : 0);
+      .run(u.day, m.name, imported ? `import:${req.task}` : req.task, m.origin === 'ai' ? RESERVE : 0);
 
     const job = (async (): Promise<AiResponse> => {
       try {
         const { output, cost } = await m.complete(req);
         this.db.prepare('UPDATE usage SET cost = ? WHERE id = ?').run(cost, row.lastInsertRowid);
         const parsed = parseOutput(req, output);
-        this.db
-          .prepare('INSERT OR REPLACE INTO cache (key, output, at) VALUES (?, ?, ?)')
-          .run(key, JSON.stringify(parsed), Date.now());
+        if (!imported)
+          this.db
+            .prepare('INSERT OR REPLACE INTO cache (key, output, at) VALUES (?, ?, ?)')
+            .run(key, JSON.stringify(parsed), Date.now());
         return { origin: m.origin, output: parsed, cached: false };
       } catch (e) {
         if (e instanceof Invalid) throw new GateError(502, 'The model returned an unusable answer.');
@@ -150,6 +167,18 @@ export class Gate {
     })();
     this.inflight.set(key, job);
     return job;
+  }
+
+  /** Imported text: only when the operator allows it, only for Studio tasks, and only within size limits. */
+  private imported(req: AiRequest): AiRequest {
+    if (!this.cfg.allowImports) throw new GateError(403, 'AI for imported text is turned off on this server.');
+    if (!IMPORT_TASKS.includes(req.task))
+      throw new GateError(403, 'Imported text can only be used for reviews and lesson drafts.');
+    if (req.from === req.to) throw new GateError(400, 'Pick two different languages.');
+    const big = importTooLarge(req.task, req.input);
+    if (big) throw new GateError(413, big);
+    const { task, from, to, input } = parseRequest(req);
+    return { task, from, to, input };
   }
 
   /** Rebuild the request from bundled library text so nothing a reader typed leaves the server. */

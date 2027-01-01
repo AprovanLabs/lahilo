@@ -94,7 +94,7 @@ export function apiHandler(gate: Gate, trustProxy = false) {
       send(res, 404, { error: 'Not found' });
     } catch (e) {
       if (e instanceof GateError) return send(res, e.status, { error: e.message });
-      if (e instanceof Invalid) return send(res, 400, { error: e.message });
+      if (e instanceof Invalid) return send(res, e.status, { error: e.message });
       console.error(e);
       send(res, 500, { error: 'Server error' });
     }

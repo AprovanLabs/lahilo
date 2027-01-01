@@ -4,8 +4,18 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { apiHandler, staticHandler } from '../server/app';
 import { Gate, type GateConfig, gateConfig } from '../server/gate';
 import { fakeModel, type Model, openRouterModel } from '../server/models';
-import { type AiRequest, Invalid, parseOutput, parseRequest, prompt } from '../src/core/ai';
+import {
+  type AiRequest,
+  IMPORT_LIMITS,
+  Invalid,
+  importExcerpt,
+  importTooLarge,
+  parseOutput,
+  parseRequest,
+  prompt,
+} from '../src/core/ai';
 import { flatten } from '../src/core/book';
+import type { Book } from '../src/core/types';
 import { book, esEn, lexicons, library } from './helpers';
 
 const p = flatten(book('market'), 'es', 'en')[1];
@@ -30,7 +40,7 @@ function paid(over: Partial<GateConfig> = {}, cost = 0.004) {
     dailyLimit: 10,
     budgetUsd: 1,
     perClientHourly: 10,
-    publicOnly: true,
+    allowImports: false,
     ...over,
   };
   return { gate: new Gate(cfg, library, lexicons), seen };
@@ -52,7 +62,7 @@ describe('AI gate', () => {
       },
       lexicons,
     );
-    expect(full).toMatchObject({ publicOnly: true, code: CODE });
+    expect(full).toMatchObject({ allowImports: false, code: CODE });
     await expect(new Gate(gateConfig({}, lexicons), library, lexicons).run(explain, 'c')).rejects.toMatchObject({
       status: 503,
     });
@@ -122,7 +132,7 @@ describe('AI gate', () => {
     const sense = {
       ...base,
       task: 'sense',
-      input: { word: 'pueblo', text: p.text, senses: ['village', 'people'] },
+      input: { word: 'pueblo', text: p.text, senses },
     } as AiRequest;
     expect((await fake.run(sense, 'c')).origin).toBe('fake');
   });
@@ -146,6 +156,103 @@ describe('AI gate', () => {
       output: { summary: 'ok' },
       cost: 0.002,
     });
+  });
+});
+
+describe('AI on imported text', () => {
+  const mine = { from: 'es', to: 'en', bookId: 'u-1', consent: true } as const;
+  const lesson: AiRequest = { ...mine, task: 'lesson', input: { text: p.text, translation: p.tr, level: 'A1' } };
+  const review: AiRequest = { ...mine, task: 'audit', input: { passages: [{ a: p.text, b: p.tr }], level: 'A1' } };
+  const on = (over: Partial<GateConfig> = {}) => paid({ allowImports: true, ...over });
+  const live = {
+    LAHILO_AI: 'live',
+    OPENROUTER_API_KEY: 'x',
+    LAHILO_AI_CODE: CODE,
+    LAHILO_AI_DAILY_LIMIT: '5',
+    LAHILO_AI_BUDGET_USD: '0.25',
+  };
+
+  it('needs its own setting and never loosens the live guards', async () => {
+    for (const env of [live, { LAHILO_AI: 'fake' }]) {
+      expect(gateConfig(env, lexicons).allowImports).toBe(false);
+      expect(gateConfig({ ...env, LAHILO_AI_IMPORTS: 'on' }, lexicons).allowImports).toBe(true);
+    }
+    expect(gateConfig({ LAHILO_AI_IMPORTS: 'on' }, lexicons)).toMatchObject({ allowImports: false });
+    const noBudget = { ...live, LAHILO_AI_IMPORTS: 'on', LAHILO_AI_BUDGET_USD: '' };
+    expect(gateConfig(noBudget, lexicons).model).toBeUndefined();
+    const { gate, seen } = paid();
+    expect(gate.status().imports).toBe(false);
+    await expect(gate.run(lesson, 'c', CODE)).rejects.toMatchObject({ status: 403 });
+    expect(seen).toHaveLength(0);
+  });
+
+  it('requires consent on each request and excludes reader tasks', async () => {
+    const { gate, seen } = on();
+    expect(gate.status().imports).toBe(true);
+    await expect(gate.run({ ...lesson, consent: undefined }, 'c', CODE)).rejects.toMatchObject({ status: 403 });
+    expect(parseRequest({ ...lesson, consent: 'yes' }).consent).toBeUndefined();
+    await expect(gate.run({ ...explain, ...mine }, 'c', CODE)).rejects.toMatchObject({ status: 403 });
+    const hint: AiRequest = { ...mine, task: 'hint', input: { word: 'mercado', answer: 'market', text: p.text } };
+    await expect(gate.run(hint, 'c', CODE)).rejects.toMatchObject({ status: 403 });
+    expect(seen).toHaveLength(0);
+  });
+
+  it('runs both Studio tasks without caching or forwarding the id', async () => {
+    const { gate, seen } = on();
+    await gate.run(parseRequest(lesson), 'c', CODE);
+    expect((await gate.run(parseRequest(lesson), 'c', CODE)).cached).toBe(false);
+    await gate.run(parseRequest(review), 'c', CODE);
+    expect(seen).toHaveLength(3);
+    expect(seen[0]).toEqual({ task: 'lesson', from: 'es', to: 'en', input: lesson.input });
+  });
+
+  it('shares the access code and limits', async () => {
+    await expect(on().gate.run(lesson, 'c', 'nope')).rejects.toMatchObject({ status: 401 });
+    for (const over of [{ dailyLimit: 1 }, { perClientHourly: 1 }, { budgetUsd: 0.012 }]) {
+      const { gate } = on(over);
+      await gate.run(explain, 'c', CODE);
+      await expect(gate.run(lesson, 'c', CODE)).rejects.toMatchObject({ status: 429 });
+    }
+  });
+
+  it('rejects oversized input', async () => {
+    const { gate, seen } = on();
+    const long = 'a'.repeat(IMPORT_LIMITS.chars + 1);
+    const many = (n: number, size: number) => Array.from({ length: n }, () => ({ a: 'a'.repeat(size) }));
+    const bad: AiRequest[] = [
+      { ...mine, task: 'lesson', input: { text: long, level: 'A1' } },
+      { ...mine, task: 'lesson', input: { text: 'hola', translation: long, level: 'A1' } },
+      { ...mine, task: 'audit', input: { passages: many(IMPORT_LIMITS.passages + 1, 5), level: 'A1' } },
+      { ...mine, task: 'audit', input: { passages: many(1, IMPORT_LIMITS.passageChars + 1), level: 'A1' } },
+      { ...mine, task: 'audit', input: { passages: many(10, 1000), level: 'A1' } },
+    ];
+    for (const r of bad) {
+      expect(() => parseRequest(r)).toThrow(expect.objectContaining({ status: 413 }));
+      await expect(gate.run(r, 'c', CODE)).rejects.toMatchObject({ status: 413 });
+    }
+    expect(seen).toHaveLength(0);
+  });
+
+  it('trims long imports to fit the limits', () => {
+    const make = (n: number, size: number): Book => ({
+      ...book('market'),
+      kind: 'import',
+      chapters: [
+        { title: {}, paragraphs: [Array.from({ length: n }, () => ({ es: 'a'.repeat(size), en: 'b'.repeat(size) }))] },
+      ],
+    });
+    expect(importExcerpt(make(3, 50), 'es', 'en', 'audit')).toMatchObject({
+      count: 3,
+      partial: false,
+      translated: true,
+    });
+    for (const b of [make(500, 20), make(50, 1000), make(2, 20000)])
+      for (const task of ['audit', 'lesson'] as const) {
+        const x = importExcerpt(b, 'es', 'en', task);
+        expect(x.partial).toBe(true);
+        expect(x.count).toBeGreaterThan(0);
+        expect(importTooLarge(task, x.input)).toBeUndefined();
+      }
   });
 });
 
@@ -174,6 +281,9 @@ describe('http', () => {
     expect(await (await fetch(`${url}/api/ai/status`)).json()).toMatchObject({ mode: 'fake' });
     expect((await post(JSON.stringify(explain))).status).toBe(200);
     expect((await post('{')).status).toBe(400);
+    const mine = { from: 'es', to: 'en', task: 'lesson', consent: true };
+    expect((await post(JSON.stringify({ ...mine, input: { text: 'hola' } }))).status).toBe(403);
+    expect((await post(JSON.stringify({ ...mine, input: { text: 'a'.repeat(9000) } }))).status).toBe(413);
     expect((await post('x', 'text/plain')).status).toBe(415);
     expect((await fetch(`${url}/api/nope`)).status).toBe(404);
   });

@@ -15,6 +15,7 @@ import { askAi, loadLexicon, useAi, useBook, useLexicon, useLibrary } from '../a
 import { canTranslate, download, translateOnDevice } from '../app/device';
 import { go, store, useStore, useToast } from '../app/store';
 import { Empty, ErrorState, Field, LevelTag, Loading, Modal, OriginTag } from '../app/ui';
+import { type AiTasks, type ImportTask, importExcerpt } from '../core/ai';
 import { align, type Pair, pairScore, pairsToChapter, splitChapters } from '../core/align';
 import { type Audit, audit, bookText, detectLang, draftLesson, type Issue, profile } from '../core/analyze';
 import { countWords, flatten, titleOf } from '../core/book';
@@ -60,6 +61,7 @@ function StudioHome() {
   const { learn } = state.settings;
   const { books } = useLibrary();
   const toast = useToast();
+  const ai = useAi();
   const openPack = async (f?: File) => {
     if (!f) return;
     try {
@@ -96,7 +98,10 @@ function StudioHome() {
         <div>
           <h1>Studio</h1>
           <p className="muted">
-            Bring your own texts, check their quality, and prepare lessons. Everything stays on this device.
+            Bring your own texts, check their quality, and prepare lessons.{' '}
+            {ai.status.imports
+              ? 'Your texts stay on this device unless you choose to send one to AI.'
+              : 'Everything stays on this device.'}
           </p>
         </div>
       </div>
@@ -501,27 +506,35 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
     }
   };
 
+  const [asking, setAsking] = useState<ImportTask>();
+  const excerpt = useMemo(() => (asking ? importExcerpt(book, from, to, asking) : undefined), [asking, book, from, to]);
+  const aiOn = ai.enabled || ai.imports;
+  const request = <T extends ImportTask>(task: T, input: AiTasks[T]['in']) =>
+    own
+      ? askAi<T>({
+          task,
+          from,
+          to,
+          consent: true,
+          input: importExcerpt(book, from, to, task).input as AiTasks[T]['in'],
+        })
+      : askAi<T>({ task, from, to, bookId: book.id, input });
+
   const deepAudit = () =>
     run('audit', async () => {
       const passages = flatten(book, from, to)
         .slice(0, 80)
         .map((p) => ({ a: p.text, b: p.tr }));
-      const r = await askAi({ task: 'audit', from, to, bookId: book.id, input: { passages, level: book.level } });
+      const r = await request('audit', { passages, level: book.level });
       setDeep({ out: r.output, origin: r.origin });
     });
 
   const aiDraft = () =>
     run('lesson', async () => {
-      const r = await askAi({
-        task: 'lesson',
-        from,
-        to,
-        bookId: book.id,
-        input: {
-          text: bookText(book, from).slice(0, 8000),
-          translation: bookText(book, to).trim().slice(0, 8000) || undefined,
-          level: book.level,
-        },
+      const r = await request('lesson', {
+        text: bookText(book, from).slice(0, 8000),
+        translation: bookText(book, to).trim().slice(0, 8000) || undefined,
+        level: book.level,
       });
       const o = r.output;
       setDraft({
@@ -533,6 +546,18 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
         },
       });
     });
+
+  const start = (task: ImportTask) => {
+    if (own) setAsking(task);
+    else if (task === 'audit') deepAudit();
+    else aiDraft();
+  };
+  const send = () => {
+    const task = asking;
+    setAsking(undefined);
+    if (task === 'audit') deepAudit();
+    if (task === 'lesson') aiDraft();
+  };
 
   const approve = () => {
     if (!draft) return;
@@ -610,9 +635,9 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
             <Issues issues={deep.out.issues} />
           </div>
         ) : (
-          ai.enabled && (
+          aiOn && (
             <div>
-              <button type="button" className="btn" disabled={!!busy} onClick={deepAudit}>
+              <button type="button" className="btn" disabled={!!busy} onClick={() => start('audit')}>
                 <Sparkles size={16} /> {busy === 'audit' ? 'Reviewing…' : 'Run in-depth review'}
               </button>
             </div>
@@ -640,8 +665,8 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
           >
             Quick draft
           </button>
-          {ai.enabled && (
-            <button type="button" className="btn" disabled={!!busy} onClick={aiDraft}>
+          {aiOn && (
+            <button type="button" className="btn" disabled={!!busy} onClick={() => start('lesson')}>
               <Sparkles size={16} /> {busy === 'lesson' ? 'Drafting…' : 'Draft with AI'}
             </button>
           )}
@@ -669,9 +694,19 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
             </button>
           )}
         </div>
-        {!ai.enabled && (
+        {!aiOn && (
           <p className="muted small">
-            AI drafting is off. Quick drafts are built on this device from the text and dictionary.
+            {own && ai.status.mode !== 'off' && !ai.status.imports
+              ? 'AI drafting is off for imported texts.'
+              : ai.status.needsCode && (!own || ai.status.imports)
+                ? 'Enter an AI access code in Settings to draft with AI.'
+                : 'AI drafting is off.'}{' '}
+            Quick drafts are built on this device from the text and dictionary.
+          </p>
+        )}
+        {ai.imports && (
+          <p className="muted small">
+            Quick drafts stay on this device. Drafting with AI sends your text off this device, and asks first.
           </p>
         )}
         {draft ? (
@@ -749,6 +784,34 @@ function Bench({ book, lex }: { book: Book; lex: Lexicon }) {
             </button>
           </div>
         </section>
+      )}
+      {asking && excerpt && (
+        <Modal title="Send this text to an AI provider?" onClose={() => setAsking(undefined)}>
+          <p>
+            To {asking === 'audit' ? 'review' : 'draft a lesson for'} “{titleOf(book.title, from)}”, Lahilo will send{' '}
+            {excerpt.translated ? 'the text and its translation' : 'the text'} to an outside AI provider.
+          </p>
+          <p className="banner">
+            The provider may log or keep what it receives. Leave out anything private, such as students’ names or
+            personal details.
+          </p>
+          {excerpt.partial && (
+            <p className="muted">
+              This text is long, so only the beginning will be sent: {excerpt.count} of {excerpt.total} passages.
+            </p>
+          )}
+          {ai.status.mode === 'fake' && (
+            <p className="muted">This server runs a demo model, so nothing will reach a real provider.</p>
+          )}
+          <div className="row end wrap">
+            <button type="button" className="btn" onClick={() => setAsking(undefined)}>
+              Keep on this device
+            </button>
+            <button type="button" className="btn primary" onClick={send}>
+              Send once
+            </button>
+          </div>
+        </Modal>
       )}
       {confirm && (
         <Modal title="Delete this text?" onClose={() => setConfirm(false)}>

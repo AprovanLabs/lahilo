@@ -59,7 +59,7 @@ function fake(req: AiRequest, lex: Lexicon): unknown {
         {
           severity: 'info',
           title: 'Pacing check',
-          detail: `The densest passage here could be split for ${i.level} readers: “${i.passages[longest].a.slice(0, 80)}…”`,
+          detail: `The densest passage here could be split for ${i.level} readers: “${i.passages[longest].a.slice(0, 80)}${i.passages[longest].a.length > 80 ? '…' : ''}”`,
           where: `Passage ${longest + 1}`,
         },
       ];
@@ -77,7 +77,7 @@ function fake(req: AiRequest, lex: Lexicon): unknown {
       const counts = new Map<string, number>();
       for (const w of words(i.text)) {
         const m = lex.resolve(w);
-        if (m && lex.isContent(m) && (lex.rank(m) ?? 9999) > 200 && (lex.rank(m) ?? 9999) < 6000)
+        if (m && lex.isStudyWord(m) && (lex.rank(m) ?? 9999) > 200 && (lex.rank(m) ?? 9999) < 6000)
           counts.set(m, (counts.get(m) ?? 0) + 1);
       }
       const focus = [...counts.entries()]
@@ -91,7 +91,7 @@ function fake(req: AiRequest, lex: Lexicon): unknown {
       }[req.from];
       const absent = [...lex.ranks.keys()]
         .slice(400, 900)
-        .filter((w) => lex.isContent(w) && !counts.has(w) && !i.text.toLowerCase().includes(w));
+        .filter((w) => lex.isStudyWord(w) && !counts.has(w) && !i.text.toLowerCase().includes(w));
       const questions = focus.slice(0, 2).map((w, k) => ({ q, options: [w, absent[k * 7 + 3], absent[k * 11 + 20]] }));
       return { focus, questions, notes: localNotes(i.text, req.from) };
     }
