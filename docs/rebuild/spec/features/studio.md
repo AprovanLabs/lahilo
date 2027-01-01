@@ -42,6 +42,6 @@ An imported text and its lesson export as a `.lahilo.json` reading pack, optiona
 
 Imported texts get an on-device quality check and lesson as soon as they are added. When the server operator has turned on AI for imports, **Run in-depth review** and **Draft with AI** also appear.
 
-Each use opens a confirmation saying the text will go to an AI provider and may be logged. **Send once** applies to that request only. For long texts, the confirmation says how many passages will be sent. If the request fails, the on-device results are unaffected. See [AI assistance](../platform/ai.md#imported-text).
+Each use opens a confirmation saying the text will go to an AI provider and may be logged. Choosing **Confirm and send once** also confirms that the author has the right to send the text, and applies to that request only. For long texts, the confirmation says how many passages will be sent. If the request fails, the on-device results are unaffected. See [AI assistance](../platform/ai.md#imported-text), including [what is required before enabling it live](../platform/ai.md#before-enabling-it-live).
 
 Source: `src/screens/Studio.tsx`, `src/core/analyze.ts`, `src/core/align.ts`.
