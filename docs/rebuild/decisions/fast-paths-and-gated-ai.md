@@ -18,4 +18,4 @@ Most help a reader needs, such as choosing a sense or ranking words, can be comp
 
 ## Consequences
 
-The app works fully on static hosting. Live use requires an access code, a daily limit, and a budget, and accepts only built-in library text, which keeps private text away from the provider and makes caching effective. The cost is that teachers cannot use live AI on their own imports. AI lesson drafts need a person's approval. See [AI assistance](../spec/platform/ai.md).
+The app works fully on static hosting. Live use requires an access code, a daily limit, and a budget, and by default accepts only built-in library text, which keeps private text away from the provider and makes caching effective. Audits and lesson drafts matter most for imported text, so an operator can opt in to those two uses. The author confirms every request, input is capped, and answers are not stored on the server. Reader-side help stays limited to built-in books. AI lesson drafts need a person's approval. See [AI assistance](../spec/platform/ai.md).

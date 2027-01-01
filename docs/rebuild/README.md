@@ -10,7 +10,7 @@ id: 17491251b9
 
 The rebuilt Lahilo is a web app for learning Spanish, French, or English by reading. Readers tap any word for its meaning, keep a sentence-aligned translation close, and practice new words in the sentences where they met them. The app asks readers to recall words as they go, and it works without an account or a server.
 
-These pages describe the code at commit [5133037](https://github.com/AprovanLabs/lahilo/tree/51330376dd8ce6dbb7c40a4e5156a0cbf6bcdcaf), proposed in [pull request #42](https://github.com/AprovanLabs/lahilo/pull/42). The [earlier knowledge base](../README.md) describes the legacy app, whose last commit is [a9d0341](https://github.com/AprovanLabs/lahilo/tree/a9d0341567ac2d4c5042b1d5e16d71db6b02cedf).
+These pages describe the code at commit [5dfd071](https://github.com/AprovanLabs/lahilo/tree/5dfd0714182537380e44297805b2b4e7ad22316b), proposed in [pull request #42](https://github.com/AprovanLabs/lahilo/pull/42). The [earlier knowledge base](../README.md) describes the legacy app, whose last commit is [a9d0341](https://github.com/AprovanLabs/lahilo/tree/a9d0341567ac2d4c5042b1d5e16d71db6b02cedf).
 
 ![The library, a quick check in the reader, and a word lookup on a phone](spec/screenshots/overview.png)
 

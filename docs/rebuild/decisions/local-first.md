@@ -18,4 +18,4 @@ The legacy app needed a network call for each lookup and a sign-in to keep progr
 
 ## Consequences
 
-Readers start immediately and the app collects nothing about them. Moving between devices takes a backup file, and classrooms have no shared roster. A later sync service can implement the same `Storage` interface. See [Data](../spec/platform/data.md).
+Readers start immediately and the app collects nothing about them. Imported text reaches an AI provider only if the operator enables that and the author confirms it. Moving between devices takes a backup file, and classrooms have no shared roster. A later sync service can implement the same `Storage` interface. See [Data](../spec/platform/data.md).
