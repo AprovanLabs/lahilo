@@ -1,0 +1,2 @@
+{ "name": "lahilo", "short_name": "lahilo", "start_url": "/", "display": "standalone", "background_color": "#fbfaf6", "theme_color": "#8fe78a",
+  "icons": [{ "src": "/brand/icon-only.png", "sizes": "156x156", "type": "image/png" }] }

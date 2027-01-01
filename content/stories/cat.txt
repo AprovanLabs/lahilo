@@ -1,0 +1,40 @@
+@id: cat
+@level: A1
+@cover: cat
+@names: Ana Miko Pablo
+@title: ¿Dónde está Miko? | Where Is Miko? | Où est Miko ?
+@blurb: A family searches every room for their missing cat.
+
+# La casa | The House | La maison
+
+Ana tiene un gato negro y blanco. | Ana has a black and white cat. | Ana a un chat noir et blanc.
+Se llama Miko. | His name is Miko. | Il s'appelle Miko.
+Miko come mucho y duerme todo el día. | Miko eats a lot and sleeps all day. | Miko mange beaucoup et dort toute la journée.
+Pero esta mañana Miko no está en su cama. | But this morning Miko is not in his bed. | Mais ce matin, Miko n'est pas dans son lit.
+
+—¡Mamá! ¿Dónde está Miko? | "Mom! Where is Miko?" | « Maman ! Où est Miko ? »
+—No sé, hija. ¿Está en la cocina? | "I don't know, dear. Is he in the kitchen?" | « Je ne sais pas, ma fille. Il est dans la cuisine ? »
+Ana corre a la cocina. | Ana runs to the kitchen. | Ana court à la cuisine.
+Mira debajo de la mesa y detrás de la puerta. | She looks under the table and behind the door. | Elle regarde sous la table et derrière la porte.
+No está. | He isn't there. | Il n'est pas là.
+
+Su hermano Pablo busca en el baño. | Her brother Pablo looks in the bathroom. | Son frère Pablo cherche dans la salle de bain.
+Su padre busca en el jardín. | Her father looks in the garden. | Son père cherche dans le jardin.
+—¡Miko! ¡Miko! —gritan todos. | "Miko! Miko!" they all shout. | « Miko ! Miko ! » crient-ils tous.
+
+# La caja | The Box | La boîte
+
+Ana está triste. | Ana is sad. | Ana est triste.
+Se sienta en el suelo de su habitación. | She sits down on the floor of her room. | Elle s'assoit par terre dans sa chambre.
+En la habitación hay libros, una silla y una caja grande. | In the room there are books, a chair, and a big box. | Dans la chambre, il y a des livres, une chaise et une grande boîte.
+La caja es nueva. Es para los juguetes. | The box is new. It's for the toys. | La boîte est neuve. C'est pour les jouets.
+
+De repente, Ana oye un ruido pequeño. | Suddenly, Ana hears a small noise. | Soudain, Ana entend un petit bruit.
+La caja se mueve. | The box moves. | La boîte bouge.
+Ana abre la caja despacio. | Ana opens the box slowly. | Ana ouvre la boîte lentement.
+Dos ojos verdes la miran. | Two green eyes look at her. | Deux yeux verts la regardent.
+
+—¡Aquí está! —dice Ana, muy contenta. | "Here he is!" says Ana, very happy. | « Il est là ! » dit Ana, très contente.
+Miko sale de la caja y bebe un poco de agua. | Miko comes out of the box and drinks a little water. | Miko sort de la boîte et boit un peu d'eau.
+Después vuelve a la caja y duerme otra vez. | Then he goes back into the box and sleeps again. | Ensuite, il retourne dans la boîte et dort de nouveau.
+Ahora la caja es su casa favorita. | Now the box is his favorite house. | Maintenant, la boîte est sa maison préférée.

@@ -1,3 +1,13 @@
+node_modules
+dist
+dist-server
+public/content
+public/lexicon
+var
 .env
-.venv
+.env.*
+!.env.example
+test-results
+playwright-report
 .DS_Store
+__pycache__

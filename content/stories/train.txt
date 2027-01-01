@@ -1,0 +1,38 @@
+@id: train
+@level: B1
+@cover: train
+@names: Mateo
+@title: El último tren | The Last Train | Le dernier train
+@blurb: A forgotten notebook on a night train leads a stranger across the city.
+
+# El cuaderno | The Notebook | Le carnet
+
+Eran casi las once cuando Mateo subió al último tren. | It was almost eleven when Mateo got on the last train. | Il était presque onze heures quand Mateo monta dans le dernier train.
+El vagón estaba vacío, excepto por una mujer mayor que leía junto a la ventana. | The car was empty except for an older woman reading by the window. | Le wagon était vide, à part une femme âgée qui lisait près de la fenêtre.
+Mateo se sentó, cerró los ojos y escuchó el ruido de las ruedas. | Mateo sat down, closed his eyes, and listened to the sound of the wheels. | Mateo s'assit, ferma les yeux et écouta le bruit des roues.
+Había trabajado todo el día y solo pensaba en llegar a casa. | He had worked all day and could think only of getting home. | Il avait travaillé toute la journée et ne pensait qu'à rentrer chez lui.
+
+Cuando despertó, la mujer ya no estaba. | When he woke up, the woman was gone. | Quand il se réveilla, la femme n'était plus là.
+En su asiento había un cuaderno azul. | On her seat lay a blue notebook. | Sur son siège, il y avait un carnet bleu.
+Mateo lo abrió con cuidado, buscando un nombre o una dirección. | Mateo opened it carefully, looking for a name or an address. | Mateo l'ouvrit avec précaution, à la recherche d'un nom ou d'une adresse.
+Las páginas estaban llenas de dibujos: puentes, plazas, gatos dormidos y caras desconocidas. | The pages were full of drawings: bridges, squares, sleeping cats, and unfamiliar faces. | Les pages étaient pleines de dessins : des ponts, des places, des chats endormis et des visages inconnus.
+
+En la última página encontró su propia cara. | On the last page he found his own face. | Sur la dernière page, il trouva son propre visage.
+La mujer lo había dibujado mientras dormía. | The woman had drawn him while he slept. | La femme l'avait dessiné pendant qu'il dormait.
+Debajo del dibujo había escrito una sola frase: «El viajero que nunca mira». | Under the drawing she had written a single sentence: "The traveler who never looks." | Sous le dessin, elle avait écrit une seule phrase : « Le voyageur qui ne regarde jamais. »
+Mateo sintió vergüenza y curiosidad al mismo tiempo. | Mateo felt embarrassment and curiosity at the same time. | Mateo ressentit de la honte et de la curiosité en même temps.
+
+# La búsqueda | The Search | La recherche
+
+Al día siguiente volvió a la estación antes de ir al trabajo. | The next day he went back to the station before going to work. | Le lendemain, il retourna à la gare avant d'aller au travail.
+Preguntó al hombre de la taquilla, pero nadie conocía a la mujer. | He asked the man at the ticket office, but no one knew the woman. | Il interrogea l'homme du guichet, mais personne ne connaissait la femme.
+Entonces decidió seguir los dibujos como si fueran un mapa. | So he decided to follow the drawings as if they were a map. | Il décida alors de suivre les dessins comme s'il s'agissait d'une carte.
+
+Reconoció el puente de piedra y la plaza con la fuente. | He recognized the stone bridge and the square with the fountain. | Il reconnut le pont de pierre et la place avec la fontaine.
+Pasaba por allí cada mañana, aunque nunca se había fijado en ellos. | He passed that way every morning, though he had never noticed them. | Il passait par là chaque matin, sans jamais les avoir remarqués.
+Por primera vez en años, caminó sin mirar el reloj. | For the first time in years, he walked without looking at his watch. | Pour la première fois depuis des années, il marcha sans regarder sa montre.
+
+Al final de una calle estrecha encontró una pequeña galería. | At the end of a narrow street he found a small gallery. | Au bout d'une rue étroite, il trouva une petite galerie.
+En el escaparate colgaban los mismos gatos y los mismos puentes. | In the window hung the same cats and the same bridges. | Dans la vitrine étaient accrochés les mêmes chats et les mêmes ponts.
+La mujer estaba dentro, pintando. | The woman was inside, painting. | La femme était à l'intérieur, en train de peindre.
+—Sabía que vendrías —dijo sin levantar la vista—. Solo necesitabas una razón para mirar. | "I knew you would come," she said without looking up. "You just needed a reason to look." | « Je savais que tu viendrais, dit-elle sans lever les yeux. Il te fallait seulement une raison de regarder. »

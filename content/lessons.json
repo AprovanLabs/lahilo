@@ -1,0 +1,1462 @@
+{
+ "market": {
+  "focus": {
+   "es": [
+    "mercado",
+    "comprar",
+    "queso",
+    "vecino",
+    "cerrado",
+    "árbol"
+   ],
+   "en": [
+    "market",
+    "buy",
+    "cheese",
+    "neighbor",
+    "closed",
+    "tree"
+   ],
+   "fr": [
+    "marché",
+    "acheter",
+    "fromage",
+    "voisin",
+    "fermé",
+    "arbre"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "es": "¿Qué olvidan comprar?",
+     "en": "What do they forget to buy?",
+     "fr": "Qu'est-ce qu'ils oublient d'acheter ?"
+    },
+    "options": [
+     {
+      "es": "Limones",
+      "en": "Lemons",
+      "fr": "Des citrons"
+     },
+     {
+      "es": "Tomates",
+      "en": "Tomatoes",
+      "fr": "Des tomates"
+     },
+     {
+      "es": "Pan",
+      "en": "Bread",
+      "fr": "Du pain"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Quién les da limones?",
+     "en": "Who gives them lemons?",
+     "fr": "Qui leur donne des citrons ?"
+    },
+    "options": [
+     {
+      "es": "La vecina",
+      "en": "The neighbor",
+      "fr": "La voisine"
+     },
+     {
+      "es": "El panadero",
+      "en": "The baker",
+      "fr": "Le boulanger"
+     },
+     {
+      "es": "Un amigo",
+      "en": "A friend",
+      "fr": "Un ami"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Dónde comen todos?",
+     "en": "Where does everyone eat?",
+     "fr": "Où est-ce que tout le monde mange ?"
+    },
+    "options": [
+     {
+      "es": "En el jardín",
+      "en": "In the garden",
+      "fr": "Dans le jardin"
+     },
+     {
+      "es": "En el mercado",
+      "en": "At the market",
+      "fr": "Au marché"
+     },
+     {
+      "es": "En la cocina",
+      "en": "In the kitchen",
+      "fr": "Dans la cuisine"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "es": [
+    {
+     "title": "Ser and estar",
+     "body": "\"Es sábado\" names the day with ser. \"El pan está caliente\" describes a temporary state with estar."
+    },
+    {
+     "title": "Telling time",
+     "body": "\"Son las dos\" means it's two o'clock. Use \"a las tres\" for at three."
+    }
+   ],
+   "en": [
+    {
+     "title": "Present simple",
+     "body": "The story uses the present simple for events: \"they buy\", \"Tomás looks\". Add -s after he, she, or it."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Il y a",
+     "body": "\"Il y a\" means there is or there are. The negative is \"il n'y a pas de\"."
+    },
+    {
+     "title": "Some: du, des",
+     "body": "French uses du, de la, and des for an unspecified amount: \"du pain\", \"des tomates\"."
+    }
+   ]
+  }
+ },
+ "cat": {
+  "focus": {
+   "es": [
+    "gato",
+    "buscar",
+    "cocina",
+    "caja",
+    "suelo",
+    "ruido"
+   ],
+   "en": [
+    "cat",
+    "kitchen",
+    "box",
+    "floor",
+    "noise",
+    "under"
+   ],
+   "fr": [
+    "chat",
+    "chercher",
+    "cuisine",
+    "boîte",
+    "bruit",
+    "derrière"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "es": "¿De qué color es Miko?",
+     "en": "What color is Miko?",
+     "fr": "De quelle couleur est Miko ?"
+    },
+    "options": [
+     {
+      "es": "Negro y blanco",
+      "en": "Black and white",
+      "fr": "Noir et blanc"
+     },
+     {
+      "es": "Gris",
+      "en": "Gray",
+      "fr": "Gris"
+     },
+     {
+      "es": "Rojo",
+      "en": "Red",
+      "fr": "Roux"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Dónde busca Pablo?",
+     "en": "Where does Pablo look?",
+     "fr": "Où est-ce que Pablo cherche ?"
+    },
+    "options": [
+     {
+      "es": "En el baño",
+      "en": "In the bathroom",
+      "fr": "Dans la salle de bain"
+     },
+     {
+      "es": "En el jardín",
+      "en": "In the garden",
+      "fr": "Dans le jardin"
+     },
+     {
+      "es": "En la cocina",
+      "en": "In the kitchen",
+      "fr": "Dans la cuisine"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Dónde está Miko?",
+     "en": "Where is Miko?",
+     "fr": "Où est Miko ?"
+    },
+    "options": [
+     {
+      "es": "En una caja",
+      "en": "In a box",
+      "fr": "Dans une boîte"
+     },
+     {
+      "es": "Debajo de la mesa",
+      "en": "Under the table",
+      "fr": "Sous la table"
+     },
+     {
+      "es": "En el jardín",
+      "en": "In the garden",
+      "fr": "Dans le jardin"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "es": [
+    {
+     "title": "Where things are",
+     "body": "Use estar for location: \"¿Dónde está Miko?\" Use hay to say something exists: \"hay libros\"."
+    },
+    {
+     "title": "Position words",
+     "body": "debajo de (under), detrás de (behind), en (in, on)."
+    }
+   ],
+   "en": [
+    {
+     "title": "Prepositions of place",
+     "body": "in the kitchen, under the table, behind the door, on the floor."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Negation",
+     "body": "Wrap the verb in ne … pas: \"il n'est pas là\". Before a vowel, ne becomes n'."
+    }
+   ]
+  }
+ },
+ "lighthouse": {
+  "focus": {
+   "es": [
+    "faro",
+    "subir",
+    "llave",
+    "encender",
+    "lluvia",
+    "recordar"
+   ],
+   "en": [
+    "lighthouse",
+    "climb",
+    "key",
+    "rain",
+    "remember",
+    "harbor"
+   ],
+   "fr": [
+    "phare",
+    "monter",
+    "clé",
+    "allumer",
+    "pluie",
+    "souvenir"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "es": "¿Por qué sube Clara sola al faro?",
+     "en": "Why does Clara climb the lighthouse alone?",
+     "fr": "Pourquoi Clara monte-t-elle seule au phare ?"
+    },
+    "options": [
+     {
+      "es": "Su abuelo está enfermo",
+      "en": "Her grandfather is sick",
+      "fr": "Son grand-père est malade"
+     },
+     {
+      "es": "Su abuelo está en el puerto",
+      "en": "Her grandfather is at the harbor",
+      "fr": "Son grand-père est au port"
+     },
+     {
+      "es": "Quiere ver los barcos",
+      "en": "She wants to see the boats",
+      "fr": "Elle veut voir les bateaux"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Dónde está el interruptor?",
+     "en": "Where is the switch?",
+     "fr": "Où est l'interrupteur ?"
+    },
+    "options": [
+     {
+      "es": "Detrás de la puerta",
+      "en": "Behind the door",
+      "fr": "Derrière la porte"
+     },
+     {
+      "es": "Debajo de la lámpara",
+      "en": "Under the lamp",
+      "fr": "Sous la lampe"
+     },
+     {
+      "es": "Junto a la ventana",
+      "en": "By the window",
+      "fr": "Près de la fenêtre"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Qué hace el abuelo con la llave al final?",
+     "en": "What does the grandfather do with the key at the end?",
+     "fr": "Que fait le grand-père de la clé à la fin ?"
+    },
+    "options": [
+     {
+      "es": "Deja que Clara la guarde",
+      "en": "He lets Clara keep it",
+      "fr": "Il laisse Clara la garder"
+     },
+     {
+      "es": "La esconde",
+      "en": "He hides it",
+      "fr": "Il la cache"
+     },
+     {
+      "es": "La pierde",
+      "en": "He loses it",
+      "fr": "Il la perd"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "es": [
+    {
+     "title": "Commands with pronouns",
+     "body": "Pronouns attach to affirmative commands: \"guárdala\" = guarda + la (keep it)."
+    },
+    {
+     "title": "Weather with hacer",
+     "body": "\"Hace frío\" literally says \"it makes cold\"."
+    }
+   ],
+   "en": [
+    {
+     "title": "Comparatives",
+     "body": "Add -er or use more: \"bigger than she is\", \"older\"."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Ne … que",
+     "body": "\"Il n'y a qu'une maison\" means there is only one house."
+    },
+    {
+     "title": "Object pronouns",
+     "body": "Pronouns go before the verb: \"il lui donne une clé\", \"elle ne le trouve pas\"."
+    }
+   ]
+  }
+ },
+ "bike": {
+  "focus": {
+   "es": [
+    "bicicleta",
+    "arreglar",
+    "rueda",
+    "ganar",
+    "lago",
+    "orgullo"
+   ],
+   "en": [
+    "bicycle",
+    "fix",
+    "wheel",
+    "earn",
+    "lake",
+    "hill"
+   ],
+   "fr": [
+    "vélo",
+    "réparer",
+    "roue",
+    "gagner",
+    "lac",
+    "colline"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "es": "¿Qué le faltaba a la bicicleta?",
+     "en": "What was the bicycle missing?",
+     "fr": "Que manquait-il au vélo ?"
+    },
+    "options": [
+     {
+      "es": "Una rueda",
+      "en": "A wheel",
+      "fr": "Une roue"
+     },
+     {
+      "es": "Un asiento",
+      "en": "A seat",
+      "fr": "Une selle"
+     },
+     {
+      "es": "Una luz",
+      "en": "A light",
+      "fr": "Une lumière"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Cómo ganó dinero Samir?",
+     "en": "How did Samir earn money?",
+     "fr": "Comment Samir a-t-il gagné de l'argent ?"
+    },
+    "options": [
+     {
+      "es": "Trabajando en un jardín",
+      "en": "Working in a garden",
+      "fr": "En travaillant dans un jardin"
+     },
+     {
+      "es": "Vendiendo pan",
+      "en": "Selling bread",
+      "fr": "En vendant du pain"
+     },
+     {
+      "es": "Limpiando el lago",
+      "en": "Cleaning the lake",
+      "fr": "En nettoyant le lac"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Adónde fueron los amigos?",
+     "en": "Where did the friends go?",
+     "fr": "Où sont allés les amis ?"
+    },
+    "options": [
+     {
+      "es": "Al lago",
+      "en": "To the lake",
+      "fr": "Au lac"
+     },
+     {
+      "es": "A la playa",
+      "en": "To the beach",
+      "fr": "À la plage"
+     },
+     {
+      "es": "A la ciudad",
+      "en": "To the city",
+      "fr": "En ville"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "es": [
+    {
+     "title": "Two past tenses",
+     "body": "The preterite moves the story forward (\"encontró\", \"compró\"). The imperfect sets the scene (\"estaba sucia\", \"quería ir\")."
+    }
+   ],
+   "en": [
+    {
+     "title": "Past simple",
+     "body": "Regular verbs add -ed (cleaned, worked). Irregular ones change: find → found, buy → bought, swim → swam."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Passé composé and imparfait",
+     "body": "\"Il a trouvé\" is a finished event. \"Il était sale\" describes the background."
+    }
+   ]
+  }
+ },
+ "train": {
+  "focus": {
+   "es": [
+    "cuaderno",
+    "dibujo",
+    "asiento",
+    "puente",
+    "fijar",
+    "estrecho"
+   ],
+   "en": [
+    "notebook",
+    "drawing",
+    "seat",
+    "bridge",
+    "notice",
+    "narrow"
+   ],
+   "fr": [
+    "carnet",
+    "dessin",
+    "siège",
+    "pont",
+    "remarquer",
+    "étroit"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "es": "¿Qué encuentra Mateo en la última página?",
+     "en": "What does Mateo find on the last page?",
+     "fr": "Que trouve Mateo sur la dernière page ?"
+    },
+    "options": [
+     {
+      "es": "Un dibujo de su cara",
+      "en": "A drawing of his face",
+      "fr": "Un dessin de son visage"
+     },
+     {
+      "es": "Una dirección",
+      "en": "An address",
+      "fr": "Une adresse"
+     },
+     {
+      "es": "Un billete de tren",
+      "en": "A train ticket",
+      "fr": "Un billet de train"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Cómo encuentra a la mujer?",
+     "en": "How does he find the woman?",
+     "fr": "Comment retrouve-t-il la femme ?"
+    },
+    "options": [
+     {
+      "es": "Siguiendo los dibujos",
+      "en": "By following the drawings",
+      "fr": "En suivant les dessins"
+     },
+     {
+      "es": "Preguntando en la estación",
+      "en": "By asking at the station",
+      "fr": "En demandant à la gare"
+     },
+     {
+      "es": "Esperando el tren",
+      "en": "By waiting for the train",
+      "fr": "En attendant le train"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Qué sugiere el final?",
+     "en": "What does the ending suggest?",
+     "fr": "Que suggère la fin ?"
+    },
+    "options": [
+     {
+      "es": "Ella dejó el cuaderno a propósito",
+      "en": "She left the notebook on purpose",
+      "fr": "Elle a laissé le carnet exprès"
+     },
+     {
+      "es": "Ella no lo reconoce",
+      "en": "She doesn't recognize him",
+      "fr": "Elle ne le reconnaît pas"
+     },
+     {
+      "es": "El cuaderno era de Mateo",
+      "en": "The notebook was Mateo's",
+      "fr": "Le carnet était à Mateo"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "es": [
+    {
+     "title": "Pluperfect",
+     "body": "había + participle places one past event before another: \"lo había dibujado\"."
+    },
+    {
+     "title": "Como si",
+     "body": "\"Como si fueran un mapa\" uses the imperfect subjunctive after como si."
+    }
+   ],
+   "en": [
+    {
+     "title": "Past perfect",
+     "body": "had + past participle: \"He had worked all day.\""
+    }
+   ],
+   "fr": [
+    {
+     "title": "Passé simple",
+     "body": "Written stories use the passé simple: \"monta\", \"s'assit\", \"trouva\". In speech you would hear the passé composé."
+    }
+   ]
+  }
+ },
+ "garden": {
+  "focus": {
+   "es": [
+    "brotar",
+    "invernadero",
+    "etiqueta",
+    "marchitar",
+    "echar",
+    "atrever"
+   ],
+   "en": [
+    "greenhouse",
+    "label",
+    "wither",
+    "tend",
+    "sprout",
+    "dare"
+   ],
+   "fr": [
+    "serre",
+    "étiquette",
+    "faner",
+    "pousser",
+    "oser",
+    "tige"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "es": "¿Cuándo brota una planta nueva?",
+     "en": "When does a new plant sprout?",
+     "fr": "Quand une nouvelle plante pousse-t-elle ?"
+    },
+    "options": [
+     {
+      "es": "Cuando nadie usa ya una palabra",
+      "en": "When no one uses a word anymore",
+      "fr": "Quand plus personne n'emploie un mot"
+     },
+     {
+      "es": "Cuando alguien inventa una palabra",
+      "en": "When someone invents a word",
+      "fr": "Quand quelqu'un invente un mot"
+     },
+     {
+      "es": "Cada otoño",
+      "en": "Every autumn",
+      "fr": "Chaque automne"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Qué opina el profesor al principio?",
+     "en": "What does the teacher think at first?",
+     "fr": "Que pense le professeur au début ?"
+    },
+    "options": [
+     {
+      "es": "Que las palabras inútiles ocupan espacio",
+      "en": "That useless words take up space",
+      "fr": "Que les mots inutiles prennent de la place"
+     },
+     {
+      "es": "Que hay que salvar todas las palabras",
+      "en": "That every word must be saved",
+      "fr": "Qu'il faut sauver tous les mots"
+     },
+     {
+      "es": "Que la biblioteca es pequeña",
+      "en": "That the library is small",
+      "fr": "Que la bibliothèque est petite"
+     }
+    ]
+   },
+   {
+    "q": {
+     "es": "¿Por qué se alegra Inés de que la flor se marchite?",
+     "en": "Why is Inés glad the flower withered?",
+     "fr": "Pourquoi Inès se réjouit-elle que la fleur soit fanée ?"
+    },
+    "options": [
+     {
+      "es": "Alguien volvió a usar la palabra",
+      "en": "Someone is using the word again",
+      "fr": "Quelqu'un emploie de nouveau le mot"
+     },
+     {
+      "es": "No le gustaba esa flor",
+      "en": "She disliked that flower",
+      "fr": "Elle n'aimait pas cette fleur"
+     },
+     {
+      "es": "Va a cerrar el invernadero",
+      "en": "She is closing the greenhouse",
+      "fr": "Elle va fermer la serre"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "es": [
+    {
+     "title": "Verbal periphrases",
+     "body": "dejar de + infinitive (stop doing), volver a + infinitive (do again), llevar + time + gerund (have been doing)."
+    }
+   ],
+   "en": [
+    {
+     "title": "Past perfect continuous",
+     "body": "\"had been tending them for thirty years\" stresses duration up to a point in the past."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Dont",
+     "body": "dont replaces de + noun: \"une fleur dont le nom…\", \"une place dont les élèves avaient besoin\"."
+    }
+   ]
+  }
+ },
+ "alice": {
+  "focus": {
+   "en": [
+    "rabbit",
+    "watch",
+    "curiosity",
+    "hedge",
+    "shelf",
+    "jar"
+   ],
+   "fr": [
+    "lapin",
+    "montre",
+    "curiosité",
+    "puits",
+    "pot",
+    "tomber"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "What did the White Rabbit take out of its pocket?",
+     "fr": "Qu’est-ce que le Lapin tire de sa poche ?"
+    },
+    "options": [
+     {
+      "en": "A watch",
+      "fr": "Une montre"
+     },
+     {
+      "en": "A key",
+      "fr": "Une clé"
+     },
+     {
+      "en": "A map",
+      "fr": "Une carte"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "What was inside the jar Alice took from the shelf?",
+     "fr": "Qu’y avait-il dans le pot pris par Alice ?"
+    },
+    "options": [
+     {
+      "en": "Nothing",
+      "fr": "Rien"
+     },
+     {
+      "en": "Marmalade",
+      "fr": "De la confiture"
+     },
+     {
+      "en": "Tea",
+      "fr": "Du thé"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "Why did Alice not drop the jar?",
+     "fr": "Pourquoi Alice n’a-t-elle pas lâché le pot ?"
+    },
+    "options": [
+     {
+      "en": "She feared hurting someone below",
+      "fr": "Elle craignait de blesser quelqu’un en bas"
+     },
+     {
+      "en": "She wanted to keep it",
+      "fr": "Elle voulait le garder"
+     },
+     {
+      "en": "It was too heavy",
+      "fr": "Il était trop lourd"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Either … or",
+     "body": "\"Either the well was very deep, or she fell very slowly\" offers two possible explanations."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Passé simple",
+     "body": "Literary French tells past events in the passé simple: \"prit\" (prendre), \"regarda\" (regarder). In speech you would use the passé composé."
+    }
+   ]
+  }
+ },
+ "candide": {
+  "focus": {
+   "en": [
+    "castle",
+    "judgment",
+    "servant",
+    "prove",
+    "magnificent",
+    "foolish"
+   ],
+   "fr": [
+    "château",
+    "jugement",
+    "domestique",
+    "prouver",
+    "soupçonner",
+    "digne"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "What does Pangloss teach?",
+     "fr": "Qu’enseigne Pangloss ?"
+    },
+    "options": [
+     {
+      "en": "That everything is for the best",
+      "fr": "Que tout est pour le mieux"
+     },
+     {
+      "en": "That the world is getting worse",
+      "fr": "Que le monde empire"
+     },
+     {
+      "en": "That nothing can be proved",
+      "fr": "Qu’on ne peut rien prouver"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "According to Pangloss, what were noses made for?",
+     "fr": "Selon Pangloss, pourquoi les nez ont-ils été faits ?"
+    },
+    "options": [
+     {
+      "en": "To hold spectacles",
+      "fr": "Pour porter des lunettes"
+     },
+     {
+      "en": "To smell flowers",
+      "fr": "Pour sentir les fleurs"
+     },
+     {
+      "en": "To breathe",
+      "fr": "Pour respirer"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Irony",
+     "body": "The baron is powerful \"for his castle had not only a gate, but windows.\" The narrator praises him for something ordinary to mock him."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Irony",
+     "body": "Voltaire mocks the baron by praising ordinary things, such as a castle that has a door and windows. Look for praise that is too generous to be sincere."
+    }
+   ]
+  }
+ },
+ "carol": {
+  "focus": {
+   "en": [
+    "doubt",
+    "burial",
+    "partner",
+    "funeral",
+    "bargain",
+    "ancestors"
+   ],
+   "fr": [
+    "doute",
+    "cercueil",
+    "associé",
+    "funérailles",
+    "sagesse",
+    "ancêtre"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "What was Marley to Scrooge?",
+     "fr": "Qui était Marley pour Scrooge ?"
+    },
+    "options": [
+     {
+      "en": "His business partner",
+      "fr": "Son associé"
+     },
+     {
+      "en": "His brother",
+      "fr": "Son frère"
+     },
+     {
+      "en": "His servant",
+      "fr": "Son domestique"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "Why does the narrator insist that Marley was dead?",
+     "fr": "Pourquoi le narrateur insiste-t-il sur la mort de Marley ?"
+    },
+    "options": [
+     {
+      "en": "Otherwise nothing wonderful can come of the story",
+      "fr": "Sinon l’histoire n’aurait rien de merveilleux"
+     },
+     {
+      "en": "Because Scrooge denies it",
+      "fr": "Parce que Scrooge le nie"
+     },
+     {
+      "en": "Because the register was lost",
+      "fr": "Parce que le registre était perdu"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Sole",
+     "body": "\"His sole executor, his sole administrator … his sole friend.\" Repeating sole (only) stresses how alone both men are."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Passé simple",
+     "body": "The translator uses the literary past: \"signa\" (signer). Regular -er verbs end in -a for il or elle. In speech you would say \"a signé\"."
+    }
+   ]
+  }
+ },
+ "eighty-days": {
+  "focus": {
+   "en": [
+    "avoid",
+    "resemble",
+    "merchant",
+    "fortune",
+    "habit",
+    "recommend"
+   ],
+   "fr": [
+    "mystérieux",
+    "ressembler",
+    "marchand",
+    "fortune",
+    "généreux",
+    "silencieux"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "Which club did Phileas Fogg belong to?",
+     "fr": "De quel club Phileas Fogg était-il membre ?"
+    },
+    "options": [
+     {
+      "en": "The Reform Club",
+      "fr": "Le Reform-Club"
+     },
+     {
+      "en": "A scientific society",
+      "fr": "Une société savante"
+     },
+     {
+      "en": "A sailing club",
+      "fr": "Un club nautique"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "What was unknown even to those who knew Fogg best?",
+     "fr": "Qu’ignoraient même ceux qui connaissaient le mieux Fogg ?"
+    },
+    "options": [
+     {
+      "en": "How he had made his fortune",
+      "fr": "Comment il avait fait fortune"
+     },
+     {
+      "en": "Where he lived",
+      "fr": "Où il habitait"
+     },
+     {
+      "en": "Whether he was rich",
+      "fr": "S’il était riche"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Neither … nor",
+     "body": "\"He was not lavish, nor, on the contrary, avaricious.\" Nor adds a second negative."
+    }
+   ],
+   "fr": [
+    {
+     "title": "Ni … ni",
+     "body": "\"Ni … ni\" means neither … nor. Verne piles up negatives to show how little is known about Fogg."
+    }
+   ]
+  }
+ },
+ "inferno": {
+  "focus": {
+   "en": [
+    "astray",
+    "savage",
+    "dread",
+    "weary",
+    "shore",
+    "perilous"
+   ],
+   "es": [
+    "selva",
+    "amargo",
+    "pavor",
+    "reposo",
+    "áspero",
+    "penoso"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "Where does the poet find himself at the start?",
+     "es": "¿Dónde se encuentra el poeta al comienzo?"
+    },
+    "options": [
+     {
+      "en": "Lost in a dark forest",
+      "es": "Perdido en una selva oscura"
+     },
+     {
+      "en": "On a ship at sea",
+      "es": "En un barco en el mar"
+     },
+     {
+      "en": "At the gates of a city",
+      "es": "A las puertas de una ciudad"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "What calms his fear a little?",
+     "es": "¿Qué calma un poco su miedo?"
+    },
+    "options": [
+     {
+      "en": "Seeing light on the mountain",
+      "es": "Ver la luz sobre la montaña"
+     },
+     {
+      "en": "Hearing a friend’s voice",
+      "es": "Oír la voz de un amigo"
+     },
+     {
+      "en": "Finding a house",
+      "es": "Encontrar una casa"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Poetic contractions",
+     "body": "Cary shortens past endings: \"fail’d\" is failed, \"look’d\" is looked, \"e’en\" is even."
+    }
+   ],
+   "es": [
+    {
+     "title": "Por + infinitive",
+     "body": "\"Por haberme apartado del camino recto\" gives the cause: because I had strayed from the straight path."
+    }
+   ]
+  }
+ },
+ "marianela": {
+  "focus": {
+   "en": [
+    "twilight",
+    "path",
+    "traveller",
+    "puzzled",
+    "mud",
+    "chimney"
+   ],
+   "es": [
+    "viajero",
+    "atravesar",
+    "aguardar",
+    "pendiente",
+    "lodo",
+    "chimenea"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "Where is the traveller trying to go?",
+     "es": "¿Adónde intenta llegar el viajero?"
+    },
+    "options": [
+     {
+      "en": "To the mines of Socartes",
+      "es": "A las minas de Socartes"
+     },
+     {
+      "en": "To the coast",
+      "es": "A la costa"
+     },
+     {
+      "en": "To Madrid",
+      "es": "A Madrid"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "What directions had he been given?",
+     "es": "¿Qué indicaciones le habían dado?"
+    },
+    "options": [
+     {
+      "en": "Cross the river and go straight on",
+      "es": "Cruzar el río y seguir adelante"
+     },
+     {
+      "en": "Follow the railway to the left",
+      "es": "Seguir la vía del tren a la izquierda"
+     },
+     {
+      "en": "Wait for a guide at the inn",
+      "es": "Esperar a un guía en la posada"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Dialogue dashes",
+     "body": "This translation keeps the Spanish habit of opening speech with a dash."
+    }
+   ],
+   "es": [
+    {
+     "title": "Attached pronouns",
+     "body": "Older prose attaches pronouns to the verb: \"Detúvose\" means \"se detuvo\" (he stopped)."
+    }
+   ]
+  }
+ },
+ "odyssey": {
+  "focus": {
+   "en": [
+    "hero",
+    "folly",
+    "perish",
+    "shipwreck",
+    "pity",
+    "revenge"
+   ],
+   "es": [
+    "héroe",
+    "locura",
+    "perecer",
+    "patria",
+    "compadecer",
+    "venganza"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "Who kept Ulysses from returning home?",
+     "es": "¿Quién retenía a Ulises lejos de su hogar?"
+    },
+    "options": [
+     {
+      "en": "The goddess Calypso",
+      "es": "La diosa Calipso"
+     },
+     {
+      "en": "The Sun-god Hyperion",
+      "es": "El dios Sol Hiperión"
+     },
+     {
+      "en": "His wife",
+      "es": "Su esposa"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "Which god still refused to pity Ulysses?",
+     "es": "¿Qué dios seguía sin compadecerse de Ulises?"
+    },
+    "options": [
+     {
+      "en": "Neptune",
+      "es": "Neptuno"
+     },
+     {
+      "en": "Jove",
+      "es": "Júpiter"
+     },
+     {
+      "en": "Mercury",
+      "es": "Mercurio"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Formal connectors",
+     "body": "\"Moreover\", \"nevertheless\", and \"inasmuch as\" link ideas in formal prose. In everyday English: also, even so, and because."
+    }
+   ],
+   "es": [
+    {
+     "title": "Older Spanish",
+     "body": "This translation keeps old spellings such as \"vió\" (vio) and \"á\" (a). \"Mas\" without an accent means but, and \"Comiéronse\" means \"se comieron\"."
+    }
+   ]
+  }
+ },
+ "quixote": {
+  "focus": {
+   "en": [
+    "leisure",
+    "income",
+    "neglected",
+    "chivalry",
+    "wound",
+    "curate"
+   ],
+   "es": [
+    "flaco",
+    "hacienda",
+    "hidalgo",
+    "caballería",
+    "afición",
+    "cura"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "What did the gentleman spend most of his free time doing?",
+     "es": "¿A qué dedicaba el hidalgo casi todo su tiempo libre?"
+    },
+    "options": [
+     {
+      "en": "Reading books of chivalry",
+      "es": "A leer libros de caballerías"
+     },
+     {
+      "en": "Farming his land",
+      "es": "A cultivar sus tierras"
+     },
+     {
+      "en": "Writing letters",
+      "es": "A escribir cartas"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "How did he pay for more books?",
+     "es": "¿Cómo pagaba más libros?"
+    },
+    "options": [
+     {
+      "en": "He sold farmland",
+      "es": "Vendió tierras de cultivo"
+     },
+     {
+      "en": "He borrowed from the curate",
+      "es": "Pidió dinero al cura"
+     },
+     {
+      "en": "He sold his horse",
+      "es": "Vendió su caballo"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Archaic phrasing",
+     "body": "\"Not long since\" means not long ago. \"You must know, then\" invites the reader in, like \"Now, you should know\"."
+    }
+   ],
+   "es": [
+    {
+     "title": "The opening line",
+     "body": "\"En un lugar de la Mancha, de cuyo nombre no quiero acordarme\" is the most famous first sentence in Spanish. Here \"lugar\" means a small village."
+    }
+   ]
+  }
+ },
+ "treasure-island": {
+  "focus": {
+   "en": [
+    "inn",
+    "seaman",
+    "lodging",
+    "scar",
+    "cove",
+    "cliff"
+   ],
+   "es": [
+    "posada",
+    "marino",
+    "cicatriz",
+    "caleta",
+    "mejilla",
+    "tesoro"
+   ]
+  },
+  "questions": [
+   {
+    "q": {
+     "en": "What detail does the narrator keep secret?",
+     "es": "¿Qué detalle mantiene en secreto el narrador?"
+    },
+    "options": [
+     {
+      "en": "The location of the island",
+      "es": "La situación de la isla"
+     },
+     {
+      "en": "The name of the inn",
+      "es": "El nombre de la posada"
+     },
+     {
+      "en": "The year of the story",
+      "es": "El año de la historia"
+     }
+    ]
+   },
+   {
+    "q": {
+     "en": "What mark did the old seaman have?",
+     "es": "¿Qué señal tenía el viejo marinero?"
+    },
+    "options": [
+     {
+      "en": "A sabre cut across one cheek",
+      "es": "Una cicatriz de sable en la mejilla"
+     },
+     {
+      "en": "A wooden leg",
+      "es": "Una pata de palo"
+     },
+     {
+      "en": "A patch over one eye",
+      "es": "Un parche en un ojo"
+     }
+    ]
+   }
+  ],
+  "notes": {
+   "en": [
+    {
+     "title": "Took up",
+     "body": "\"I take up my pen\" means I start writing. \"Took up his lodging\" means he came to stay."
+    }
+   ],
+   "es": [
+    {
+     "title": "Idioms",
+     "body": "\"Poner manos á la obra\" means to get to work, and \"dejarse algo en el tintero\" means to leave something out. The accented \"á\" is old spelling."
+    }
+   ]
+  }
+ }
+}

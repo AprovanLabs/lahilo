@@ -1,11 +1,69 @@
-# ![Lahilo](client/public/logo-6x.png)
+# lahilo
 
-Learn languages naturally with [lahilo](https://lahilo.aprovan.com/)
+Learn Spanish, French, or English by reading. Tap any word for its meaning, keep the translation one tap away, and remember new words in the sentences where you met them.
 
-<br />
+- **Reader** with instant word lookup, side-by-side or line-by-line translation, pages that fit the screen, and read-aloud.
+- **Recall while you read.** Quick checks on page turns, a recall prompt before revealing saved words, and a short quiz after each chapter.
+- **Spaced review** that moves from recognizing a word to filling a gap to typing it.
+- **Library** of six graded stories (A1 to B2) and nine realigned public-domain excerpts, each with a lesson.
+- **Studio** for importing your own text, aligning a translation, auditing quality, drafting lessons, and sharing reading assignments as files.
+- **Private by default.** No account. Reading data stays in the browser and can be exported.
 
-|                                                                                                                             <a href="https://sampsonjacob.com" target="_blank">**Jacob Sampson**</a>                                                                                                                             |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                                                                                                             [![JacobSampson](https://avatars3.githubusercontent.com/u/42616056?s=200&v=4)](http://sampsonjacob.com)                                                                                                              |
-| <a href="http://linkedin.com/in/jacob-i-sampson" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"></a> <a href="mailto: jacob.samps@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"></a> |
+## Run it
 
+Requires Node 24 and pnpm 9.
+
+```sh
+pnpm install
+pnpm dev                      # http://localhost:5173
+LAHILO_AI=fake pnpm dev       # with the local stand-in model
+```
+
+## Check it
+
+```sh
+pnpm lint
+pnpm test                     # unit tests, including an audit of every book
+pnpm build
+pnpm exec playwright install chromium
+pnpm e2e                      # desktop and mobile browser tests against the build
+```
+
+Set `PW_CHANNEL=chrome` to run browser tests with an installed Chrome.
+
+## Host it
+
+`pnpm build` writes a static site to `dist/` and a single-file server to `dist-server/`.
+
+- **Static:** serve `dist/` from any static host. Everything except optional AI assistance works.
+- **Server:** run `pnpm start`, or build the container:
+
+```sh
+docker build -t lahilo .
+docker run -p 8080:8080 lahilo
+```
+
+## AI assistance
+
+Every feature has a fast path that runs on the device. AI is an optional second step that the reader asks for, and it is off by default.
+
+`LAHILO_AI=fake` answers with a deterministic local model. `LAHILO_AI=live` calls OpenRouter only when an API key, an access code, a daily call limit, and a total budget are all set. Live requests are rebuilt from built-in library text, so nothing a reader types or imports reaches the provider. See `.env.example`.
+
+## Layout
+
+| Path                     | Contents                                                               |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `src/core`               | Lookup, alignment, analysis, scheduling, quizzes, and planning. No UI. |
+| `src/app`, `src/screens` | React app                                                              |
+| `server`                 | Static hosting and the AI gate                                         |
+| `content`                | Books, lessons, and curated glossary                                   |
+| `data/lexicon`           | Compiled dictionaries                                                  |
+| `scripts`                | Content and dictionary builders                                        |
+| `tests`, `e2e`           | Unit and browser tests                                                 |
+| `docs`                   | Product documentation                                                  |
+
+To add a book, drop a text file in `content/stories` or `content/classics` using the format described in `scripts/build-content.mjs`, add its lesson to `content/lessons.json`, and run `pnpm test`.
+
+## Credits
+
+Dictionary data is derived from Wiktionary and other open datasets. Sources and licenses are in [`data/lexicon/ATTRIBUTION.md`](data/lexicon/ATTRIBUTION.md). Classic texts are in the public domain; each file names its source.

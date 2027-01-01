@@ -1,0 +1,32 @@
+@id: marianela
+@level: B2
+@cover: hills
+@author: Benito Pérez Galdós
+@title: Marianela | Marianela
+@blurb: A traveler loses his way at nightfall on the road to the mines of Socartes.
+@source: Public domain. Clara Bell (en). Project Gutenberg #17340, #48818. From the original Lahilo catalog.
+@langs: es en
+
+# Capítulo I: Perdido | Chapter I: Gone Astray
+
+Se puso el sol. Tras el breve crepúsculo vino tranquila y oscura la noche, en cuyo negro seno murieron poco a poco los últimos rumores de la tierra soñolienta, | The sun had set. After the brief interval of twilight the night fell calm and dark, and in its gloomy bosom the last sounds of a sleepy world died gently away.
+y el viajero siguió adelante en su camino, apresurando su paso a medida que avanzaba la noche. | The traveller went forward on his way, hastening his step as night came on;
+Iba por angosta vereda, de esas que sobre el césped traza el constante pisar de hombres y brutos, y subía sin cansancio por un cerro en cuyas vertientes se alzaban pintorescos grupos de guinderos, hayas y robles. | the path he followed was narrow and worn by the constant tread of men and beasts, and led gently up a hill on whose verdant slopes grew picturesque clumps of wild cherry trees, beeches and oaks.
+(Ya se ve que estamos en el Norte de España.) | —The reader perceives that we are in the north of Spain.
+
+Era un hombre de mediana edad, de complexión recia, buena talla, ancho de espaldas, resuelto de ademanes, firme de andadura, basto de facciones, de mirar osado y vivo, ligero a pesar de su regular obesidad, y (dígase de una vez aunque sea prematuro) excelente persona por doquiera que se le mirara. | Our traveller was a man of middle age, strongly built, tall and broad-shouldered; his movements were brisk and resolute, his step firm, his manner somewhat rugged, his eye bold and bright; his pace was nimble, considering that he was decidedly stout, and he was—the reader may at once be told, though somewhat prematurely—as good a soul as you may meet with anywhere.
+
+Vestía el traje propio de los señores acomodados que viajan en verano, con el redondo sombrerete, que debe a su fealdad el nombre de hongo, gemelos de campo pendientes de una correa, y grueso bastón que, entre paso y paso, le servía para apalear las zarzas cuando extendían sus ramas llenas de afiladas uñas para atraparle la ropa. | He was dressed, as a man in easy circumstances should be dressed for a journey in spring weather, with one of those round shady hats, which, from their ugly shape, have been nicknamed mushrooms (hongo), a pair of field-glasses hanging to a strap, and a knotted stick which, when he did not use it to support his steps, served to push aside the brambles when they flung their thorny branches across so as to catch his dress.
+
+Detúvose, y mirando a todo el círculo del horizonte, parecía impaciente y desasosegado. | He presently stopped, and gazing round the dim horizon, he seemed vexed and puzzled.
+Sin duda no tenía gran confianza en la exactitud de su itinerario y aguardaba el paso de algún aldeano que le diese buenos informes topográficos para llegar pronto y derechamente a su destino. | He evidently was not sure of his way and was looking round for some passing native of the district who might give him such topographical information as might enable him to reach his destination.
+
+—No puedo equivocarme—murmuró—. | "I cannot be mistaken," he said to himself.
+Me dijeron que atravesara el río por la pasadera… así lo hice. Después que marchara adelante, siempre adelante. | "They told me to cross the river by the stepping-stones—and I did so—then to walk on, straight on.
+En efecto, allá, detrás de mí queda esa apreciable villa, a quien yo llamaría Villafangosa por el buen surtido de lodos que hay en sus calles y caminos… | And there, to my right, I do in fact, see that detestable town which I should call Villafangosa by reason of the enormous amount of mud that chokes the streets.
+De modo que por aquí, adelante, siempre adelante (me gusta esta frase, y si yo tuviera escudo no le pondría otra divisa) he de llegar a las famosas minas de Socartes. | —Well then, I can but go 'on, straight on'—I rather like the phrase, and if I bore arms, I would adopt it for my motto—in order to find myself at last at the famous mines of Socartes."
+
+Después de andar largo trecho, añadió: —Me he perdido, no hay duda de que me he perdido… | But before he had gone much farther, he added: "I have lost my way, beyond a doubt I have lost my way.
+Aquí tienes, Teodoro Golfín, el resultado de tu adelante, siempre adelante. | —This, Teodoro Golfin, is the result of your 'on, straight on.'
+Estos palurdos no conocen el valor de las palabras. O han querido burlarse de ti, o ellos mismos ignoran dónde están las minas de Socartes. | Bah! these blockheads do not know the meaning of words; either they meant to laugh at you or else they did not know the way to the mines of Socartes.
+Un gran establecimiento minero ha de anunciarse con edificios, chimeneas, ruido de arrastres, resoplido de hornos, relincho de caballos, trepidación de máquinas, y yo no veo, ni huelo, ni oigo nada… | A huge mining establishment must be evident to the senses, with its buildings and chimneys, its noise of hammers and snorting of furnaces, neighing of horses and clattering of machinery—and I neither see, nor hear, nor smell anything.

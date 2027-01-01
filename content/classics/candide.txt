@@ -1,0 +1,35 @@
+@id: candide
+@level: B2
+@cover: castle
+@author: Voltaire
+@title: Candide | Candide, ou l’optimisme
+@blurb: A trusting young man learns that everything is for the best in the best of all possible worlds.
+@source: Public domain. Project Gutenberg #19942, #4650.
+@langs: en fr
+
+# Chapter I | Chapitre I
+
+In a castle of Westphalia, belonging to the Baron of Thunder-ten-Tronckh, lived a youth, whom nature had endowed with the most gentle manners. | Il y avait en Vestphalie, dans le château de M. le baron de Thunder-ten-tronckh, un jeune garçon à qui la nature avait donné les moeurs les plus douces.
+His countenance was a true picture of his soul. | Sa physionomie annonçait son âme.
+He combined a true judgment with simplicity of spirit, which was the reason, I apprehend, of his being called Candide. | Il avait le jugement assez droit, avec l’esprit le plus simple; c’est, je crois, pour cette raison qu’on le nommait Candide.
+The old servants of the family suspected him to have been the son of the Baron's sister, by a good, honest gentleman of the neighborhood, whom that young lady would never marry because he had been able to prove only seventy-one quarterings, the rest of his genealogical tree having been lost through the injuries of time. | Les anciens domestiques de la maison soupçonnaient qu’il était fils de la soeur de monsieur le baron et d’un bon et honnête gentilhomme du voisinage, que cette demoiselle ne voulut jamais épouser parce qu’il n’avait pu prouver que soixante et onze quartiers, et que le reste de son arbre généalogique avait été perdu par l’injure du temps.
+
+The Baron was one of the most powerful lords in Westphalia, for his castle had not only a gate, but windows. | Monsieur le baron était un des plus puissants seigneurs de la Westphalie, car son château avait une porte et des fenêtres.
+His great hall, even, was hung with tapestry. | Sa grande salle même était ornée d’une tapisserie.
+All the dogs of his farm-yards formed a pack of hounds at need; his grooms were his huntsmen; and the curate of the village was his grand almoner. | Tous les chiens de ses basses-cours composaient une meute dans le besoin; ses palefreniers étaient ses piqueurs; le vicaire du village était son grand-aumônier.
+They called him "My Lord," and laughed at all his stories. | Ils l’appelaient tous monseigneur, et ils riaient quand il fesait des contes.
+
+The Baron's lady weighed about three hundred and fifty pounds, and was therefore a person of great consideration, and she did the honours of the house with a dignity that commanded still greater respect. | Madame la baronne, qui pesait environ trois cent cinquante livres, s’attirait par là une très grande considération, et fesait les honneurs de la maison avec une dignité qui la rendait encore plus respectable.
+Her daughter Cunegonde was seventeen years of age, fresh-coloured, comely, plump, and desirable. | Sa fille Cunégonde, âgée de dix-sept ans, était haute en couleur, fraîche, grasse, appétissante.
+The Baron's son seemed to be in every respect worthy of his father. | Le fils du baron paraissait en tout digne de son père.
+The Preceptor Pangloss was the oracle of the family, and little Candide heard his lessons with all the good faith of his age and character. | Le précepteur Pangloss était l’oracle de la maison, et le petit Candide écoutait ses leçons avec toute la bonne foi de son âge et de son caractère.  De pan, tout, et glossa, langue. B.
+
+Pangloss was professor of metaphysico-theologico-cosmolo-nigology. | Pangloss enseignait la métaphysico-théologo-cosmolonigologie.
+He proved admirably that there is no effect without a cause, and that, in this best of all possible worlds, the Baron's castle was the most magnificent of castles, and his lady the best of all possible Baronesses. | Il prouvait admirablement qu’il n’y a point d’effet sans cause, et que, dans ce meilleur des mondes possibles, le château de monseigneur le baron était le plus beau des châteaux, et madame la meilleure des baronnes possibles.
+
+"It is demonstrable," said he, "that things cannot be otherwise than as they are; for all being created for an end, all is necessarily for the best end. | Il est démontré, disait-il, que les choses ne peuvent être autrement; car tout étant fait pour une fin, tout est nécessairement pour la meilleure fin.
+Observe, that the nose has been formed to bear spectacles—thus we have spectacles. | Remarquez bien que les nez ont été faits pour porter des lunettes; aussi avons-nous des lunettes.
+Legs are visibly designed for stockings—and we have stockings. | Les jambes sont visiblement instituées pour être chaussées, et nous avons des chausses.
+Stones were made to be hewn, and to construct castles—therefore my lord has a magnificent castle; for the greatest baron in the province ought to be the best lodged. | Les pierres ont été formées pour être taillées et pour en faire des châteaux; aussi monseigneur a un très beau château: le plus grand baron de la province doit être le mieux logé;
+Pigs were made to be eaten—therefore we eat pork all the year round. | et les cochons étant faits pour être mangés, nous mangeons du porc toute l’année:
+Consequently they who assert that all is well have said a foolish thing, they should have said all is for the best." | par conséquent, ceux qui ont avancé que tout est bien ont dit une sottise; il fallait dire que tout est au mieux.

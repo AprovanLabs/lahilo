@@ -1,0 +1,28 @@
+@id: treasure-island
+@level: B2
+@cover: chest
+@author: Robert Louis Stevenson
+@title: La isla del tesoro | Treasure Island
+@blurb: A scarred old sailor takes a room at the Admiral Benbow inn.
+@source: Public domain. Manuel Caballero (es). Project Gutenberg #45438, #120. From the original Lahilo catalog.
+@langs: es en
+
+# Capítulo I: El viejo lobo marino | Chapter I: The Old Sea-dog
+
+Imposible me ha sido rehusarme á las repetidas instancias que el Caballero Trelawney, el Doctor Livesey y otros muchos señores me han hecho para que escribiese la historia circunstanciada y completa de la Isla del Tesoro. Voy, pues, á poner manos á la obra contándolo todo, desde el alfa hasta el omega, sin dejarme cosa alguna en el tintero, exceptuando la determinación geográfica de la isla, y esto tan solamente porque tengo por seguro que en ella existe todavía un tesoro no descubierto. | Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is still treasure not yet lifted,
+Tomo la pluma en el año de gracia de 17—y retrocedo hasta la época en que mi padre tenía aún la posada del “Almirante Benbow,” y hasta el día en que por primera vez llegó á alojarse en ella aquel viejo marino de tez bronceada y curtida por los elementos, con su grande y visible cicatriz. | I take up my pen in the year of grace 17— and go back to the time when my father kept the Admiral Benbow inn and the brown old seaman with the sabre cut first took up his lodging under our roof.
+
+Todavía lo recuerdo como si aquello hubiera sucedido ayer: llegó á las puertas de la posada estudiando su aspecto, afanosa y atentamente, seguido por su maleta que alguien conducía tras él en una carretilla de mano. | I remember him as if it were yesterday, as he came plodding to the inn door, his sea-chest following behind him in a hand-barrow—
+Era un hombre alto, fuerte, pesado, con un moreno pronunciado, color de avellana. Su trenza ó coleta alquitranada le caía sobre los hombros de su nada limpia blusa marina. | a tall, strong, heavy, nut-brown man, his tarry pigtail falling over the shoulder of his soiled blue coat,
+Sus manos callosas, destrozadas y llenas de cicatrices enseñaban las extremidades de unas uñas rotas y negruzcas. Y su rostro moreno llevaba en una mejilla aquella gran cicatriz de sable, sucia y de un color blanquizco, lívido y repugnante. | his hands ragged and scarred, with black, broken nails, and the sabre cut across one cheek, a dirty, livid white.
+Todavía lo recuerdo, paseando su mirada investigadora en torno del cobertizo, silbando mientras examinaba y prorrumpiendo, en seguida, en aquella antigua canción marina que tan á menudo le oí cantar después: | I remember him looking round the cove and whistling to himself as he did so, and then breaking out in that old sea-song that he sang so often afterwards:
+
+“Son quince los que quieren el cofre de aquel muerto. Son quince ¡yo—ho—hó! son quince ¡viva el rom!” | “Fifteen men on the dead man’s chest— Yo-ho-ho, and a bottle of rum!”
+
+con una voz de viejo, temblorosa, alta, que parecía haberse formado y roto en las barras del cabrestante. | in the high, old tottering voice that seemed to have been tuned and broken at the capstan bars.
+Cuando pareció satisfecho de su examen llamó á la puerta con un pequeño bastón, especie de espeque que llevaba en la mano, y cuando acudió mi padre, le pidió bruscamente un vaso de rom. | Then he rapped on the door with a bit of stick like a handspike that he carried, and when my father appeared, called roughly for a glass of rum.
+Después que se le hubo servido lo saboreó lenta y pausadamente, como un antiguo catador, paladeándolo con delicia y sin cesar de recorrer alternativamente con la mirada, ora las rocas, ora la enseña de la posada. | This, when it was brought to him, he drank slowly, like a connoisseur, lingering on the taste and still looking about him at the cliffs and up at our signboard.
+
+—Esta es una caleta de buen fondo—dijo en su jerga marina—y al mismo tiempo una taberna muy bien situada. ¿Mucha clientela, patrón? | “This is a handy cove,” says he at length; “and a pleasant sittyated grog-shop. Much company, mate?”
+
+—Nó, le respondió mi padre, bastante poca, lo cual es tanto más sensible. | My father told him no, very little company, the more was the pity.
