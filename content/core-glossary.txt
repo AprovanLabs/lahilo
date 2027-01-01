@@ -1,0 +1,756 @@
+# Curated everyday vocabulary: pos|English|Spanish|French. The first form in each cell is the headword.
+x|the|el, la, los, las|le, la, les
+x|a, an|un, una|un, une
+x|of, from|de|de
+x|of the|del|du, des
+x|to the, at the|al|au, aux
+x|to, at|a|à
+x|in, on|en|dans, en
+x|on, about|sobre|sur
+x|with|con|avec
+x|with me|conmigo|avec moi
+x|without|sin|sans
+x|for|para|pour
+x|by, for, through|por|par
+x|and|y, e|et
+x|or|o, u|ou
+x|but|pero, mas|mais
+x|that, which, who|que|que, qui
+x|who|quien|qui
+x|what|qué|quoi, que
+x|because|porque|parce que, car
+x|if|si|si
+x|when|cuando|quand, lorsque
+x|where|donde|où
+x|how, like, as|como|comme, comment
+x|although, even though|aunque|bien que, quoique
+x|while|mientras|pendant que, tandis que
+x|since, from|desde|depuis, dès
+x|until, up to|hasta|jusque
+x|toward|hacia|vers
+x|between, among|entre|entre, parmi
+x|against|contra|contre
+x|during|durante|pendant, durant
+x|according to|según|selon
+x|I|yo|je
+x|you|tú, usted|tu, vous
+x|he|él|il
+x|she|ella|elle
+x|we, us|nosotros|nous
+x|they|ellos, ellas|ils, elles
+x|me|me, mí|me, moi
+x|you (object)|te, ti|te, toi
+x|him, it|lo|le
+x|to him, to her|le|lui
+x|to them|les|leur
+x|oneself, himself, herself|se|se, soi
+x|my|mi, mis|mon, ma, mes
+x|your|tu, tus|ton, ta, tes, votre, vos
+x|his, her, their|su, sus|son, sa, ses, leur, leurs
+x|our|nuestro|notre, nos
+x|this|este, esta, esto|ce, cet, cette, ceci
+x|that|ese, esa, eso, aquel, aquella, aquello|cela, ça, celui
+x|these|estos, estas|ces
+x|there|allí, ahí, allá|là, y
+x|here|aquí, acá|ici
+x|not|no|ne, pas
+x|yes|sí|oui
+x|very|muy|très
+x|more|más|plus, davantage
+x|less|menos|moins
+x|much, a lot, many|mucho|beaucoup
+x|little, few|poco|peu
+x|all, every|todo|tout
+x|other, another|otro|autre
+x|same|mismo|même
+x|each, every|cada|chaque
+x|some|algún, alguno|quelque
+x|someone|alguien|quelqu'un
+x|something|algo|quelque chose
+x|nothing|nada|rien
+x|nobody, no one|nadie|personne
+x|none, no|ningún, ninguno|aucun
+x|also, too|también|aussi
+x|neither, nor|ni|ni
+x|already|ya|déjà
+x|still, yet|todavía, aún|encore, toujours
+x|always|siempre|toujours
+x|never|nunca, jamás|jamais
+x|now|ahora|maintenant
+x|today|hoy|aujourd'hui
+x|yesterday|ayer|hier
+x|tomorrow|mañana|demain
+x|then, afterwards|después, luego|ensuite, puis, après
+x|before|antes|avant
+x|then, so|entonces|alors, donc
+x|soon|pronto|bientôt
+x|late|tarde|tard
+x|early|temprano|tôt
+x|well|bien|bien
+x|badly|mal|mal
+x|so, thus|así|ainsi
+x|so|tan|si, tellement
+x|so much|tanto|tant, autant
+x|only, just|solo, solamente|seulement
+x|almost|casi|presque
+x|perhaps, maybe|quizás, quizá|peut-être
+x|outside|fuera, afuera|dehors
+x|inside|dentro|dedans
+x|up, above|arriba|en haut
+x|down, below|abajo|en bas
+x|under|bajo, debajo|sous
+x|behind|detrás, tras|derrière
+x|in front of|delante, ante|devant
+x|near|cerca|près
+x|far|lejos|loin
+x|together|junto|ensemble
+x|again|otra vez|de nouveau
+x|suddenly|de repente|soudain, tout à coup
+x|at last|por fin|enfin
+x|however|sin embargo|cependant, pourtant
+x|whose|cuyo|dont
+x|which|cual|lequel
+x|such|tal|tel
+x|hello|hola|bonjour
+x|goodbye|adiós|au revoir
+x|thank you, thanks|gracias|merci
+x|please|por favor|s'il vous plaît
+x|of course|claro|bien sûr
+x|one|uno|un
+x|two|dos|deux
+x|three|tres|trois
+x|four|cuatro|quatre
+x|five|cinco|cinq
+x|six|seis|six
+x|seven|siete|sept
+x|eight|ocho|huit
+x|nine|nueve|neuf
+x|ten|diez|dix
+x|eleven|once|onze
+x|twelve|doce|douze
+x|twenty|veinte|vingt
+x|thirty|treinta|trente
+x|hundred|cien, ciento|cent
+x|thousand|mil|mille
+v|be|ser, estar|être
+v|have|tener, haber|avoir
+v|do, make|hacer|faire
+v|go|ir|aller
+v|come|venir|venir
+v|can, be able to|poder|pouvoir
+v|want, love|querer|vouloir, aimer
+v|must, have to, owe|deber|devoir
+v|know|saber, conocer|savoir, connaître
+v|say, tell|decir|dire
+v|speak, talk|hablar|parler
+v|see|ver|voir
+v|look, watch|mirar|regarder
+v|hear|oír|entendre
+v|listen|escuchar|écouter
+v|give|dar|donner
+v|take|tomar, coger|prendre
+v|put|poner|mettre, poser
+v|find|encontrar, hallar|trouver
+v|look for, search|buscar|chercher
+v|think|pensar|penser
+v|believe|creer|croire
+v|feel|sentir|sentir, ressentir
+v|seem|parecer|sembler, paraître
+v|live|vivir|vivre, habiter
+v|die|morir|mourir
+v|be born|nacer|naître
+v|eat|comer|manger
+v|drink|beber|boire
+v|sleep|dormir|dormir
+v|wake up|despertar|réveiller
+v|walk|caminar, andar|marcher
+v|run|correr|courir
+v|arrive, reach|llegar|arriver
+v|leave, go out|salir|sortir, partir
+v|leave, let|dejar|laisser, quitter
+v|enter|entrar|entrer
+v|return, come back|volver, regresar|revenir, retourner, rentrer
+v|give back, return|devolver|rendre
+v|follow, continue|seguir|suivre, continuer
+v|continue|continuar|continuer
+v|pass, happen, spend|pasar|passer
+v|happen|ocurrir, suceder|se passer, arriver
+v|stay, remain|quedar|rester
+v|carry, take, wear|llevar|porter, emporter
+v|bring|traer|apporter, amener
+v|climb, go up|subir|monter
+v|go down|bajar|descendre
+v|fall|caer|tomber
+v|cross|cruzar, atravesar|traverser
+v|travel|viajar|voyager
+v|fly|volar|voler
+v|stop|parar, detener|arrêter
+v|wait, hope|esperar|attendre, espérer
+v|sit|sentar|asseoir
+v|get up, lift|levantar|lever
+v|open|abrir|ouvrir
+v|close, shut|cerrar|fermer
+v|begin, start|empezar, comenzar|commencer
+v|finish, end|terminar, acabar|finir, terminer
+v|work|trabajar|travailler
+v|play|jugar|jouer
+v|read|leer|lire
+v|write|escribir|écrire
+v|draw|dibujar|dessiner
+v|paint|pintar|peindre
+v|sing|cantar|chanter
+v|learn|aprender|apprendre
+v|teach, show|enseñar|enseigner, montrer
+v|show|mostrar|montrer
+v|study|estudiar|étudier
+v|understand|entender, comprender|comprendre
+v|remember|recordar, acordar|rappeler, souvenir
+v|forget|olvidar|oublier
+v|ask|preguntar|demander
+v|ask for|pedir|demander
+v|answer, reply|responder, contestar|répondre
+v|call, knock|llamar|appeler, frapper
+v|tell, count|contar|raconter, compter
+v|explain|explicar|expliquer
+v|need|necesitar|avoir besoin
+v|use|usar, utilizar|utiliser, employer
+v|help|ayudar|aider
+v|try|intentar, tratar|essayer
+v|decide|decidir|décider
+v|choose|elegir|choisir
+v|buy|comprar|acheter
+v|sell|vender|vendre
+v|pay|pagar|payer
+v|cost|costar|coûter
+v|win, earn|ganar|gagner
+v|lose|perder|perdre
+v|keep, guard|guardar|garder
+v|receive|recibir|recevoir
+v|send|enviar|envoyer
+v|change|cambiar|changer
+v|prepare|preparar|préparer
+v|cook|cocinar|cuisiner
+v|cut|cortar|couper
+v|break|romper|casser, briser
+v|build|construir|construire
+v|create|crear|créer
+v|grow|crecer|grandir, pousser
+v|take care of|cuidar|soigner
+v|love|amar|aimer
+v|like|gustar|aimer, plaire
+v|hate|odiar|détester
+v|fear|temer|craindre
+v|laugh|reír|rire
+v|smile|sonreír|sourire
+v|cry|llorar|pleurer
+v|shout|gritar|crier
+v|greet, wave|saludar|saluer
+v|dream|soñar|rêver
+v|imagine|imaginar|imaginer
+v|recognize|reconocer|reconnaître
+v|discover|descubrir|découvrir
+v|notice|notar|remarquer
+v|hide|esconder|cacher
+v|appear|aparecer|apparaître
+v|disappear|desaparecer|disparaître
+v|turn on, light|encender|allumer
+v|turn off|apagar|éteindre
+v|hit, strike|golpear|frapper
+v|blow|soplar|souffler
+v|rain|llover|pleuvoir
+v|smell|oler|sentir
+v|allow|permitir|permettre
+v|save|salvar|sauver
+v|kill|matar|tuer
+v|fight|luchar|lutter
+v|suffer|sufrir, padecer|souffrir
+v|escape|escapar|échapper
+v|invite|invitar|inviter
+v|accept|aceptar|accepter
+v|offer|ofrecer|offrir
+v|promise|prometer|promettre
+v|mean, signify|significar|signifier, vouloir dire
+v|become|convertir, volverse|devenir
+v|hold|sostener|tenir
+v|throw|lanzar, tirar|lancer, jeter
+v|pull|tirar|tirer
+v|push|empujar|pousser
+v|touch|tocar|toucher
+v|fill|llenar|remplir
+v|hang|colgar|accrocher, pendre
+v|tie|atar|attacher
+v|worry|preocupar|inquiéter
+v|dare|atrever|oser
+v|exist|existir|exister
+v|serve|servir|servir
+v|move|mover|bouger
+v|turn|girar|tourner
+v|jump|saltar|sauter
+v|rest|descansar|reposer
+v|visit|visitar|visiter
+v|meet, gather|reunir|rencontrer, réunir
+v|marry|casar|épouser, marier
+v|share|compartir|partager
+n|time|tiempo|temps
+n|time, occasion|vez|fois
+n|weather|tiempo|temps
+n|day|día|jour, journée
+n|night|noche|nuit, soir
+n|morning|mañana|matin
+n|afternoon, evening|tarde|après-midi, soir
+n|week|semana|semaine
+n|month|mes|mois
+n|year|año|an, année
+n|hour, o'clock|hora|heure
+n|minute|minuto|minute
+n|moment|momento|moment, instant
+n|date|fecha|date
+n|century|siglo|siècle
+n|spring|primavera|printemps
+n|summer|verano|été
+n|autumn, fall|otoño|automne
+n|winter|invierno|hiver
+n|Monday|lunes|lundi
+n|Tuesday|martes|mardi
+n|Wednesday|miércoles|mercredi
+n|Thursday|jueves|jeudi
+n|Friday|viernes|vendredi
+n|Saturday|sábado|samedi
+n|Sunday|domingo|dimanche
+n|man|hombre|homme
+n|woman, wife|mujer|femme
+n|person|persona|personne
+n|people|gente|gens, monde
+n|child, boy|niño, chico|enfant, garçon
+n|girl|niña, chica|fille
+n|son|hijo|fils
+n|daughter|hija|fille
+n|father|padre|père
+n|mother|madre|mère
+n|brother|hermano|frère
+n|sister|hermana|sœur
+n|grandfather|abuelo|grand-père
+n|grandmother|abuela|grand-mère
+n|family|familia|famille
+n|husband|marido, esposo|mari, époux
+n|wife|esposa|épouse, femme
+n|friend|amigo|ami
+n|neighbor|vecino|voisin
+n|sir, mister, gentleman|señor|monsieur
+n|madam, lady, Mrs.|señora|madame, dame
+n|king|rey|roi
+n|queen|reina|reine
+n|god|dios|dieu
+n|goddess|diosa|déesse
+n|teacher|profesor, maestro|professeur, maître
+n|student|alumno, estudiante|élève, étudiant
+n|life|vida|vie
+n|death|muerte|mort
+n|world|mundo|monde
+n|earth, land|tierra|terre
+n|sky, heaven|cielo|ciel
+n|sun|sol|soleil
+n|moon|luna|lune
+n|star|estrella|étoile
+n|light|luz|lumière
+n|shadow|sombra|ombre
+n|fire|fuego|feu
+n|water|agua|eau
+n|air|aire|air
+n|wind|viento|vent
+n|rain|lluvia|pluie
+n|snow|nieve|neige
+n|storm|tormenta|tempête, orage
+n|cloud|nube|nuage
+n|sea|mar|mer
+n|river|río|rivière, fleuve
+n|lake|lago|lac
+n|island|isla|île
+n|beach|playa|plage
+n|mountain|montaña|montagne
+n|hill|colina|colline
+n|forest, wood|bosque, selva|forêt, bois
+n|field, countryside|campo|champ, campagne
+n|tree|árbol|arbre
+n|flower|flor|fleur
+n|plant|planta|plante
+n|leaf|hoja|feuille
+n|stone|piedra|pierre
+n|garden|jardín|jardin
+n|path, way, road|camino|chemin, route
+n|street|calle|rue
+n|city, town|ciudad|ville
+n|village, town, people|pueblo|village, peuple
+n|country|país|pays
+n|homeland|patria|patrie
+n|place|lugar, sitio|lieu, endroit, place
+n|square, plaza|plaza|place
+n|bridge|puente|pont
+n|house, home|casa|maison
+n|home|hogar|foyer
+n|door|puerta|porte
+n|window|ventana|fenêtre
+n|wall|pared, muro|mur
+n|roof, ceiling|techo|toit, plafond
+n|floor, ground|suelo|sol
+n|room|habitación, cuarto|chambre, pièce
+n|kitchen|cocina|cuisine
+n|bed|cama|lit
+n|table|mesa|table
+n|chair|silla|chaise
+n|key|llave|clé
+n|stairs, staircase|escalera|escalier
+n|step|escalón, paso|marche, pas
+n|corner|rincón, esquina|coin
+n|castle|castillo|château
+n|church|iglesia|église
+n|school|escuela|école
+n|library|biblioteca|bibliothèque
+n|shop, store|tienda|magasin, boutique
+n|market|mercado|marché
+n|station|estación|gare, station
+n|train|tren|train
+n|car|coche|voiture
+n|boat, ship|barco|bateau, navire
+n|port, harbor|puerto|port
+n|lighthouse|faro|phare
+n|trip, journey|viaje|voyage
+n|map|mapa|carte
+n|book|libro|livre
+n|page|página|page
+n|word|palabra|mot, parole
+n|sentence, phrase|frase|phrase
+n|letter|carta, letra|lettre
+n|card|carta|carte
+n|story, history|historia|histoire
+n|tale, story|cuento|conte
+n|name|nombre|nom
+n|voice|voz|voix
+n|noise, sound|ruido, sonido|bruit, son
+n|music|música|musique
+n|song|canción|chanson
+n|game|juego|jeu
+n|work, job|trabajo|travail
+n|money|dinero|argent
+n|thing|cosa|chose
+n|part|parte|partie, part
+n|side|lado|côté
+n|end|fin, final|fin, bout
+n|beginning|principio|début, commencement
+n|middle, half|medio, mitad|milieu, moitié
+n|way, manner|manera, modo, forma|manière, façon
+n|example|ejemplo|exemple
+n|question|pregunta|question
+n|answer|respuesta|réponse
+n|reason|razón|raison
+n|idea|idea|idée
+n|truth|verdad|vérité
+n|lie|mentira|mensonge
+n|problem|problema|problème
+n|help|ayuda|aide
+n|love|amor|amour
+n|fear|miedo|peur
+n|joy|alegría|joie
+n|dream, sleep|sueño|rêve, sommeil
+n|peace|paz|paix
+n|war|guerra|guerre
+n|strength, force|fuerza|force
+n|head|cabeza|tête
+n|face|cara, rostro|visage, figure
+n|eye|ojo|œil
+n|ear|oreja|oreille
+n|mouth|boca|bouche
+n|nose|nariz|nez
+n|hair|pelo, cabello|cheveu
+n|hand|mano|main
+n|arm|brazo|bras
+n|leg|pierna|jambe
+n|foot|pie|pied
+n|heart|corazón|cœur
+n|body|cuerpo|corps
+n|blood|sangre|sang
+n|soul|alma|âme
+n|mind, spirit|mente, espíritu|esprit
+n|food, meal, lunch|comida|nourriture, repas
+n|bread|pan|pain
+n|cheese|queso|fromage
+n|meat|carne|viande
+n|fish|pescado, pez|poisson
+n|egg|huevo|œuf
+n|milk|leche|lait
+n|fruit|fruta|fruit
+n|apple|manzana|pomme
+n|lemon|limón|citron
+n|tomato|tomate|tomate
+n|vegetable|verdura|légume
+n|wine|vino|vin
+n|coffee|café|café
+n|cake|tarta, pastel|gâteau, tarte
+n|salt|sal|sel
+n|sugar|azúcar|sucre
+n|animal|animal|animal
+n|dog|perro|chien
+n|cat|gato|chat
+n|horse|caballo|cheval
+n|bird|pájaro, ave|oiseau
+n|cow|vaca|vache
+n|rabbit|conejo|lapin
+n|color|color|couleur
+n|number|número|nombre, numéro
+n|list|lista|liste
+n|bag|bolsa|sac
+n|box|caja|boîte
+n|paper|papel|papier
+n|notebook|cuaderno|carnet, cahier
+n|drawing|dibujo|dessin
+n|clock, watch|reloj|horloge, montre
+n|clothes|ropa|vêtements
+n|glass|vaso, cristal, vidrio|verre
+n|lamp|lámpara|lampe
+n|wheel|rueda|roue
+n|seat|asiento|siège
+a|good|bueno, buen|bon
+a|bad|malo|mauvais
+a|big, large, great|grande, gran|grand, gros
+a|small, little|pequeño|petit
+a|tall, high|alto|haut, grand
+a|low, short|bajo|bas
+a|long|largo|long
+a|short|corto|court
+a|new|nuevo|nouveau, neuf
+a|old|viejo, antiguo|vieux, ancien
+a|young|joven|jeune
+a|older, greater|mayor|âgé, aîné
+a|beautiful|hermoso, bello, bonito|beau, joli
+a|ugly|feo|laid
+a|happy|feliz, contento|heureux, content
+a|sad|triste|triste
+a|easy|fácil|facile
+a|difficult, hard|difícil|difficile
+a|strong|fuerte|fort
+a|weak|débil|faible
+a|heavy|pesado|lourd
+a|light|ligero|léger
+a|fast, quick|rápido|rapide
+a|slow|lento|lent
+a|hot, warm|caliente, cálido|chaud
+a|cold|frío|froid
+a|full|lleno|plein
+a|empty|vacío|vide
+a|open|abierto|ouvert
+a|closed|cerrado|fermé
+a|dark|oscuro|sombre, obscur
+a|clear, light|claro|clair
+a|clean|limpio|propre
+a|dirty|sucio|sale
+a|rich|rico|riche
+a|poor|pobre|pauvre
+a|expensive, dear|caro|cher
+a|cheap|barato|bon marché
+a|true, real|verdadero|vrai
+a|important|importante|important
+a|possible|posible|possible
+a|different|diferente, distinto|différent
+a|strange|extraño, raro|étrange, bizarre
+a|quiet, calm|tranquilo|calme, tranquille
+a|alone, lonely|solo|seul
+a|tired|cansado|fatigué
+a|sick, ill|enfermo|malade
+a|ready|listo|prêt
+a|sure, safe|seguro|sûr
+a|free|libre|libre
+a|first|primero, primer|premier
+a|second|segundo|deuxième, second
+a|last, latest|último|dernier
+a|next, following|siguiente|suivant, prochain
+a|better, best|mejor|meilleur, mieux
+a|worse, worst|peor|pire
+a|own|propio|propre
+a|whole, entire|entero|entier
+a|narrow|estrecho|étroit
+a|wide|ancho|large
+a|deep|profundo|profond
+a|white|blanco|blanc
+a|black|negro|noir
+a|red|rojo|rouge
+a|blue|azul|bleu
+a|green|verde|vert
+a|yellow|amarillo|jaune
+a|gray|gris|gris
+a|golden|dorado|doré
+a|enormous, huge|enorme|énorme
+n|bathroom, bath|baño|bain
+n|toy|juguete|jouet
+n|mom|mamá|maman
+n|bicycle, bike|bicicleta|vélo, bicyclette
+n|uncle|tío|oncle
+n|aunt|tía|tante
+n|garage|garaje|garage
+v|fix, repair|arreglar, reparar|réparer
+v|lack, be missing|faltar|manquer
+v|clean|limpiar|nettoyer
+v|swim|nadar|nager
+v|hurt, ache|doler|faire mal
+n|soap|jabón|savon
+n|dust|polvo|poussière
+n|noon, midday|mediodía|midi
+n|sandwich|bocadillo|sandwich
+n|pride|orgullo|fierté
+n|kilometer|kilómetro|kilomètre
+a|favorite|favorito|préféré
+a|fresh, cool|fresco|frais
+a|lovely, gorgeous|precioso|superbe
+n|fever|fiebre|fièvre
+n|switch|interruptor|interrupteur
+n|keeper, guard|guardián|gardien
+n|fishing|pesca|pêche
+n|bakery|panadería|boulangerie
+n|goat|cabra|chèvre
+n|kilo|kilo|kilo
+n|lemon tree|limonero|citronnier
+n|carriage, train car|vagón|wagon
+n|address, direction|dirección|adresse, direction
+n|care, caution|cuidado|soin, précaution
+n|shame, embarrassment|vergüenza|honte
+n|curiosity|curiosidad|curiosité
+n|traveler|viajero|voyageur
+n|ticket office|taquilla|guichet
+n|fountain, source|fuente|fontaine, source
+n|gallery|galería|galerie
+n|shop window|escaparate|vitrine
+n|sight, view|vista|vue
+a|unknown, unfamiliar|desconocido|inconnu
+a|asleep|dormido|endormi
+n|greenhouse|invernadero|serre
+n|librarian|bibliotecario|bibliothécaire
+n|stem|tallo|tige
+n|label, tag|etiqueta|étiquette
+n|meaning|significado|signification, sens
+n|fern|helecho|fougère
+n|rosebush|rosal|rosier
+n|insult|insulto|insulte
+n|hallway, aisle|pasillo|couloir, allée
+n|smell|olor|odeur
+n|firewood|leña|bois
+n|space|espacio|espace
+n|inhabitant, resident|habitante|habitant
+v|sprout|brotar|germer
+v|utter, pronounce|pronunciar|prononcer
+v|preserve, keep|conservar|conserver
+v|occupy, take up|ocupar|occuper
+v|interrupt|interrumpir|interrompre
+v|go through, travel along|recorrer|parcourir
+v|name|nombrar|nommer
+v|apologize|disculpar|excuser
+v|wither|marchitar|faner
+v|modernize|modernizar|moderniser
+v|regret|lamentar, arrepentir|regretter
+v|throw, cast|echar|jeter
+a|useless|inútil|inutile
+a|useful|útil|utile
+a|damp, humid|húmedo|humide
+a|tiny|diminuto|minuscule
+a|wet|mojado|mouillé
+a|thorny|espinoso|épineux
+a|delighted|encantado|ravi
+a|alarmed|alarmado|alarmé
+x|slowly|lentamente|lentement
+x|carefully|con cuidado|avec soin
+x|except|excepto|sauf, excepté
+n|gentleman, nobleman|hidalgo|gentilhomme
+v|fix, attach|fijar|fixer
+x|on the other hand|en cambio|en revanche
+x|however, nevertheless|no obstante|néanmoins
+x|miss, long for|echar de menos|-
+x|little by little|poco a poco|peu à peu
+x|sometimes|a veces|parfois
+x|often|a menudo|souvent
+x|maybe|tal vez|-
+x|instead of|en lugar de|au lieu de
+x|in spite of, despite|a pesar de|malgré
+x|through|a través de|à travers
+x|next to|al lado de|à côté de
+x|in front of|frente a|en face de
+x|around|alrededor de|autour de
+x|after|después de|-
+x|before|antes de|avant de
+x|so that|para que|pour que
+x|as soon as|en cuanto|dès que
+x|realize|darse cuenta|se rendre compte
+x|at the same time|al mismo tiempo|en même temps
+x|aloud|en voz alta|à voix haute
+x|in the distance|a lo lejos|au loin
+x|at first|al principio|au début
+x|there is, there are|-|il y a
+x|because|-|parce que
+x|while|-|tandis que
+x|all of a sudden|de pronto|tout à coup
+x|right away|en seguida|tout de suite
+x|actually, in fact|en realidad|en fait
+x|of course|por supuesto|bien sûr
+x|for example|por ejemplo|par exemple
+x|have to|tener que|-
+x|completely|del todo|tout à fait
+x|at least|al menos|au moins
+x|from time to time|de vez en cuando|de temps en temps
+i|of course, sure|por supuesto, claro que sí|bien sûr
+i|on the other hand|en cambio|en revanche
+i|suddenly|de repente, de pronto|tout à coup
+i|in front of|delante de|en face de
+i|at first, in the beginning|al principio|au début
+i|at last|por fin, al fin|enfin
+i|in the end|al final|à la fin
+i|again|otra vez, de nuevo|de nouveau, à nouveau
+i|sometimes|a veces|de temps en temps
+i|often|a menudo|-
+i|please|por favor|s'il vous plaît, s'il te plaît
+i|however, nevertheless|sin embargo, no obstante|-
+i|next to|al lado de, junto a|à côté de
+i|near|cerca de|près de
+i|under|debajo de|au-dessous de
+i|behind|detrás de|-
+i|before|antes de|avant de
+i|after|después de|-
+i|through, across|a través de|à travers
+i|around|alrededor de|autour de
+i|instead of|en vez de, en lugar de|au lieu de
+i|despite|a pesar de|-
+i|at least|al menos|au moins
+i|at the same time|al mismo tiempo, a la vez|en même temps
+i|carefully|con cuidado|avec soin
+i|aloud|en voz alta|à voix haute
+i|in the distance|a lo lejos|au loin
+i|in fact|de hecho|en fait
+i|as soon as|en cuanto|dès que
+i|completely|del todo|tout à fait
+i|a little|un poco|un peu
+i|apart from, except for|-|à part
+i|a lot of people|-|beaucoup de monde
+i|everyone|todo el mundo|tout le monde
+i|bathroom|cuarto de baño|salle de bain
+i|on the way|de camino|en chemin
+i|get up, gets up, got up|levantarse|se lever
+i|to miss|echar de menos|-
+i|to realize|darse cuenta|se rendre compte
+i|to take care of|-|prendre soin
+i|because|-|parce que
+i|while|mientras que|tandis que
+i|in order to|para que|afin de
+i|as for|en cuanto a|quant à
+i|once upon a time|érase una vez|il était une fois
+i|it is sunny|hace sol|il fait beau
+i|thank you|muchas gracias|merci beaucoup
+i|good morning|buenos días|-
+i|good afternoon|buenas tardes|-
+i|good night|buenas noches|bonne nuit
+i|no longer, not anymore|ya no|-
+i|each other|-|l'un l'autre
+i|right now|ahora mismo|tout de suite
+i|little by little|poco a poco|peu à peu
+i|maybe, perhaps|tal vez, a lo mejor|-
+i|so that|-|pour que
+i|even if, even though|-|même si
+i|on foot|a pie|à pied
+i|at night|de noche, por la noche|-
+i|in the morning|por la mañana|-
+i|once or twice|una o dos veces|une ou deux fois

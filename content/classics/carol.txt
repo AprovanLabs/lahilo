@@ -1,0 +1,34 @@
+@id: carol
+@level: C1
+@cover: candle
+@author: Charles Dickens
+@title: A Christmas Carol | Cantique de Noël
+@blurb: Marley was dead, to begin with, and Scrooge carried on alone.
+@source: Public domain. Project Gutenberg #46, #16021.
+@langs: en fr
+
+# Stave I: Marley's Ghost | Premier couplet : Le spectre de Marley
+
+Marley was dead: to begin with. There is no doubt whatever about that. | Marley était mort, pour commencer. Là-dessus, pas l'ombre d'un doute.
+The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. | Le registre mortuaire était signé par le ministre, le clerc, l'entrepreneur des pompes funèbres et celui qui avait mené le deuil.
+Scrooge signed it: and Scrooge's name was good upon 'Change, for anything he chose to put his hand to. | Scrooge l'avait signé, et le nom de Scrooge était bon à la bourse, quel que fût le papier sur lequel il lui plût d'apposer sa signature.
+Old Marley was as dead as a door-nail. | Le vieux Marley était aussi mort qu'un clou de porte.
+
+Mind! I don't mean to say that I know, of my own knowledge, what there is particularly dead about a door-nail. | Attention! je ne veux pas dire que je sache par moi-même ce qu'il y a de particulièrement mort dans un clou de porte.
+I might have been inclined, myself, to regard a coffin-nail as the deadest piece of ironmongery in the trade. | J'aurais pu, quant à moi, me sentir porté plutôt à regarder un clou de cercueil comme le morceau de fer le plus mort qui soit dans le commerce;
+But the wisdom of our ancestors is in the simile; and my unhallowed hands shall not disturb it, or the Country's done for. | mais la sagesse de nos ancêtres éclate dans les similitudes, et mes mains profanes n'iront pas toucher à l'arche sainte; autrement le pays est perdu.
+You will therefore permit me to repeat, emphatically, that Marley was as dead as a door-nail. | Vous me permettrez donc de répéter avec énergie que Marley était aussi mort qu'un clou de porte.
+
+Scrooge knew he was dead? Of course he did. How could it be otherwise? | Scrooge savait-il qu'il fût mort? Sans contredit. Comment aurait-il pu en être autrement?
+Scrooge and he were partners for I don't know how many years. | Scrooge et lui étaient associés depuis je ne sais combien d'années.
+Scrooge was his sole executor, his sole administrator, his sole assign, his sole residuary legatee, his sole friend, and sole mourner. | Scrooge était son seul exécuteur testamentaire, le seul administrateur de son bien, son seul légataire universel, son unique ami, le seul qui eût suivi son convoi.
+And even Scrooge was not so dreadfully cut up by the sad event, but that he was an excellent man of business on the very day of the funeral, and solemnised it with an undoubted bargain. | Quoiqu'à dire vrai, il ne fût pas si terriblement bouleversé par ce triste événement, qu'il ne se montrât un habile homme d'affaires le jour même des funérailles et qu'il ne l'eût solennisé par un marché des plus avantageux.
+
+The mention of Marley's funeral brings me back to the point I started from. There is no doubt that Marley was dead. | La mention des funérailles de Marley me ramène à mon point de départ. Il n'y a pas de doute que Marley était mort:
+This must be distinctly understood, or nothing wonderful can come of the story I am going to relate. | ceci doit être parfaitement compris, autrement l'histoire que je vais raconter ne pourrait rien avoir de merveilleux.
+If we were not perfectly convinced that Hamlet's Father died before the play began, there would be nothing more remarkable in his taking a stroll at night, in an easterly wind, upon his own ramparts, than there would be in any other middle-aged gentleman rashly turning out after dark in a breezy spot—say Saint Paul's Churchyard for instance—literally to astonish his son's weak mind. | Si nous n'étions bien convaincus que le père d'Hamlet est mort, avant que la pièce commence, il n'y aurait rien de plus remarquable à le voir rôder la nuit, par un vent d'est, sur les remparts de sa ville, qu'à voir tout autre monsieur d'un âge mûr se promener mal à propos au milieu des ténèbres, dans un lieu rafraîchi par la brise, comme serait, par exemple, le cimetière de Saint-Paul, simplement pour frapper d'étonnement l'esprit faible de son fils.
+
+Scrooge never painted out Old Marley's name. | Scrooge n'effaça jamais le nom du vieux Marley.
+There it stood, years afterwards, above the warehouse door: Scrooge and Marley. | Il était encore inscrit, plusieurs années après, au-dessus de la porte du magasin: Scrooge et Marley.
+The firm was known as Scrooge and Marley. | La maison de commerce était connue sous la raison Scrooge et Marley.
+Sometimes people new to the business called Scrooge Scrooge, and sometimes Marley, but he answered to both names. It was all the same to him. | Quelquefois des gens peu au courant des affaires l'appelaient Scrooge-Scrooge, quelquefois Marley tout court; mais il répondait également à l'un et à l'autre nom; pour lui c'était tout un.

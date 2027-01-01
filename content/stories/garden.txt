@@ -1,0 +1,33 @@
+@id: garden
+@level: B2
+@cover: garden
+@names: Inés Inès Valdeolmos
+@title: El jardín de las palabras | The Garden of Words | Le jardin des mots
+@blurb: In a town where forgotten words grow as plants, a librarian tends the rarest ones.
+
+# El invernadero | The Greenhouse | La serre
+
+En Valdeolmos se decía que ninguna palabra desaparecía del todo. | In Valdeolmos, people said that no word ever disappeared completely. | À Valdeolmos, on disait qu'aucun mot ne disparaissait tout à fait.
+Cuando el último vecino dejaba de usar una, brotaba una planta extraña detrás de la biblioteca. | When the last resident stopped using one, a strange plant sprouted behind the library. | Quand le dernier habitant cessait d'en employer un, une plante étrange poussait derrière la bibliothèque.
+Inés, la bibliotecaria, las cuidaba desde hacía treinta años. | Inés, the librarian, had been tending them for thirty years. | Inès, la bibliothécaire, en prenait soin depuis trente ans.
+A cada tallo le ataba una etiqueta con la palabra y su significado. | To each stem she tied a label with the word and its meaning. | À chaque tige, elle attachait une étiquette portant le mot et sa signification.
+
+Había helechos que guardaban nombres antiguos del viento. | There were ferns that held old names for the wind. | Il y avait des fougères qui gardaient d'anciens noms du vent.
+Un rosal espinoso conservaba los insultos que ya nadie se atrevía a pronunciar. | A thorny rosebush preserved the insults no one dared to utter anymore. | Un rosier épineux conservait les insultes que plus personne n'osait prononcer.
+Y en el rincón más húmedo crecía una flor diminuta cuyo nombre significaba «la alegría de llegar a casa cuando llueve». | And in the dampest corner grew a tiny flower whose name meant "the joy of getting home when it rains." | Et dans le coin le plus humide poussait une fleur minuscule dont le nom signifiait « la joie de rentrer chez soi quand il pleut ».
+
+# La visita | The Visit | La visite
+
+Un otoño llegó al pueblo un joven profesor decidido a modernizar la escuela. | One autumn a young teacher arrived in town, determined to modernize the school. | Un automne, un jeune professeur arriva au village, décidé à moderniser l'école.
+Sostenía que las palabras inútiles ocupaban un espacio que los alumnos necesitaban para otras cosas. | He maintained that useless words took up space the students needed for other things. | Il soutenait que les mots inutiles occupaient une place dont les élèves avaient besoin pour autre chose.
+Inés lo escuchó sin interrumpirlo y luego lo invitó a ver el invernadero. | Inés listened without interrupting him and then invited him to see the greenhouse. | Inès l'écouta sans l'interrompre, puis l'invita à voir la serre.
+
+Mientras recorrían los pasillos, empezó a llover sobre el techo de cristal. | As they walked down the aisles, rain began to fall on the glass roof. | Tandis qu'ils parcouraient les allées, la pluie se mit à tomber sur le toit de verre.
+El profesor se detuvo ante la flor diminuta y leyó la etiqueta en voz alta. | The teacher stopped in front of the tiny flower and read the label aloud. | Le professeur s'arrêta devant la fleur minuscule et lut l'étiquette à voix haute.
+Al pronunciarla, recordó la cocina de su madre y el olor a leña mojada. | As he said it, he remembered his mother's kitchen and the smell of wet firewood. | En le prononçant, il se rappela la cuisine de sa mère et l'odeur du bois mouillé.
+Comprendió que llevaba media vida echando de menos algo que no sabía nombrar. | He realized he had spent half his life missing something he couldn't name. | Il comprit qu'il avait passé la moitié de sa vie à regretter une chose qu'il ne savait pas nommer.
+
+A la mañana siguiente, la flor se había marchitado. | The next morning, the flower had withered. | Le lendemain matin, la fleur s'était fanée.
+El profesor, alarmado, corrió a disculparse. | Alarmed, the teacher ran to apologize. | Alarmé, le professeur courut s'excuser.
+Inés, en cambio, parecía encantada. | Inés, on the other hand, seemed delighted. | Inès, en revanche, paraissait ravie.
+—No se preocupe —le explicó—. Se marchitan únicamente cuando alguien vuelve a usarlas. | "Don't worry," she explained. "They wither only when someone starts using them again." | « Ne vous inquiétez pas, lui expliqua-t-elle. Elles ne se fanent que lorsque quelqu'un recommence à les employer. »

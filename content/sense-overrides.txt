@@ -1,0 +1,754 @@
+# Hand-checked senses for ambiguous words: lang word | pos:first=second ; ...
+# first is English (Spanish for en entries).
+# The second gloss is French for es and en entries, Spanish for fr entries.
+es mañana | n:morning=matin ; d:tomorrow=demain
+es tarde | n:afternoon, evening=après-midi, soir ; d:late=tard
+es claro | a:clear, light=clair ; x:of course=bien sûr
+es solo | d:only=seulement ; a:alone=seul
+es sé | v:I know (saber)=je sais
+es vino | n:wine=vin ; v:came (venir)=vint, est venu
+es sienta | v:sits (sentar)=s'assoit ; v:feels (sentir)=ressente
+es fuera | d:outside=dehors ; v:were, went (ser, ir)=fût, allât
+es como | x:like, as=comme ; x:how=comment ; v:I eat (comer)=je mange
+es ella | x:she, her=elle
+es él | x:he, him=il, lui
+es repente | d:de repente: suddenly=soudain
+es cambio | n:change=changement
+es echar | v:to throw, put=jeter, mettre ; v:echar de menos: to miss=manquer, regretter
+es fijar | v:to fix, attach=fixer ; v:fijarse en: to notice=remarquer
+es llamar | v:to call=appeler ; v:llamarse: to be named=s'appeler ; v:to knock=frapper
+es quedar | v:to stay, remain=rester ; v:quedarse con: to keep=garder
+es llevar | v:to carry, take=porter, emporter ; v:to wear=porter ; v:to have been (doing)=passer (du temps)
+es dejar | v:to leave=laisser ; v:to let=laisser ; v:dejar de: to stop=arrêter de
+es volver | v:to return=revenir ; v:volver a: to do again=refaire
+es tiempo | n:time=temps ; n:weather=temps
+es carta | n:letter=lettre ; n:card=carte
+es derecho | n:right=droit ; a:right, straight=droit
+es suelo | n:floor, ground=sol
+es bajo | x:under=sous ; a:low, short=bas
+es sobre | x:on, about=sur ; n:envelope=enveloppe
+es poder | v:can, to be able to=pouvoir ; n:power=pouvoir
+es ser | v:to be=être
+es deber | v:must, should=devoir ; v:to owe=devoir
+es querer | v:to want=vouloir ; v:to love=aimer
+es pasar | v:to pass, go by=passer ; v:to happen=se passer ; v:to spend (time)=passer
+es esperar | v:to wait=attendre ; v:to hope=espérer
+es sentir | v:to feel=sentir, ressentir ; v:to be sorry=regretter
+es haber | v:to have (auxiliary)=avoir ; v:there is, there are=il y a
+es ya | d:already=déjà ; d:now=maintenant ; d:ya no: no longer=ne … plus
+es mismo | a:same=même ; a:-self=même
+es tan | d:so, as=si, aussi
+es tanto | d:so much, so many=tant, autant
+es vez | n:time, occasion=fois
+es pueblo | n:village, town=village ; n:people=peuple
+es mayor | a:older, elderly=âgé, plus grand ; a:bigger, main=plus grand, majeur
+es medio | n:middle, means=milieu, moyen ; a:half=demi
+es cuenta | n:account, bill=compte, addition ; v:counts, tells (contar)=compte, raconte
+es trabajo | n:work, job=travail
+es ayuda | n:help=aide ; v:helps (ayudar)=aide
+es cerca | d:near=près
+es junto | d:junto a: next to=près de ; a:together=ensemble
+es la | x:the=la ; x:her, it=la
+es los | x:the=les ; x:them=les
+es las | x:the=les ; x:them=les
+es lo | x:it, him=le ; x:the=le
+es le | x:to him, to her, to you=lui
+es se | x:himself, herself, themselves=se
+es uno | x:one=un
+es don | n:Don, Mr.=don, monsieur
+es real | a:real=réel ; a:royal=royal
+es seguro | a:sure=sûr ; a:safe=sûr
+es listo | a:ready=prêt ; a:clever=intelligent
+es rico | a:rich=riche ; a:delicious=délicieux
+es gracia | n:grace, charm=grâce, charme
+es hacia | x:toward=vers
+es hasta | x:until, as far as=jusqu'à ; d:even=même
+es desde | x:since, from=depuis
+es mientras | x:while=pendant que, tandis que
+es aunque | x:although, even if=bien que, même si
+es sino | x:but rather=mais
+es pues | x:well, so, since=eh bien, donc, car
+es ni | x:neither, nor, not even=ni
+es amo | n:master, owner=maître
+es ama | n:housekeeper, mistress=gouvernante, maîtresse
+es lugar | n:place=lieu, endroit ; n:village=village
+es razón | n:reason=raison ; n:tener razón: to be right=avoir raison
+es fin | n:end=fin ; n:purpose=but
+es cabo | n:end=bout ; n:al cabo de: after=au bout de
+es modo | n:way, manner=manière, façon
+es hacienda | n:estate, fortune=domaine, fortune
+es juicio | n:judgment, wits=jugement, raison ; n:trial=procès
+es cura | n:priest=curé
+es ingenio | n:wit, ingenuity=esprit, ingéniosité
+es voluntad | n:will=volonté
+es patria | n:homeland=patrie
+es rom | n:rum=rhum
+es mesmo | a:same (old spelling)=même
+es della | x:of it, of her (old spelling)=d'elle
+es deste | x:of this (old spelling)=de ce
+es dél | x:of him, of it (old spelling)=de lui
+es ponto | n:sea (poetic)=mer
+es desatino | n:folly, madness=folie
+es divinal | a:divine=divin
+es preclaro | a:illustrious=illustre
+es venerando | a:venerable=vénérable
+es multiforme | a:many-sided=multiforme
+es tembloroso | a:trembling=tremblant
+es blanquizco | a:whitish=blanchâtre
+es catador | n:taster, connoisseur=connaisseur
+es caleta | n:cove=anse
+es pasadera | n:stepping-stone=pierre de gué
+es sombrerete | n:little hat=petit chapeau
+es resoplido | n:snort=souffle
+es guindero | n:cherry tree=cerisier
+es lanteja | n:lentil (old spelling)=lentille
+es hanega | n:fanega (land measure)=mesure de terre
+es adarga | n:leather shield=bouclier
+es rocín | n:nag, old horse=rosse
+es galgo | n:greyhound=lévrier
+es astillero | n:lance rack; shipyard=râtelier; chantier naval
+es velludo | n:velvet=velours
+es enjuto | a:lean, gaunt=maigre
+es recio | a:tough, sturdy=robuste
+es madrugador | n:early riser=lève-tôt
+es sobredicho | a:aforesaid=susdit
+es entricado | a:intricate=embrouillé
+es requiebro | n:flattering words=compliment galant
+es letura | n:reading (old spelling)=lecture
+es posada | n:inn=auberge
+es hecatombe | n:hecatomb, sacrifice=hécatombe
+es frisar | v:to approach (an age)=friser
+es prorrumpir | v:to burst out=éclater
+es acudir | v:to come, go=venir, accourir
+es peregrinar | v:to wander, travel=errer
+es complejo | a:complex=complexe
+es complexión | n:build, constitution=constitution
+es nó | x:no=non
+es vé | v:sees (ver)=voit
+es vds | x:you (plural)=vous
+es dió | v:gave (dar)=donna
+fr été | n:summer=verano ; v:been (être)=sido, estado
+fr neuf | x:nine=nueve ; a:new=nuevo
+fr court | v:runs (courir)=corre ; a:short=corto
+fr lit | n:bed=cama ; v:reads (lire)=lee
+fr pas | x:not=no ; n:step=paso
+fr personne | n:person=persona ; x:nobody=nadie
+fr pousser | v:to push=empujar ; v:to grow=crecer, brotar
+fr propre | a:own=propio ; a:clean=limpio
+fr place | n:place, room, seat=lugar, sitio ; n:square=plaza
+fr carte | n:card=carta, tarjeta ; n:map=mapa
+fr marche | n:step, stair=escalón, paso ; v:walks, works (marcher)=camina, funciona
+fr porte | n:door=puerta ; v:carries, wears (porter)=lleva
+fr montre | n:watch=reloj ; v:shows (montrer)=muestra
+fr entre | x:between, among=entre ; v:enters (entrer)=entra
+fr livre | n:book=libro ; n:pound=libra
+fr fille | n:girl=niña, chica ; n:daughter=hija
+fr femme | n:woman=mujer ; n:wife=esposa
+fr bois | n:wood, woods=madera, bosque
+fr soir | n:evening=tarde, noche
+fr temps | n:time=tiempo ; n:weather=tiempo
+fr sens | n:sense, meaning=sentido ; n:direction=dirección
+fr sentir | v:to feel=sentir ; v:to smell=oler
+fr voler | v:to fly=volar ; v:to steal=robar
+fr vol | n:flight=vuelo ; n:theft=robo
+fr pièce | n:room=habitación ; n:piece, coin=pieza, moneda ; n:play=obra
+fr arrière | n:back=parte trasera
+fr devant | x:in front of=delante de
+fr derrière | x:behind=detrás de
+fr depuis | x:since, for=desde, desde hace
+fr chez | x:at the home of, with=en casa de, en
+fr encore | d:still, yet=todavía ; d:again, more=otra vez, más
+fr toujours | d:always=siempre ; d:still=todavía
+fr jamais | d:never=nunca ; d:ever=alguna vez
+fr aussi | d:also, too=también ; d:as, so=tan
+fr si | x:if, whether=si ; d:so=tan
+fr bien | d:well=bien ; d:very, quite=muy, bien ; n:good, property=bien
+fr mal | d:badly=mal ; n:pain, harm=dolor, mal
+fr fort | a:strong=fuerte ; d:very, hard=muy, fuerte
+fr même | a:same=mismo ; d:even=incluso
+fr tout | x:all, everything, every=todo ; d:quite, very=muy, del todo
+fr seul | a:alone=solo ; a:only, single=único, solo
+fr que | x:that, which, than=que ; x:what=qué ; x:ne … que: only=solo
+fr en | x:in, to=en ; x:of it, some, from there=de ello
+fr y | x:there, about it=allí, en ello
+fr des | x:some; of the=unos; de los
+fr du | x:of the, some=del
+fr le | x:the=el ; x:him, it=lo
+fr la | x:the=la ; x:her, it=la
+fr les | x:the=los, las ; x:them=los, las
+fr lui | x:to him, to her=le ; x:him=él
+fr leur | x:their=su ; x:to them=les
+fr nous | x:we, us=nosotros, nos
+fr vous | x:you=usted, ustedes, vosotros
+fr on | x:one, we, people=uno, se, la gente
+fr ce | x:this, that, it=este, ese, eso
+fr il | x:he, it=él
+fr elle | x:she, her, it=ella
+fr son | x:his, her, its=su ; n:sound=sonido
+fr ton | x:your=tu ; n:tone=tono
+fr car | x:for, because=pues, porque
+fr or | n:gold=oro ; x:now, yet=ahora bien
+fr point | n:point=punto ; d:not at all=no, en absoluto
+fr comme | x:like, as=como ; x:how=cómo, qué
+fr dont | x:whose, of which=cuyo, del que
+fr falloir | v:to be necessary, must=hacer falta, ser necesario
+fr devoir | v:must, have to=deber ; v:to owe=deber
+fr pouvoir | v:can, to be able to=poder ; n:power=poder
+fr savoir | v:to know=saber ; n:knowledge=saber
+fr rendre | v:to give back=devolver ; v:to make=volver, hacer ; v:se rendre: to go=ir
+fr passer | v:to pass, spend=pasar ; v:se passer: to happen=pasar, ocurrir
+fr arriver | v:to arrive=llegar ; v:to happen=ocurrir
+fr entendre | v:to hear=oír ; v:to understand=entender
+fr apprendre | v:to learn=aprender ; v:to teach=enseñar
+fr demander | v:to ask=preguntar, pedir ; v:se demander: to wonder=preguntarse
+fr manquer | v:to miss, lack=faltar, extrañar
+fr tenir | v:to hold=tener, sostener
+fr plaire | v:to please=gustar ; v:s'il vous plaît: please=por favor
+fr agir | v:to act=actuar ; v:il s'agit de: it is about=se trata de
+fr besoin | n:need=necesidad
+fr coup | n:blow, knock, stroke=golpe
+fr fois | n:time, occasion=vez
+fr monde | n:world=mundo ; n:people=gente
+fr gens | n:people=gente
+fr part | n:share, part=parte ; v:leaves (partir)=se va
+fr côté | n:side=lado
+fr bout | n:end, tip=final, punta ; n:bit=pedazo
+fr fond | n:bottom, back=fondo
+fr façon | n:way, manner=manera
+fr sorte | n:sort, kind=tipo, clase
+fr suite | n:rest, continuation=continuación ; d:tout de suite: right away=enseguida
+fr peine | n:trouble, sorrow=pena, esfuerzo ; d:à peine: hardly=apenas
+fr revanche | n:revenge=revancha ; d:en revanche: on the other hand=en cambio
+fr recherche | n:search, research=búsqueda, investigación
+fr intérieur | n:inside, interior=interior
+fr salle | n:room, hall=sala
+fr bain | n:bath=baño
+fr pêche | n:fishing=pesca ; n:peach=melocotón
+fr glace | n:ice, ice cream=hielo, helado ; n:mirror=espejo
+fr histoire | n:story=historia ; n:history=historia
+fr esprit | n:mind, spirit, wit=mente, espíritu, ingenio
+fr gousset | n:fob pocket=bolsillo del chaleco
+fr monseigneur | n:my lord=monseñor
+fr conséquent | d:par conséquent: consequently=por consiguiente
+fr appoint | n:extra help, contribution=aportación
+fr communicatif | a:communicative=comunicativo
+fr créditeur | a:in credit=acreedor
+fr piqueur | n:huntsman=montero
+fr armateur | n:shipowner=armador
+fr londres | p:London=Londres
+fr c'est | x:it is, that is=es
+fr est-ce | x:(question marker)=¿acaso…?
+fr celui-ci | x:this one, the latter=este
+fr celui-là | x:that one=ese, aquel
+fr au-dessus | d:above=encima
+fr au-dessous | d:below=debajo
+fr là-bas | d:over there=allí
+fr quelques | x:some, a few=algunos
+fr quelque | x:some=algún
+fr chaque | x:each, every=cada
+fr chacun | x:each one=cada uno
+fr plusieurs | x:several=varios
+fr tel | x:such=tal
+fr importe | v:matters=importa ; x:n'importe: any, no matter=cualquier
+fr drôle | a:funny=gracioso ; a:strange=raro
+fr cher | a:dear=querido ; a:expensive=caro
+fr grand | a:big, tall, great=grande, alto
+fr gros | a:big, fat=grande, gordo
+fr brave | a:brave=valiente ; a:good, decent=bueno
+fr ancien | a:old, former=antiguo
+fr joli | a:pretty=bonito
+fr prêt | a:ready=listo
+fr sûr | a:sure=seguro ; a:safe=seguro
+fr assister | v:to attend=asistir ; v:to help=ayudar
+fr rester | v:to stay=quedarse
+fr quitter | v:to leave=dejar, salir de
+fr sortir | v:to go out=salir ; v:to take out=sacar
+fr rentrer | v:to go home, return=volver a casa
+fr retrouver | v:to find again, meet=encontrar, reunirse
+fr apercevoir | v:to catch sight of=divisar ; v:s'apercevoir: to notice=darse cuenta
+fr souvenir | v:se souvenir: to remember=acordarse ; n:memory=recuerdo
+fr rappeler | v:to remind, call back=recordar ; v:se rappeler: to remember=recordar
+fr sembler | v:to seem=parecer
+fr paraître | v:to seem, appear=parecer
+fr connaître | v:to know=conocer
+fr croire | v:to believe, think=creer
+fr vivre | v:to live=vivir
+fr suivre | v:to follow=seguir
+fr asseoir | v:s'asseoir: to sit down=sentarse
+en like | x:como=comme ; v:gustar=aimer
+en right | a:correcto=juste, correct ; a:derecho=droit ; d:justo=juste
+en left | v:dejó, salió (leave)=a laissé, est parti ; a:izquierdo=gauche
+en well | d:bien=bien ; x:bueno=eh bien ; n:pozo=puits
+en mean | v:significar, querer decir=signifier, vouloir dire ; a:malo, tacaño=méchant
+en kind | n:tipo=sorte, genre ; a:amable=gentil
+en still | d:todavía=encore ; a:quieto=immobile
+en even | d:incluso=même
+en just | d:solo, justo=juste, seulement
+en last | a:último=dernier ; a:pasado=dernier, passé ; v:durar=durer
+en light | n:luz=lumière ; a:ligero, claro=léger, clair
+en hard | a:duro, difícil=dur, difficile ; d:con fuerza=fort
+en fair | a:justo=juste ; a:bello=beau
+en fine | a:bien, fino=bien, fin
+en matter | n:asunto, materia=affaire, matière ; v:importar=importer
+en mind | n:mente=esprit ; v:importar=déranger
+en watch | v:mirar, observar=regarder ; n:reloj=montre
+en bear | v:soportar, llevar=supporter, porter ; n:oso=ours
+en lie | v:yacer, estar=être couché, se trouver ; v:mentir=mentir ; n:mentira=mensonge
+en leave | v:dejar, irse=laisser, partir
+en miss | v:extrañar, perder=manquer, rater ; n:señorita=mademoiselle
+en fall | v:caer=tomber ; n:caída=chute
+en close | v:cerrar=fermer ; a:cerca=près
+en live | v:vivir=vivre
+en present | n:regalo=cadeau ; a:presente=présent
+en second | a:segundo=deuxième ; n:segundo=seconde
+en spring | n:primavera=printemps ; n:manantial=source
+en bank | n:banco=banque ; n:orilla=rive
+en bark | v:ladrar=aboyer
+en bill | n:cuenta, factura=facture, addition
+en change | v:cambiar=changer ; n:cambio=changement
+en check | v:comprobar=vérifier
+en company | n:compañía, empresa=compagnie, entreprise
+en course | n:curso=cours ; d:of course: por supuesto=bien sûr
+en deal | n:trato=marché ; v:tratar=traiter
+en drop | v:dejar caer=laisser tomber ; n:gota=goutte
+en end | n:fin, final=fin, bout ; v:terminar=terminer
+en face | n:cara=visage ; v:enfrentar=affronter
+en figure | n:figura, cifra=silhouette, chiffre
+en fire | n:fuego=feu ; v:disparar=tirer
+en fly | v:volar=voler ; n:mosca=mouche
+en form | n:forma=forme ; v:formar=former
+en ground | n:suelo=sol
+en hand | n:mano=main
+en head | n:cabeza=tête
+en hold | v:sostener, tener=tenir
+en keep | v:guardar, mantener=garder ; v:seguir=continuer
+en land | n:tierra=terre ; v:aterrizar=atterrir
+en lead | v:guiar, llevar=mener, conduire
+en letter | n:carta=lettre ; n:letra=lettre
+en line | n:línea, fila=ligne
+en mark | n:marca=marque ; v:marcar=marquer
+en match | n:partido=match ; n:cerilla=allumette
+en may | v:poder=pouvoir
+en might | v:podría=pourrait ; n:poder=puissance
+en notice | v:notar=remarquer ; n:aviso=avis
+en object | n:objeto=objet
+en order | n:orden=ordre ; v:pedir=commander
+en own | a:propio=propre ; v:poseer=posséder
+en park | n:parque=parc
+en party | n:fiesta=fête ; n:grupo, partido=groupe, parti
+en pass | v:pasar=passer
+en pick | v:escoger, recoger=choisir, cueillir
+en place | n:lugar=endroit, lieu ; v:colocar=placer
+en plain | a:sencillo, claro=simple, clair ; n:llanura=plaine
+en plant | n:planta=plante
+en play | v:jugar, tocar=jouer ; n:obra de teatro=pièce
+en point | n:punto=point ; v:señalar=montrer
+en pound | n:libra=livre
+en power | n:poder=pouvoir
+en pretty | a:bonito=joli ; d:bastante=assez
+en race | n:carrera=course
+en raise | v:levantar=lever
+en reach | v:alcanzar, llegar a=atteindre
+en rest | n:resto=reste ; v:descansar=se reposer
+en ring | n:anillo=bague ; v:sonar=sonner
+en rock | n:roca=rocher
+en room | n:habitación=pièce, chambre ; n:espacio=place
+en rose | v:se levantó (rise)=s'est levé ; n:rosa=rose
+en round | a:redondo=rond ; x:alrededor=autour
+en run | v:correr=courir
+en safe | a:seguro=sûr, en sécurité
+en save | v:salvar=sauver ; v:ahorrar=économiser
+en season | n:estación=saison
+en set | v:poner, colocar=mettre, poser ; n:conjunto=ensemble
+en settle | v:resolver, establecerse=régler, s'installer
+en share | v:compartir=partager
+en ship | n:barco=navire
+en shop | n:tienda=magasin
+en shoulder | n:hombro=épaule
+en show | v:mostrar=montrer
+en sign | n:señal, letrero=signe, panneau ; v:firmar=signer
+en since | x:desde=depuis ; x:ya que=puisque
+en sound | n:sonido=son, bruit ; v:sonar=sembler, sonner
+en spare | a:de sobra=de rechange ; v:perdonar, ahorrar=épargner
+en spot | n:lugar=endroit ; n:mancha=tache
+en square | n:plaza=place ; a:cuadrado=carré
+en stage | n:escenario, etapa=scène, étape
+en stand | v:estar de pie=être debout ; v:soportar=supporter
+en state | n:estado=état
+en stay | v:quedarse=rester
+en step | n:paso, escalón=pas, marche
+en stick | n:palo=bâton ; v:pegar=coller
+en stop | v:parar, dejar de=arrêter
+en store | n:tienda=magasin
+en story | n:historia, cuento=histoire
+en strike | v:golpear=frapper
+en subject | n:tema, sujeto=sujet
+en suit | n:traje=costume
+en table | n:mesa=table
+en term | n:término=terme
+en tie | v:atar=attacher
+en train | n:tren=train
+en treat | v:tratar=traiter
+en trip | n:viaje=voyage
+en trouble | n:problema=problème, ennui
+en turn | v:girar, volverse=tourner ; n:turno=tour
+en type | n:tipo=type
+en view | n:vista=vue
+en wake | v:despertar=réveiller
+en wave | n:ola=vague ; v:saludar con la mano=faire signe
+en way | n:camino=chemin ; n:manera=façon
+en wear | v:llevar puesto=porter
+en will | x:(futuro)=(futur) ; n:voluntad=volonté
+en wind | n:viento=vent
+en wonder | v:preguntarse=se demander ; n:maravilla=merveille
+en wood | n:madera=bois ; n:bosque=bois
+en work | v:trabajar, funcionar=travailler, marcher ; n:trabajo, obra=travail, œuvre
+en yard | n:patio=cour
+en can | v:poder=pouvoir
+en care | n:cuidado=soin ; v:importar=se soucier
+en case | n:caso=cas
+en cause | n:causa=cause ; v:causar=causer
+en charge | n:cargo=charge
+en chest | n:cofre=coffre ; n:pecho=poitrine
+en cry | v:llorar=pleurer ; v:gritar=crier
+en dear | a:querido=cher
+en draw | v:dibujar=dessiner ; v:tirar, sacar=tirer
+en drive | v:conducir=conduire
+en due | a:debido=dû
+en either | x:o, cualquiera de los dos=soit, l'un ou l'autre
+en fellow | n:tipo, compañero=type, compagnon
+en fit | v:caber, encajar=aller, convenir
+en fix | v:arreglar=réparer
+en flat | a:plano=plat
+en force | n:fuerza=force
+en general | a:general=général
+en grave | n:tumba=tombe ; a:grave=grave
+en grow | v:crecer, cultivar=grandir, pousser
+en guess | v:adivinar, suponer=deviner, supposer
+en hang | v:colgar=accrocher, pendre
+en hide | v:esconder=cacher
+en iron | n:hierro=fer
+en judge | n:juez=juge ; v:juzgar=juger
+en lay | v:yacía (lie)=était couché ; v:poner=poser
+en lean | v:inclinarse, apoyarse=se pencher ; a:flaco=maigre
+en least | d:menos=le moins
+en lot | n:montón=beaucoup
+en make | v:hacer=faire
+en manage | v:lograr, gestionar=réussir à, gérer
+en master | n:amo, maestro=maître
+en move | v:mover=bouger, déplacer
+en note | n:nota=note ; v:notar=noter
+en novel | n:novela=roman
+en once | d:una vez=une fois ; x:una vez que=une fois que
+en one | x:uno, un=un
+en only | d:solo=seulement ; a:único=seul
+en past | n:pasado=passé ; x:más allá de=devant, après
+en realize | v:darse cuenta=se rendre compte
+en regard | v:considerar=considérer
+en remain | v:permanecer, quedar=rester
+en return | v:volver=revenir ; v:devolver=rendre
+en row | n:fila=rangée
+en rule | n:regla=règle
+en scale | n:escala=échelle
+en sense | n:sentido=sens
+en shall | x:(futuro)=(futur)
+en sort | n:tipo=sorte
+en spirit | n:espíritu=esprit
+en start | v:empezar=commencer
+en straight | a:recto, derecho=droit
+en suppose | v:suponer=supposer
+en tend | v:cuidar=s'occuper de ; v:tender a=avoir tendance à
+en till | x:hasta=jusqu'à
+en tip | n:punta=bout ; n:propina=pourboire
+en top | n:parte superior=haut, sommet
+en touch | v:tocar=toucher
+en trust | v:confiar=faire confiance
+en try | v:intentar=essayer
+en used | v:usó (use)=a utilisé ; v:used to: solía=avait l'habitude de
+en whole | a:entero, todo=entier, tout
+en wise | a:sabio=sage
+en wish | v:desear=souhaiter
+en word | n:palabra=mot
+en worth | a:que vale=qui vaut
+en wrong | a:equivocado, malo=faux, mauvais
+en got | v:consiguió, llegó (get)=a obtenu, est arrivé
+en get | v:conseguir, obtener=obtenir ; v:ponerse, volverse=devenir ; v:llegar=arriver
+en take | v:tomar, llevar=prendre, emmener
+en give | v:dar=donner
+en put | v:poner=mettre
+en look | v:mirar=regarder ; v:parecer=avoir l'air ; v:look for: buscar=chercher
+en call | v:llamar=appeler
+en become | v:volverse, convertirse en=devenir
+en feel | v:sentir=sentir, se sentir
+en seem | v:parecer=sembler
+en let | v:dejar, permitir=laisser
+en bring | v:traer=apporter
+en carry | v:llevar=porter
+en remember | v:recordar=se souvenir de
+en happen | v:pasar, ocurrir=arriver, se passer
+en spend | v:gastar, pasar=dépenser, passer
+en meet | v:conocer, encontrarse con=rencontrer
+en wait | v:esperar=attendre
+en hope | v:esperar=espérer
+en ask | v:preguntar, pedir=demander
+en answer | v:responder=répondre ; n:respuesta=réponse
+en people | n:gente=gens
+en man | n:hombre=homme
+en home | n:casa, hogar=maison ; d:a casa, en casa=à la maison, chez soi
+en back | d:de vuelta, atrás=de retour, en arrière ; n:espalda=dos
+en front | n:frente=devant
+en side | n:lado=côté
+en bit | n:poco, pedazo=peu, morceau
+en thing | n:cosa=chose
+en thought | v:pensó (think)=a pensé ; n:pensamiento=pensée
+en found | v:encontró (find)=a trouvé
+en saw | v:vio (see)=a vu
+en felt | v:sintió (feel)=a senti
+en lives | v:vive (live)=vit ; n:vidas=vies
+en leaves | v:deja, sale (leave)=part, quitte ; n:hojas=feuilles
+en being | v:siendo (be)=étant ; n:ser=être
+en evening | n:tarde, noche=soir
+en morning | n:mañana=matin
+en afternoon | n:tarde=après-midi
+en night | n:noche=nuit, soir
+en today | d:hoy=aujourd'hui
+en ago | d:hace=il y a
+en already | d:ya=déjà
+en almost | d:casi=presque
+en always | d:siempre=toujours
+en never | d:nunca=jamais
+en often | d:a menudo=souvent
+en sometimes | d:a veces=parfois
+en usually | d:normalmente=d'habitude
+en suddenly | d:de repente=soudain
+en finally | d:finalmente=enfin
+en really | d:realmente=vraiment
+en actually | d:en realidad=en fait
+en probably | d:probablemente=probablement
+en certainly | d:ciertamente=certainement
+en especially | d:especialmente=surtout
+en nearly | d:casi=presque
+en hardly | d:apenas=à peine
+en scarcely | d:apenas=à peine
+en safely | d:a salvo=en sécurité
+en distinctly | d:claramente=distinctement
+en whatsoever | x:cualquiera=quelconque
+en inasmuch | x:ya que=dans la mesure où
+en o'clock | d:en punto=heure
+en dr | n:doctor=docteur
+en curate | n:cura=curé
+en mourner | n:doliente=personne en deuil
+en centre | n:centro=centre
+en honour | n:honor=honneur
+en colour | n:color=couleur
+en neighbour | n:vecino=voisin
+en presently | d:al poco rato=bientôt
+en thus | d:así=ainsi
+en hence | d:por lo tanto=d'où
+en upon | x:sobre=sur
+en unto | x:a=à
+en thou | x:tú=tu
+en thee | x:te, ti=te, toi
+en thy | x:tu=ton
+en ere | x:antes de=avant
+en nay | x:no=non
+en aye | x:sí=oui
+en tis | x:es=c'est
+en o'er | x:sobre=sur
+en e'en | d:incluso=même
+en ne'er | d:nunca=jamais
+en 'tis | x:es=c'est
+en hath | v:tiene=a
+en doth | v:hace=fait
+en art | n:arte=art
+en whence | d:de donde=d'où
+en thither | d:allí=là-bas
+en hither | d:aquí=ici
+en wherein | d:en el que=où
+en whereby | d:por lo cual=par quoi
+en thereof | d:de ello=en
+en thereby | d:así=ainsi
+en nevertheless | d:sin embargo=néanmoins
+en moreover | d:además=de plus
+en besides | d:además=d'ailleurs
+en meanwhile | d:mientras tanto=pendant ce temps
+en otherwise | d:de lo contrario=sinon
+en whatever | x:lo que sea=tout ce que
+en whenever | x:siempre que=chaque fois que
+en wherever | x:dondequiera=où que
+en whoever | x:quienquiera=quiconque
+en somewhere | d:en algún lugar=quelque part
+en anywhere | d:en cualquier lugar=n'importe où
+en everywhere | d:en todas partes=partout
+en nowhere | d:en ninguna parte=nulle part
+en somebody | x:alguien=quelqu'un
+en anybody | x:alguien, cualquiera=quelqu'un, n'importe qui
+en everybody | x:todos=tout le monde
+en somehow | d:de algún modo=d'une manière ou d'une autre
+en somewhat | d:algo=quelque peu
+en indeed | d:en efecto=en effet
+en instead | d:en cambio, en lugar=à la place, au lieu
+en each | x:cada=chaque
+en half | n:mitad=moitié
+en none | x:ninguno=aucun
+en neither | x:ninguno, ni=ni l'un ni l'autre
+en whose | x:cuyo=dont
+en these | x:estos=ces
+en those | x:esos, aquellos=ces, ceux
+en this | x:este, esto=ce, ceci
+en such | x:tal=tel
+en so | d:tan, así=si, tellement ; x:así que=alors, donc
+en as | x:como=comme ; x:mientras, ya que=alors que, comme
+en than | x:que=que
+en if | x:si=si
+en for | x:para, por=pour
+en from | x:de, desde=de, depuis
+en at | x:en, a=à
+en by | x:por, junto a=par, près de
+en with | x:con=avec
+en in | x:en=dans, en
+en on | x:en, sobre=sur
+en to | x:a, para=à, pour
+en of | x:de=de
+en the | x:el, la=le, la
+en a | x:un, una=un, une
+en an | x:un, una=un, une
+en i | x:yo=je
+en you | x:tú, usted=tu, vous
+en he | x:él=il
+en she | x:ella=elle
+en we | x:nosotros=nous
+en they | x:ellos, ellas=ils, elles
+en me | x:me, mí=me, moi
+en be | v:ser, estar=être
+en have | v:tener, haber=avoir
+en do | v:hacer=faire
+en not | x:no=ne … pas
+en and | x:y=et
+en or | x:o=ou
+en but | x:pero=mais
+en all | x:todo=tout
+en some | x:algún, unos=quelques, certains
+en out | d:fuera=dehors
+en up | d:arriba=en haut
+en down | d:abajo=en bas
+en off | d:lejos, fuera=au loin
+en into | x:en, dentro de=dans
+en onto | x:sobre=sur
+en over | x:sobre, por encima=sur, au-dessus
+en through | x:a través de=à travers
+en throughout | x:por todo, durante=partout dans, tout au long
+en against | x:contra=contre
+en between | x:entre=entre
+en toward | x:hacia=vers
+en along | x:a lo largo de=le long de
+en beyond | x:más allá de=au-delà de
+en beneath | x:debajo de=sous
+en underneath | x:debajo=en dessous
+en amid | x:en medio de=parmi
+en amidst | x:en medio de=parmi
+en amongst | x:entre=parmi
+en per | x:por=par
+en via | x:por=par
+en plus | x:más=plus
+en cannot | v:no poder=ne pas pouvoir
+en could | v:podía, podría=pouvait, pourrait
+en should | v:debería=devrait
+en would | x:(condicional)=(conditionnel)
+en must | v:deber=devoir
+es pasado | a:last, past=dernier, passé ; n:past=passé ; v:passed (pasar)=passé
+es juntos | d:together=ensemble
+es juntas | d:together=ensemble
+es rosa | n:rose=rose ; a:pink=rose
+es primero | d:first=d'abord ; a:first=premier
+es media | a:half=demi ; n:average=moyenne
+es echar | v:to throw, put=jeter, mettre ; v:echar de menos: to miss=regretter, manquer
+fr neuve | a:new=nueva
+fr compter | v:to count=contar ; v:to count on=contar con
+fr qui | x:who, which, that=quien, que
+fr recommencer | v:to start again=volver a empezar
+fr revanche | n:revenge=revancha ; d:en revanche: on the other hand=en cambio
+fr appeler | v:to call=llamar
+fr fille | n:girl=chica, niña ; n:daughter=hija
+en cleaned | v:limpió (clean)=a nettoyé
+en downhill | d:cuesta abajo=en descente
+en together | d:juntos=ensemble
+en sunny | a:soleado=ensoleillé
+en beat | v:golpear=frapper ; v:vencer=battre
+en smell | n:olor=odeur ; v:oler=sentir
+en glass | n:cristal, vidrio=verre ; n:vaso=verre
+en thank | v:agradecer, dar las gracias=remercier
+en car | n:coche=voiture ; n:vagón=wagon
+en turn on | i:encender=allumer
+en turns on | i:enciende=allume
+en turned on | i:encendió=a allumé
+en have to | i:tener que=devoir
+en has to | i:tiene que=doit
+en had to | i:tenía que=devait
+en look for | i:buscar=chercher
+en looking for | i:buscando=à la recherche de
+en looks for | i:busca=cherche
+en would like | i:quisiera=voudrait
+en ticket office | n:taquilla=guichet
+en get home | i:llegar a casa=rentrer
+en getting home | i:llegar a casa=rentrer
+en got on | i:subió a=monta dans
+en sat down | i:se sentó=s'assit
+en sits down | i:se sienta=s'assoit
+en woke up | i:se despertó=se réveilla
+en fell asleep | i:se durmió=s'endormit
+en come back | i:volver=revenir
+en give back | i:devolver=rendre
+en out of the way | i:fuera de lo común=extraordinaire
+es echando de menos | i:missing=regrettant
+fr prenait soin | i:took care=cuidaba
+fr il y a | i:there is, there are=hay
+fr il y avait | i:there was, there were=había
+fr plein de monde | i:crowded=lleno de gente
+fr avoir mal | i:to hurt=doler
+fr avait mal | i:hurt, ached=le dolía
+fr se mettre à | i:to start=ponerse a
+fr se mit à | i:started to=se puso a
+fr fait signe | i:waves=saluda
+fr tout le monde | i:everyone=todos
+fr il faut | i:one must, we need=hay que
+fr il nous faut | i:we need=necesitamos
+fr avoir besoin | i:to need=necesitar
+fr avaient besoin | i:needed=necesitaban
+fr j'ai besoin | i:I need=necesito
+fr s'agit | i:il s'agit de: it is about=se trata de
+fr agissait | i:il s'agissait de: it was about=se trataba de
+es tienes que | i:you have to=tu dois
+es tiene que | i:has to=doit
+es tenía que | i:had to=devait
+es se llama | i:is called=s'appelle
+es media vida | i:half a life=la moitié d'une vie
+es el verano pasado | i:last summer=l'été dernier
+en wound | n:herida=blessure ; v:herir=blesser
+en chivalry | n:caballería=chevalerie
+en folly | n:locura, insensatez=folie, sottise
+en puzzled | a:desconcertado, perplejo=perplexe
+en lodging | n:alojamiento=logement
+en scar | n:cicatriz=cicatrice
+en shelf | n:estante=étagère
+en dread | n:pavor, temor=effroi ; v:temer=redouter
+en ancestors | n:antepasados=ancêtres
+es caballería | n:chivalry, knighthood=chevalerie ; n:cavalry=cavalerie
+es seno | n:bosom, heart=sein
+es marino | n:sailor=marin ; a:marine=marin
+es mercurio | n:mercury=mercure
+es vale | x:okay, fine=d'accord ; v:is worth (valer)=vaut
+fr pot | n:jar, pot=tarro, bote
+fr domestique | n:servant=criado ; a:domestic=doméstico
+fr ressembler | v:to look like, resemble=parecerse
+fr papa | n:dad=papá
+fr entrepreneur | n:contractor, entrepreneur=contratista, empresario
+es pecho | n:chest=poitrine
+es heroína | n:heroine=héroïne
+es mierda | x:damn, crap=merde
+es judío | a:Jewish=juif
+es retrasado | a:late, delayed=en retard
+fr poitrine | n:chest=pecho
+fr héroïne | n:heroine=heroína
+fr juif | a:Jewish=judío
+fr juive | a:Jewish=judía

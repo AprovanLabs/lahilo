@@ -1,0 +1,42 @@
+@id: lighthouse
+@level: A2
+@cover: lighthouse
+@names: Clara
+@title: El faro de la isla | The Island Lighthouse | Le phare de l'île
+@blurb: A girl and her grandfather keep the light burning through a stormy night.
+
+# La luz | The Light | La lumière
+
+Clara vive en una isla pequeña con su abuelo. | Clara lives on a small island with her grandfather. | Clara vit sur une petite île avec son grand-père.
+En la isla solo hay una casa, un jardín y un faro muy alto. | On the island there is only one house, a garden, and a very tall lighthouse. | Sur l'île, il n'y a qu'une maison, un jardin et un phare très haut.
+Cada noche, el abuelo sube los cien escalones del faro y enciende la luz. | Every night, her grandfather climbs the hundred steps of the lighthouse and turns on the light. | Chaque soir, le grand-père monte les cent marches du phare et allume la lumière.
+La luz ayuda a los barcos a encontrar el puerto. | The light helps the boats find the harbor. | La lumière aide les bateaux à trouver le port.
+
+Clara quiere subir con él, pero el abuelo siempre dice lo mismo. | Clara wants to go up with him, but her grandfather always says the same thing. | Clara veut monter avec lui, mais le grand-père dit toujours la même chose.
+—Todavía eres pequeña. Cuando seas mayor, subirás conmigo. | "You're still little. When you're older, you'll come up with me." | « Tu es encore petite. Quand tu seras grande, tu monteras avec moi. »
+
+Una tarde de invierno, el cielo está gris y el viento sopla fuerte. | One winter afternoon, the sky is gray and the wind blows hard. | Un après-midi d'hiver, le ciel est gris et le vent souffle fort.
+El abuelo está en la cama porque tiene fiebre. | Her grandfather is in bed because he has a fever. | Le grand-père est au lit parce qu'il a de la fièvre.
+—Clara, ven aquí —dice con voz débil—. Hoy necesito tu ayuda. | "Clara, come here," he says in a weak voice. "Today I need your help." | « Clara, viens ici, dit-il d'une voix faible. Aujourd'hui, j'ai besoin de ton aide. »
+Le da una llave grande y pesada. | He gives her a big, heavy key. | Il lui donne une grande clé lourde.
+
+# La tormenta | The Storm | La tempête
+
+Clara abre la puerta del faro. | Clara opens the door of the lighthouse. | Clara ouvre la porte du phare.
+Dentro está oscuro y hace frío. | Inside it is dark and cold. | À l'intérieur, il fait sombre et froid.
+Sube despacio y cuenta los escalones: uno, dos, tres… | She climbs slowly and counts the steps: one, two, three… | Elle monte lentement et compte les marches : une, deux, trois…
+Afuera, la lluvia golpea las ventanas. | Outside, the rain beats against the windows. | Dehors, la pluie frappe les fenêtres.
+
+Por fin llega arriba. | At last she reaches the top. | Enfin, elle arrive en haut.
+La lámpara es enorme, más grande que ella. | The lamp is enormous, bigger than she is. | La lampe est énorme, plus grande qu'elle.
+Clara busca el interruptor, pero no lo encuentra. | Clara looks for the switch, but she can't find it. | Clara cherche l'interrupteur, mais elle ne le trouve pas.
+Entonces recuerda las palabras de su abuelo: «Mira siempre detrás de la puerta». | Then she remembers her grandfather's words: "Always look behind the door." | Alors elle se souvient des mots de son grand-père : « Regarde toujours derrière la porte. »
+
+El interruptor está allí. | The switch is there. | L'interrupteur est là.
+De repente, una luz dorada cruza el mar. | Suddenly, a golden light crosses the sea. | Soudain, une lumière dorée traverse la mer.
+A lo lejos, un barco de pesca responde con tres luces pequeñas. | In the distance, a fishing boat answers with three small lights. | Au loin, un bateau de pêche répond avec trois petites lumières.
+Clara se ríe y saluda con la mano. | Clara laughs and waves. | Clara rit et fait signe de la main.
+
+A la mañana siguiente, el mar está tranquilo. | The next morning, the sea is calm. | Le lendemain matin, la mer est calme.
+Clara quiere devolver la llave, pero el abuelo sonríe. | Clara wants to give back the key, but her grandfather smiles. | Clara veut rendre la clé, mais le grand-père sourit.
+—Guárdala —dice—. Ahora el faro tiene dos guardianes. | "Keep it," he says. "Now the lighthouse has two keepers." | « Garde-la, dit-il. Maintenant, le phare a deux gardiens. »

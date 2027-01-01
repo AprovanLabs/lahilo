@@ -1,7 +1,0 @@
-documents
-index
-.CHECKPOINT
-
-# Track documents
-!documents/group=public/group_id=demo
-!index/group-public/group_id=demo

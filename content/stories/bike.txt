@@ -1,0 +1,37 @@
+@id: bike
+@level: A2
+@cover: bike
+@names: Samir
+@title: La bicicleta roja | The Red Bicycle | Le vélo rouge
+@blurb: Samir spends a summer fixing up an old bicycle so he can ride to the lake.
+
+# El garaje | The Garage | Le garage
+
+El verano pasado, Samir encontró una bicicleta vieja en el garaje de su tío. | Last summer, Samir found an old bicycle in his uncle's garage. | L'été dernier, Samir a trouvé un vieux vélo dans le garage de son oncle.
+Estaba sucia y le faltaba una rueda. | It was dirty and one wheel was missing. | Il était sale et il lui manquait une roue.
+—¿Puedo quedarme con ella? —preguntó. | "Can I keep it?" he asked. | « Je peux le garder ? » a-t-il demandé.
+—Claro —contestó su tío—, pero tienes que arreglarla tú. | "Sure," his uncle answered, "but you have to fix it yourself." | « Bien sûr, a répondu son oncle, mais tu dois le réparer toi-même. »
+
+Samir quería ir en bicicleta al lago con sus amigos. | Samir wanted to ride his bike to the lake with his friends. | Samir voulait aller au lac à vélo avec ses amis.
+El lago estaba a diez kilómetros del pueblo. | The lake was ten kilometers from the village. | Le lac était à dix kilomètres du village.
+Primero limpió la bicicleta con agua y jabón. | First he cleaned the bicycle with soap and water. | D'abord, il a nettoyé le vélo avec de l'eau et du savon.
+Debajo del polvo, la bicicleta era roja. | Under the dust, the bicycle was red. | Sous la poussière, le vélo était rouge.
+
+Durante dos semanas trabajó en el jardín de los vecinos para ganar dinero. | For two weeks he worked in the neighbors' garden to earn money. | Pendant deux semaines, il a travaillé dans le jardin des voisins pour gagner de l'argent.
+Con ese dinero compró una rueda nueva. | With that money he bought a new wheel. | Avec cet argent, il a acheté une roue neuve.
+Su tío le enseñó a ponerla. | His uncle showed him how to put it on. | Son oncle lui a montré comment la mettre.
+
+# El lago | The Lake | Le lac
+
+Un domingo por la mañana, Samir salió temprano con sus amigos. | One Sunday morning, Samir left early with his friends. | Un dimanche matin, Samir est parti tôt avec ses amis.
+El camino subía por una colina y cruzaba un bosque. | The road went up a hill and crossed a forest. | Le chemin montait une colline et traversait une forêt.
+Al principio le dolían las piernas. | At first his legs hurt. | Au début, il avait mal aux jambes.
+Después el camino bajaba y el viento era fresco. | Then the road went downhill and the wind was cool. | Ensuite, le chemin descendait et le vent était frais.
+
+A mediodía llegaron al lago. | At noon they reached the lake. | À midi, ils sont arrivés au lac.
+El agua estaba fría y clara. | The water was cold and clear. | L'eau était froide et claire.
+Nadaron, comieron bocadillos y jugaron a las cartas. | They swam, ate sandwiches, and played cards. | Ils ont nagé, mangé des sandwichs et joué aux cartes.
+
+Por la tarde, una amiga miró la bicicleta roja. | In the afternoon, a friend looked at the red bicycle. | L'après-midi, une amie a regardé le vélo rouge.
+—Es preciosa. ¿Dónde la compraste? | "It's beautiful. Where did you buy it?" | « Il est superbe. Où l'as-tu acheté ? »
+—No la compré —dijo Samir con orgullo—. La arreglé yo. | "I didn't buy it," Samir said proudly. "I fixed it myself." | « Je ne l'ai pas acheté, a dit Samir avec fierté. Je l'ai réparé moi-même. »

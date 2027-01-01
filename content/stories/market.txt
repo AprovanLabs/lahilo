@@ -1,0 +1,43 @@
+@id: market
+@level: A1
+@cover: market
+@names: Lucía Tomás Rosa
+@title: Sábado en el mercado | Saturday at the Market | Samedi au marché
+@blurb: Two friends shop for lunch and discover that one ingredient is missing.
+
+# La lista | The List | La liste
+
+Hoy es sábado y hace sol. | Today is Saturday and it's sunny. | Aujourd'hui, c'est samedi et il fait beau.
+Lucía y Tomás van al mercado del pueblo. | Lucía and Tomás go to the village market. | Lucía et Tomás vont au marché du village.
+Quieren preparar una comida para sus amigos. | They want to make a meal for their friends. | Ils veulent préparer un repas pour leurs amis.
+Lucía tiene una lista en la mano. | Lucía has a list in her hand. | Lucía a une liste à la main.
+
+—Necesitamos tomates, pan, queso y limones —lee Lucía. | "We need tomatoes, bread, cheese, and lemons," Lucía reads. | « Il nous faut des tomates, du pain, du fromage et des citrons », lit Lucía.
+El mercado está lleno de gente y de colores. | The market is full of people and colors. | Le marché est plein de monde et de couleurs.
+Hay fruta roja, verduras verdes y flores amarillas. | There is red fruit, green vegetables, and yellow flowers. | Il y a des fruits rouges, des légumes verts et des fleurs jaunes.
+
+Primero compran un kilo de tomates. | First they buy a kilo of tomatoes. | D'abord, ils achètent un kilo de tomates.
+Después compran dos panes grandes en la panadería. | Then they buy two big loaves at the bakery. | Ensuite, ils achètent deux gros pains à la boulangerie.
+El pan está caliente y huele muy bien. | The bread is warm and smells very good. | Le pain est chaud et sent très bon.
+Tomás compra también un queso de cabra. | Tomás also buys a goat cheese. | Tomás achète aussi un fromage de chèvre.
+
+# Los limones | The Lemons | Les citrons
+
+En casa, Lucía pone todo sobre la mesa. | At home, Lucía puts everything on the table. | À la maison, Lucía pose tout sur la table.
+—Tomates, pan, queso… ¿Y los limones? | "Tomatoes, bread, cheese… And the lemons?" | « Des tomates, du pain, du fromage… Et les citrons ? »
+Tomás busca en la bolsa. | Tomás looks in the bag. | Tomás cherche dans le sac.
+No hay limones. | There are no lemons. | Il n'y a pas de citrons.
+
+Son las dos y el mercado ya está cerrado. | It's two o'clock and the market is already closed. | Il est deux heures et le marché est déjà fermé.
+Los amigos llegan a las tres. | Their friends arrive at three. | Les amis arrivent à trois heures.
+Lucía mira por la ventana y ve un árbol en el jardín de la vecina. | Lucía looks out the window and sees a tree in the neighbor's garden. | Lucía regarde par la fenêtre et voit un arbre dans le jardin de la voisine.
+¡Es un limonero lleno de limones! | It's a lemon tree full of lemons! | C'est un citronnier plein de citrons !
+
+Tomás llama a la puerta de la vecina. | Tomás knocks on the neighbor's door. | Tomás frappe à la porte de la voisine.
+—Buenas tardes, señora Rosa. ¿Tiene dos limones, por favor? | "Good afternoon, Mrs. Rosa. Do you have two lemons, please?" | « Bonjour, madame Rosa. Vous avez deux citrons, s'il vous plaît ? »
+—Claro que sí. Toma cinco. | "Of course. Take five." | « Bien sûr. Prends-en cinq. »
+—Gracias. ¿Quiere comer con nosotros? | "Thank you. Would you like to eat with us?" | « Merci. Vous voulez manger avec nous ? »
+
+A las tres, todos comen juntos en el jardín. | At three, everyone eats together in the garden. | À trois heures, tout le monde mange ensemble dans le jardin.
+La señora Rosa trae una tarta de limón. | Mrs. Rosa brings a lemon cake. | Madame Rosa apporte une tarte au citron.
+Es la mejor comida del verano. | It's the best meal of the summer. | C'est le meilleur repas de l'été.

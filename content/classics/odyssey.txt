@@ -1,0 +1,34 @@
+@id: odyssey
+@level: C1
+@cover: ship
+@author: Homer
+@title: La Odisea | The Odyssey
+@blurb: The gods gather while Ulysses is held far from home. From the original Lahilo library.
+@source: Public domain. Luis Segalá y Estalella (es), Samuel Butler (en). Project Gutenberg #58221, #1727.
+@langs: es en
+
+# Canto I: Concilio de los dioses | Book I: The Gods in Council
+
+Háblame, Musa, de aquel varón de multiforme ingenio que, después de destruir la sacra ciudad de Troya, anduvo peregrinando larguísimo tiempo, | Tell me, O Muse, of that ingenious hero who travelled far and wide after he had sacked the famous town of Troy.
+vió las poblaciones y conoció las costumbres de muchos hombres | Many cities did he visit, and many were the nations with whose manners and customs he was acquainted;
+y padeció en su ánimo gran número de trabajos en su navegación por el ponto, en cuanto procuraba salvar su vida y la vuelta de sus compañeros á la patria. | moreover he suffered much by sea while trying to save his own life and bring his men safely home;
+Mas ni aun así pudo librarlos, como deseaba, y todos perecieron por sus propias locuras. | but do what he might he could not save his men, for they perished through their own sheer folly
+¡Insensatos! Comiéronse las vacas del Sol, hijo de Hiperión; el cual no permitió que les llegara el día del regreso. | in eating the cattle of the Sun-god Hyperion; so the god prevented them from ever reaching home.
+¡Oh diosa, hija de Júpiter!: cuéntanos aunque no sea más que una parte de tales cosas. | Tell me, too, about all these things, oh daughter of Jove, from whatsoever source you may know them.
+
+Ya en aquel tiempo los que habían podido escapar de una muerte horrorosa estaban en sus hogares, salvos de los peligros de la guerra y del mar; y solamente Ulises, | So now all who escaped death in battle or by shipwreck had got safely home except Ulysses,
+que tan gran necesidad sentía de restituirse á su patria y ver á su consorte, hallábase detenido en hueca gruta por Calipso, la ninfa veneranda, la divina entre las deidades, que anhelaba tomarlo por esposo. | and he, though he was longing to return to his wife and country, was detained by the goddess Calypso, who had got him into a large cave and wanted to marry him.
+Con el transcurso de los años llegó por fin la época en que los dioses habían decretado que volviese á su patria, á Ítaca, | But as years went by, there came a time when the gods settled that he should go back to Ithaca;
+aunque no por eso debía poner fin á sus trabajos, ni siquiera después de juntarse con los suyos. | even then, however, when he was among his own people, his troubles were not yet over;
+Y todos los dioses le compadecían, á excepción de Neptuno, que permaneció constantemente airado contra el divinal Ulises hasta que el héroe no arribó á su tierra. | nevertheless all the gods had now begun to pity him except Neptune, who still persecuted him without ceasing and would not let him get home.
+
+Mas entonces habíase ido Neptuno al lejano pueblo de los etíopes—los cuales son los postreros de los hombres y forman dos grupos, que habitan respectivamente hacia el ocaso y hacia el orto del Sol—para asistir á una hecatombe de toros y de corderos. | Now Neptune had gone off to the Ethiopians, who are at the world’s end, and lie in two halves, the one looking West and the other East. He had gone there to accept a hecatomb of sheep and oxen,
+Mientras aquél se deleitaba presenciando el festín, congregáronse las otras deidades en el palacio de Júpiter Olímpico. | and was enjoying himself at his festival; but the other gods met in the house of Olympian Jove,
+Y fué el primero en usar de la palabra el padre de los hombres y de los dioses, | and the sire of gods and men spoke first.
+porque en su ánimo tenía presente al ilustre Egisto á quien matara el preclaro Orestes Agamemnónida. | At that moment he was thinking of Aegisthus, who had been killed by Agamemnon’s son Orestes;
+Acordándose de él, habló á los inmortales de esta manera: | so he said to the other gods:
+
+«¡Oh dioses! ¡De qué modo culpan los mortales á los númenes! Dicen que las cosas malas les vienen de nosotros, y son ellos quienes se atraen con sus locuras infortunios no decretados por el destino. | “See now, how men lay blame upon us gods for what is after all nothing but their own folly.
+Así ocurrió con Egisto, que, oponiéndose á la voluntad del hado, casó con la mujer legítima del Atrida y mató á este héroe cuando tornaba á su patria, no obstante que supo la terrible muerte que padecería luego. | Look at Aegisthus; he must needs make love to Agamemnon’s wife unrighteously and then kill Agamemnon, though he knew it would be the death of him;
+Nosotros mismos le habíamos enviado á Mercurio, el vigilante Argicida, con el fin de advertirle que no matase á aquél, ni pretendiera á su esposa; pues Orestes Atrida tenía que tomar venganza no bien llegara á la juventud y sintiese el deseo de volver á su tierra. | for I sent Mercury to warn him not to do either of these things, inasmuch as Orestes would be sure to take his revenge when he grew up and wanted to return home.
+Así se lo declaró Mercurio; mas no logró persuadirlo, con ser tan excelente el consejo, y ahora Egisto lo ha pagado todo junto.» | Mercury told him this in all good will but he would not listen, and now he has paid for everything in full.”
