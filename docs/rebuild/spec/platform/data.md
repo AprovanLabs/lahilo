@@ -27,10 +27,10 @@ Access goes through one `Storage` interface with `load`, `save`, and `clear` in 
 
 ## Moving data
 
-- **Backup.** Settings exports and restores the whole document as JSON. Restored data is validated field by field.
+- **Backup.** Settings exports and restores the whole document as JSON. Restored data is validated field by field. Unknown settings fall back to defaults, and numbers are kept within range.
 - **CSV.** Words export with meaning, language, strength, sentence, translation, and book. Cells that could run as spreadsheet formulas are escaped.
 - **Reading packs.** `{ format: "lahilo-pack", version: 1, book }` carries one book, its lesson, and an optional assignment.
-- **Erase.** Removes everything after confirmation.
+- **Erase.** Removes everything after confirmation, including an AI access code saved for the session.
 
 ## Built-in content
 
@@ -39,3 +39,9 @@ Access goes through one `Storage` interface with `load`, `save`, and `clear` in 
 ## Server data
 
 Only live AI mode writes to disk. The SQLite file at `LAHILO_DB` has a `cache` table of answers and a `usage` table of day, model, task, and cost. Answers about imported text are not cached. Client addresses for rate limiting stay in memory.
+
+## Privacy policy
+
+The policy is one static page, `public/privacy/index.html`, served at `/privacy/` so it can be read without JavaScript. The app shows the same text at `#/privacy`, linked from onboarding, the bottom of the library, and Settings. It opens before onboarding too.
+
+It covers on-device storage, hosting logs, speech and translation, optional AI assistance, accounts from the legacy app, children, and how to get in touch. Update it, and its date, whenever data handling changes, including when hosting is settled or a native app adds its own data collection. The contact address and the under-13 statement carry over from the 2024 policy and should be confirmed before launch.

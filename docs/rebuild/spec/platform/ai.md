@@ -51,7 +51,7 @@ Explanations, sense choices, and hints remain limited to built-in books, and the
 
 1. Get the owner's approval.
 2. Give Lahilo its own API key with a spending cap and available credit.
-3. Check that key's prompt-logging setup, and update the confirmation wording if needed so it matches what actually happens.
+3. Check that key's prompt-logging setup, and update the confirmation wording and the [privacy policy](data.md#privacy-policy) if needed so they match what actually happens.
 
 ## Endpoints
 
