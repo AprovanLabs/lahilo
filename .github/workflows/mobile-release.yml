@@ -1,0 +1,125 @@
+name: Mobile release (Android)
+
+# Signs an Android bundle with the upload key. The signed bundle never becomes a public artifact:
+# it goes straight to Google Play internal testing, or is encrypted for the given certificate.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Version code (must be higher than any earlier upload)
+        required: true
+      certificate:
+        description: PEM certificate to encrypt the signed bundle for (see mobile/scripts/fetch-signed.sh)
+        required: false
+      upload:
+        description: Upload to Google Play internal testing (needs the PLAY_SERVICE_ACCOUNT secret)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - env:
+          BUILD: ${{ inputs.build }}
+        run: '[[ "$BUILD" =~ ^[0-9]+$ ]] || { echo "build must be a number"; exit 1; }'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir mobile install --frozen-lockfile
+      - run: mobile/scripts/build.sh android-release
+        env:
+          LAHILO_BUILD: ${{ inputs.build }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unsigned
+          path: mobile/out/*-unsigned.aab
+          retention-days: 1
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: mobile/scripts
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v7
+        if: inputs.upload
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned
+          path: ${{ runner.temp }}/unsigned
+
+      - name: Sign
+        env:
+          KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+          PASSPHRASE: ${{ secrets.RELEASE_KEYSTORE_PASSPHRASE }}
+          STOREPASS: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.RELEASE_KEYSTORE_ALIAS }}
+          KEYPASS: ${{ secrets.RELEASE_KEYSTORE_ALIAS_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$RUNNER_TEMP/signing"
+          mkdir -p "$dir"
+          trap 'rm -f "$dir/upload.jks"; gpgconf --homedir "$dir" --kill all || true' EXIT
+          printf '%s' "$PASSPHRASE" | gpg --homedir "$dir" --quiet --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --output "$dir/upload.jks" --decrypt <(printf '%s\n' "$KEYSTORE")
+          src=$(find "$RUNNER_TEMP/unsigned" -name '*.aab')
+          name=$(basename "$src" -unsigned.aab)
+          jarsigner -keystore "$dir/upload.jks" -storepass:env STOREPASS -keypass:env KEYPASS \
+            -signedjar "$dir/$name.aab" "$src" "$ALIAS" > /dev/null
+          jarsigner -verify "$dir/$name.aab" > "$dir/verify.txt"
+          grep -q 'jar verified' "$dir/verify.txt"
+          keytool -printcert -jarfile "$dir/$name.aab" | grep 'SHA256:' || true
+
+      - name: Upload to Play internal testing
+        if: inputs.upload
+        env:
+          PLAY_SERVICE_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT }}
+        run: node mobile/scripts/play-upload.mjs "$RUNNER_TEMP"/signing/*.aab
+
+      - name: Encrypt for download
+        if: inputs.certificate != ''
+        env:
+          CERT: ${{ inputs.certificate }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$CERT" > "$RUNNER_TEMP/cert.pem"
+          for f in "$RUNNER_TEMP"/signing/*.aab; do
+            openssl cms -encrypt -binary -aes-256-cbc -outform DER -in "$f" -out "$f.enc" "$RUNNER_TEMP/cert.pem"
+          done
+
+      - if: inputs.certificate != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: lahilo-signed-encrypted
+          path: ${{ runner.temp }}/signing/*.enc
+          retention-days: 1
+          if-no-files-found: error
+
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/signing"

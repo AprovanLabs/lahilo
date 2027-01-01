@@ -1,0 +1,28 @@
+{
+  "name": "Lahilo: Learn by Reading",
+  "description": "Learn Spanish, French, or English by reading stories you can follow. Tap any word to see what it means, and Lahilo helps you remember it in the sentence where you found it.\n\nREAD WITH CONFIDENCE\n• Tap a word for an instant meaning that fits the context.\n• Reveal the translation for a single sentence, or show it by paragraph or line by line.\n• Listen as your device reads the page aloud.\n• Turn pages or scroll, adjust the text size, and switch to a dark theme.\n\nREMEMBER WHAT YOU READ\n• Quick checks on page turns bring back the words you saved.\n• Each chapter ends with a short check on the story and its words.\n• Spaced review uses the original sentences and moves from recognizing a word to filling a gap to typing it.\n• Add ready-made word sets by frequency or topic.\n\nKNOW WHAT TO READ NEXT\n• Find your level with a one-minute check.\n• Get book suggestions that match your level.\n• Set a daily goal and track your progress.\n\nA LIBRARY THAT GROWS WITH YOU\n• Graded stories from beginner to upper intermediate in all three languages.\n• Excerpts from classics such as Don Quixote and Treasure Island, with translations matched sentence by sentence.\n• Import your own text in Studio, add a translation, draft a lesson, and share it as a file.\n\nPRIVATE AND OFFLINE\n• No account, no ads, and no tracking.\n• Books and dictionaries are included, so Lahilo works without a connection.\n• Your progress stays on your device. Export a backup or a word list, or erase everything, whenever you like.",
+  "whatsNew": "Lahilo has been rebuilt. Read offline with no account, tap any word for its meaning, and remember new words with quick checks and spaced review.",
+  "privacyPolicyUrl": "https://lahilo.aprovan.com/privacy",
+  "websiteUrl": "https://lahilo.aprovan.com",
+  "supportUrl": "https://lahilo.aprovan.com/privacy#contact",
+  "appStore": {
+    "bundleId": "app.aprovan.lahilo",
+    "subtitle": "Spanish, French, and English",
+    "promotionalText": "Read short stories in Spanish, French, or English. Tap any word for its meaning and remember it in context. Works offline, with no account.",
+    "keywords": "language,learning,vocabulary,reader,stories,bilingual,flashcards,translate,books,graded,dictionary",
+    "primaryCategory": "Education",
+    "secondaryCategory": "Books",
+    "privacy": "Data Not Collected",
+    "reviewNotes": "No account is needed. Choose a language, pick a level, open any book, and tap a word to see its meaning."
+  },
+  "googlePlay": {
+    "packageName": "com.aprovan.lahilo",
+    "shortDescription": "Learn Spanish, French, or English by reading. Tap any word for its meaning.",
+    "category": "Education",
+    "tags": ["Language education", "E-reader"],
+    "dataSafety": "No data collected or shared",
+    "accountDeletionUrl": "https://lahilo.aprovan.com/privacy#delete-account",
+    "containsAds": false
+  },
+  "testNotes": "Try onboarding, tap words in a story, turn on the translation, listen to a page, and finish a chapter. Then review your saved words and try exporting and restoring a backup in Settings."
+}

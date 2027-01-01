@@ -1,0 +1,50 @@
+import groovy.json.JsonSlurper
+
+apply plugin: 'com.android.application'
+
+def appVersion = new JsonSlurper().parse(rootProject.file('../version.json'))
+def env = { String k -> System.getenv(k) ?: null }
+def keystore = env('LAHILO_KEYSTORE')
+
+android {
+    namespace = "com.aprovan.lahilo"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.aprovan.lahilo"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode((env('LAHILO_BUILD') ?: appVersion.build).toString().toInteger())
+        versionName(env('LAHILO_VERSION') ?: appVersion.version)
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (keystore) {
+            upload {
+                storeFile file(keystore)
+                storePassword env('LAHILO_KEYSTORE_PASSWORD')
+                keyAlias env('LAHILO_KEY_ALIAS') ?: 'upload'
+                keyPassword env('LAHILO_KEY_PASSWORD') ?: env('LAHILO_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystore) signingConfig signingConfigs.upload
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:$rootProject.ext.androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$rootProject.ext.androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$rootProject.ext.coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+}
+
+apply from: 'capacitor.build.gradle'
