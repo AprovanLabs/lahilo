@@ -42,6 +42,8 @@ Only live AI mode writes to disk. The SQLite file at `LAHILO_DB` has a `cache` t
 
 ## Privacy policy
 
-The policy is one static page, `public/privacy/index.html`, served at `/privacy/` so it can be read without JavaScript. The app shows the same text at `#/privacy`, linked from onboarding, the bottom of the library, and Settings. It opens before onboarding too.
+The policy is one static page, `public/privacy.html`, served at `/privacy` so it can be read without JavaScript. The app shows the same text at `#/privacy`, linked from onboarding, the bottom of the library, and Settings. It opens before onboarding too.
 
-It covers on-device storage, hosting logs, speech and translation, optional AI assistance, accounts from the legacy app, children, and how to get in touch. Update it, and its date, whenever data handling changes, including when hosting is settled or a native app adds its own data collection. The contact address and the under-13 statement carry over from the 2024 policy and should be confirmed before launch.
+It covers on-device storage, hosting requests, speech and translation, optional AI assistance, children, and how to get in touch. The `#delete-account` section explains how to erase data on the device and how to ask for an account from the legacy app to be deleted.
+
+The contact address appears once, in the Contact section of that file. `help@aprovan.com` is provisional until confirmed. Update the policy, and its date, whenever data handling changes, including if a native app adds its own data collection.
