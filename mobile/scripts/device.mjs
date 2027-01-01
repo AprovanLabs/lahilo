@@ -163,7 +163,7 @@ function androidDriver(id) {
           JSON.stringify({
             id: n,
             method: 'Runtime.evaluate',
-            params: { expression, awaitPromise: true, returnByValue: true },
+            params: { expression, awaitPromise: true, returnByValue: true, userGesture: true },
           }),
         );
       });
