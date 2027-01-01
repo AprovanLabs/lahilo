@@ -135,6 +135,8 @@ describe('storage', () => {
     expect(s.settings.know).toBe('es');
     expect(s.settings.fontSize).toBe(30);
     expect(s.words).toEqual({});
+    const odd = parseState({ version: 1, settings: { theme: 'neon', view: 'x', dailyGoal: 0, speechRate: 50 } });
+    expect(odd.settings).toMatchObject({ theme: 'light', view: 'original', dailyGoal: 1, speechRate: 1.3 });
   });
   it('escapes CSV', () => {
     const csv = toCsv([{ ...word(), gloss: '=cmd, "x"' }]);

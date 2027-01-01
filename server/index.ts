@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { apiHandler, lexiconSource, loadLibrary, staticHandler } from './app';
+import { apiHandler, findFile, lexiconSource, loadLibrary, staticHandler } from './app';
 import { Gate, gateConfig } from './gate';
 
 if (fs.existsSync('.env')) process.loadEnvFile('.env');
@@ -28,7 +28,23 @@ const server = http.createServer((req, res) => void api(req, res, () => fallback
 if (dev) {
   const { createServer } = await import('vite');
   const vite = await createServer({ server: { middlewareMode: true, hmr: { server } }, appType: 'spa' });
-  fallback = (req, res) => vite.middlewares(req, res);
+  fallback = (req, res) => {
+    // Vite doesn't resolve extensionless paths such as /privacy in public/.
+    const [url, query] = (req.url ?? '/').split('?');
+    const hit = url.length > 1 && !path.extname(url) ? findFile(root, url) : undefined;
+    if (hit?.file.startsWith(root + path.sep))
+      req.url = `/${path.relative(root, hit.file).split(path.sep).join('/')}${query ? `?${query}` : ''}`;
+    vite.middlewares(req, res);
+  };
 } else fallback = staticHandler(root);
 
 server.listen(port, host, () => console.log(`lahilo on http://localhost:${port} (AI: ${gate.status().mode})`));
+
+// Node ignores SIGTERM when it runs as PID 1 in a container.
+if (!dev)
+  for (const signal of ['SIGTERM', 'SIGINT'] as const)
+    process.once(signal, () => {
+      server.close(() => process.exit(0));
+      server.closeIdleConnections();
+      setTimeout(() => process.exit(0), 5000).unref();
+    });

@@ -346,6 +346,8 @@ test('error states and static hosting without a server', async ({ page }) => {
   await expect(page.getByText('Book not found')).toBeVisible();
   await page.goto('/#/read/alice');
   await expect(page.getByText('isn’t available in your language')).toBeVisible();
+  await page.goto('/#/check/missing/0');
+  await expect(page.getByText('Book not found')).toBeVisible();
   await page.goto('/#/nowhere');
   await expect(page.getByText('Page not found')).toBeVisible();
   await page.goto('/#/read/market');
@@ -450,4 +452,48 @@ test('imported text stays out of reader AI and is off unless enabled', async ({ 
   await expect(btn(page, /Run in-depth review/)).toHaveCount(0);
   await page.goto('/#/studio/market');
   await expect(btn(page, /Draft with AI/)).toBeVisible();
+});
+
+test('privacy policy is reachable before and after onboarding', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Privacy policy' }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
+  await expect(page).toHaveTitle('lahilo · Privacy policy');
+  await noOverflow(page);
+  await page.getByRole('link', { name: 'Back' }).click();
+  await btn(page, /Continue/).click();
+  await btn(page, /Beginner/).click();
+  await page.getByRole('link', { name: 'Privacy policy' }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await expect(page).toHaveTitle('lahilo · Settings');
+  await page.getByRole('link', { name: 'Read the privacy policy' }).click();
+  await expect(page.getByRole('heading', { name: 'Contact' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'email us' }).click();
+  await expect(page.getByRole('heading', { name: 'Contact' })).toBeInViewport();
+  expect(new URL(page.url()).hash).toBe('#/privacy');
+
+  await page.goto('/privacy');
+  await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
+  await noOverflow(page);
+});
+
+test('a screen that fails to load after a release reloads the app once', async ({ page }) => {
+  let loads = 0;
+  page.on('load', () => loads++);
+  let fail = true;
+  await page.route('**/assets/Settings-*.js', (r) => {
+    if (!fail) return r.continue();
+    fail = false;
+    return r.fulfill({ status: 404, body: '' });
+  });
+  await open(page, '/settings');
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  expect(loads).toBe(2);
+
+  await page.route('**/assets/Review-*.js', (r) => r.fulfill({ status: 404, body: '' }));
+  await page.goto('/#/review');
+  await expect(page.getByText('Something went wrong')).toBeVisible();
+  expect(loads).toBe(2);
 });

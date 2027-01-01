@@ -1993,6 +1993,22 @@ blockquote p:first-child {
   color: var(--ink);
   font-size: 16px;
 }
+.prose {
+  line-height: 1.6;
+}
+.prose > * + * {
+  margin-top: 12px;
+}
+.prose > h2 {
+  margin-top: 32px;
+  scroll-margin-top: 88px;
+}
+.prose ul {
+  padding-left: 22px;
+}
+.prose li + li {
+  margin-top: 6px;
+}
 
 /* responsive */
 @media (max-width: 960px) {

@@ -1,6 +1,6 @@
 import { Check, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { poolFor, useBook, useLexicon, useLibrary } from '../app/data';
+import { NotFound, poolFor, useBook, useLexicon, useLibrary } from '../app/data';
 import { ExerciseCard } from '../app/Exercise';
 import { actions, store, useStore, useToast } from '../app/store';
 import { Bar, ErrorState, Loading } from '../app/ui';
@@ -18,6 +18,8 @@ export function CheckScreen({ id, chapter }: { id: string; chapter: number }) {
   const { settings } = useStore();
   const res = useBook(id);
   const { lex, error, retry } = useLexicon(settings.learn, settings.know, res.data);
+  if (res.error instanceof NotFound)
+    return <ErrorState title="Book not found" detail="It may have been removed from this device." />;
   if (res.error || error) return <ErrorState title="Couldn’t load this check" retry={error ? retry : res.retry} />;
   if (!res.data || !lex) return <Loading />;
   if (!res.data.chapters[chapter] || !res.data.langs.includes(settings.learn))

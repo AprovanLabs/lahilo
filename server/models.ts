@@ -4,7 +4,7 @@ import { type Lexicon, rankByContext, shortGloss } from '../src/core/lexicon';
 import { words } from '../src/core/text';
 import type { Lang, Level } from '../src/core/types';
 
-export type Completion = { output: unknown; cost: number };
+type Completion = { output: unknown; cost: number };
 export interface Model {
   origin: 'fake' | 'ai';
   name: string;

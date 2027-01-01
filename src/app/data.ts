@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { AiRequest, AiResponse, AiStatus, AiTask, AiTasks } from '../core/ai';
+import type { AiRequest, AiResponse, AiStatus, AiTask } from '../core/ai';
 import { type Dict, type LangPack, Lexicon, type Shard } from '../core/lexicon';
 import { type Distractor, distractorPool } from '../core/quiz';
 import type { Book, BookMeta, Lang } from '../core/types';
@@ -20,9 +20,9 @@ function getJson<T>(url: string): Promise<T> {
   return p;
 }
 
-export const loadIndex = () => getJson<BookMeta[]>('/content/index.json');
+const loadIndex = () => getJson<BookMeta[]>('/content/index.json');
 
-export async function loadBook(id: string): Promise<Book> {
+async function loadBook(id: string): Promise<Book> {
   const local = store.state.imports.find((b) => b.id === id);
   if (local) return local;
   const index = await loadIndex();
@@ -47,7 +47,7 @@ export async function loadLexicon(from: Lang, to: Lang): Promise<Lexicon> {
   return lex;
 }
 
-export async function loadShard(bookId: string, from: Lang, to: Lang): Promise<Lexicon> {
+async function loadShard(bookId: string, from: Lang, to: Lang): Promise<Lexicon> {
   const full = lexicons.get(`${from}-${to}`);
   if (full) return full;
   return Lexicon.fromShard(from, to, await getJson<Shard>(`/content/${bookId}.${from}.lex.json`));
@@ -62,7 +62,7 @@ export function poolFor(lex: Lexicon) {
   return p;
 }
 
-export type Async<T> = { data?: T; error?: Error; loading: boolean; retry: () => void };
+type Async<T> = { data?: T; error?: Error; loading: boolean; retry: () => void };
 
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]): Async<T> {
   const [st, setSt] = useState<{ data?: T; error?: Error; loading: boolean }>({ loading: true });
@@ -142,8 +142,11 @@ export function useLexicon(from: Lang, to: Lang, book?: BookMeta) {
 // ---------- AI ----------
 
 const OFF: AiStatus = { mode: 'off', needsCode: false, remaining: 0, imports: false };
+/** Set at build time for hosts with no API, so the app never asks for AI status. */
+export const STATIC_HOST = import.meta.env.VITE_LAHILO_STATIC === '1';
 let statusP: Promise<AiStatus> | undefined;
-export function aiStatus(refresh = false) {
+function aiStatus(refresh = false) {
+  if (STATIC_HOST) return Promise.resolve(OFF);
   if (!statusP || refresh)
     statusP = fetch('/api/ai/status')
       .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : OFF))
@@ -151,8 +154,22 @@ export function aiStatus(refresh = false) {
   return statusP!;
 }
 
-export const getCode = () => sessionStorage.getItem('lahilo.code') ?? '';
-export const setCode = (c: string) => sessionStorage.setItem('lahilo.code', c);
+// sessionStorage throws when the browser blocks storage, so fall back to memory.
+let memoryCode = '';
+export function getCode() {
+  try {
+    return sessionStorage.getItem('lahilo.code') ?? memoryCode;
+  } catch {
+    return memoryCode;
+  }
+}
+export function setCode(c: string) {
+  memoryCode = c;
+  try {
+    if (c) sessionStorage.setItem('lahilo.code', c);
+    else sessionStorage.removeItem('lahilo.code');
+  } catch {}
+}
 
 export function useAi(book?: BookMeta) {
   const [status, setStatus] = useState<AiStatus>(OFF);
@@ -178,11 +195,11 @@ export async function askAi<T extends AiTask>(req: AiRequest<T>): Promise<AiResp
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-lahilo-code': getCode() },
     body: JSON.stringify(req),
+  }).catch(() => {
+    throw new Error('Couldn’t reach the AI service. Check your connection and try again.');
   });
   const body = await r.json().catch(() => ({}));
   aiStatus(true);
   if (!r.ok) throw new Error(body.error ?? 'AI is unavailable right now.');
   return body;
 }
-
-export type { AiTasks };

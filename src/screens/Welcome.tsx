@@ -72,7 +72,9 @@ export function Welcome() {
                 Continue <ArrowRight size={18} />
               </button>
             </div>
-            <p className="muted small">No account needed. Your reading stays on this device.</p>
+            <p className="muted small">
+              No account needed. Your reading stays on this device. <a href="#/privacy">Privacy policy</a>
+            </p>
           </div>
         )}
         {step === 1 && !placing && (

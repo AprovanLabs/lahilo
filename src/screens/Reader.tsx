@@ -27,7 +27,7 @@ import { pageBudget, pageOf, paginate } from '../core/paginate';
 import { myWords } from '../core/plan';
 import { chooseExercise, type Exercise } from '../core/quiz';
 import { isDue, MINUTE, type Word, wordKey } from '../core/srs';
-import type { ViewMode } from '../core/state';
+import { progressKey, type ViewMode } from '../core/state';
 import { isCapitalized, words as splitWords, type Token, tokenize } from '../core/text';
 import type { Book, Lang, Origin } from '../core/types';
 
@@ -71,7 +71,10 @@ function useViewport() {
       );
     };
     addEventListener('resize', on);
-    return () => removeEventListener('resize', on);
+    return () => {
+      clearTimeout(t);
+      removeEventListener('resize', on);
+    };
   }, []);
   return v;
 }
@@ -86,11 +89,11 @@ function Reader({ book, lex }: { book: Book; lex: Lexicon }) {
   const route = useRoute();
   const toast = useToast();
   const vp = useViewport();
-  const prog = state.progress[`${lang}:${book.id}`];
+  const prog = state.progress[progressKey(book.id, lang)];
   const qChapter = route.query.get('c');
   const [chapter, setChapter] = useState(() => {
     const c = qChapter !== null ? Number(qChapter) : prog && !prog.finished ? prog.chapter : 0;
-    return Math.min(Math.max(0, c || 0), book.chapters.length - 1);
+    return Math.min(Math.max(0, Math.floor(c) || 0), book.chapters.length - 1);
   });
   const [anchor, setAnchor] = useState(() => (prog && prog.chapter === chapter && !prog.finished ? prog.passage : 0));
   const [active, setActive] = useState<Active>();
