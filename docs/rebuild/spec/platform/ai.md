@@ -40,12 +40,18 @@ Tasks are `explain`, `sense`, `hint`, `audit`, `lesson`, and `plan`, defined wit
 `LAHILO_AI_IMPORTS=on` lets Studio send imported text for the `audit` and `lesson` tasks. It is off by default in every mode and has no effect while AI itself is off.
 
 - **Same gates.** Requests need the same access code and count against the same hourly, daily, and budget limits.
-- **Confirmation every time.** Before each request, Studio tells the author that the text goes to an AI provider and may be logged. The server accepts imported text only when that request carries `consent: true`.
+- **Confirmation every time.** Before each request, Studio tells the author that the text goes to an AI provider and may be logged, and has them confirm that they have the right to send it. The server accepts imported text only when that request carries `consent: true`.
 - **Size limits.** At most 8,000 characters per language. An audit also takes at most 80 passages of up to 1,500 characters each. Studio sends the leading passages that fit and says so in the confirmation. The server rejects anything larger.
 - **Minimal data.** Only the text, its translation, the languages, and the level are sent. The title, author, and assignment stay on the device.
 - **No server copy.** Answers can quote the text, so they are not cached. The ledger records only the task type and cost.
 
 Explanations, sense choices, and hints remain limited to built-in books, and the on-device tools remain the default in Studio.
+
+### Before enabling it live
+
+1. Get the owner's approval.
+2. Give Lahilo its own API key with a spending cap and available credit.
+3. Check that key's prompt-logging setup, and update the confirmation wording if needed so it matches what actually happens.
 
 ## Endpoints
 
