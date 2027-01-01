@@ -28,7 +28,7 @@ The stack is Node 24, pnpm 9, React 19, Vite, Vitest, Playwright, and Biome. The
 
 ## Routes
 
-Routes live in the URL hash so any static host works: `#/`, `#/book/:id`, `#/read/:id`, `#/check/:id/:chapter`, `#/review`, `#/words`, `#/progress`, `#/studio/:id`, `#/settings`, and `#/privacy`. Each route sets the page title. The privacy policy is also a static page at `/privacy/`.
+Routes live in the URL hash so any static host works: `#/`, `#/book/:id`, `#/read/:id`, `#/check/:id/:chapter`, `#/review`, `#/words`, `#/progress`, `#/studio/:id`, `#/settings`, and `#/privacy`. Each route sets the page title. The privacy policy is also a static page at `/privacy`.
 
 ## Speed
 
@@ -51,4 +51,4 @@ The deep path runs only when asked. It covers built-in books, and an operator ca
 
 ## Tests
 
-Unit tests in `tests/` cover the core, the gate, the public site files, and an audit of every book in every direction. Browser tests in `e2e/` run 21 scenarios at desktop and phone sizes against the production build with the stand-in model.
+Unit tests in `tests/` cover the core, the gate, the public site files, and an audit of every book in every direction. Browser tests in `e2e/` run 23 scenarios at desktop and phone sizes against the production build with the stand-in model. One of them checks [static hosting](platform/deployment.md#static-hosting) with no API.
