@@ -22,6 +22,8 @@ id: bebb3c0218
 
 ## Deferred requests
 
+## Deferred requests
+
 | Request | Why it waits |
 | --- | --- |
 | Accounts and sync | Needs identity and a hosted database. The storage interface and backups leave room for it. |
@@ -29,9 +31,10 @@ id: bebb3c0218
 | Reporting assignment results to a teacher ([#15](https://github.com/AprovanLabs/lahilo/issues/15)) | Same dependency. |
 | Definitions in the language being learned ([#3](https://github.com/AprovanLabs/lahilo/issues/3), [#39](https://github.com/AprovanLabs/lahilo/issues/39)) | Needs a suitable monolingual dictionary for each language. |
 | Usage analytics ([#20](https://github.com/AprovanLabs/lahilo/issues/20)) | Conflicts with keeping reading data on the device by default. |
-| Native mobile apps ([#31](https://github.com/AprovanLabs/lahilo/issues/31)) | The responsive web app comes first. |
 | Direct Quizlet export ([#5](https://github.com/AprovanLabs/lahilo/issues/5)) | CSV export covers the common case. |
 | Feedback form ([#6](https://github.com/AprovanLabs/lahilo/issues/6)) | Needs somewhere to send feedback. |
+
+Native mobile apps ([#31](https://github.com/AprovanLabs/lahilo/issues/31)) were deferred at first and are now proposed. See [Mobile apps](platform/mobile.md).
 
 ## Other deferred work
 
